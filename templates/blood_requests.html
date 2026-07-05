@@ -1,0 +1,639 @@
+{% extends 'donor_base.html' %}
+
+{% block title %}Blood Requests | BloodConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ═══════════════════════════════════════════════════════════════ */
+    /* 🎨 COMPACT & PROFESSIONAL STYLES                              */
+    /* ═══════════════════════════════════════════════════════════════ */
+
+    :root {
+        --primary: #C8102E;
+        --primary-dark: #9B0D24;
+        --primary-light: #FFF1F2;
+        
+        /* Colors */
+        --text-dark: #111827;
+        --text-body: #1F2937;
+        --text-muted: #6B7280;
+        --text-label: #374151;
+        
+        --bg-body: #F3F4F6; 
+        --white: #FFFFFF;
+        --border: #E5E7EB;
+        
+        --radius: 10px;
+        --radius-lg: 14px;
+        
+        --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+        --shadow-md: 0 4px 6px rgba(0,0,0,0.05);
+        --shadow-hover: 0 10px 15px rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body:not(.no-navbar) { padding-top: 0 !important; }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-body);
+        line-height: 1.4;
+        min-height: 100vh;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════ */
+    /* 🚀 NAVBAR                                                      */
+    /* ═══════════════════════════════════════════════════════════════ */
+    .donor-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 1.5rem;
+        z-index: 1000;
+    }
+
+    .donor-brand {
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: var(--primary);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .donor-nav-links { display: flex; gap: 20px; list-style: none; }
+    .donor-nav-link { text-decoration: none; color: var(--text-body); font-weight: 600; font-size: 0.9rem; }
+    .donor-nav-link:hover, .donor-nav-link.active { color: var(--primary); }
+    .donor-avatar { width: 36px; height: 36px; border-radius: 50%; background: #eee; }
+
+    /* ═══════════════════════════════════════════════════════════════ */
+    /* 📊 LAYOUT (Compact)                                            */
+    /* ═══════════════════════════════════════════════════════════════ */
+    .main-wrapper {
+        max-width: 1100px;
+        margin: calc(64px + 1.5rem) auto 2rem;
+        padding: 0 1rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Header */
+    .page-header {
+        background: white;
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 5px solid var(--primary);
+    }
+
+    .page-title h1 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        margin-bottom: 4px;
+    }
+    .page-title p {
+        font-size: 0.9rem;
+        color: var(--text-label);
+        font-weight: 500;
+    }
+
+    /* Stats (Compact) */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .stat-card {
+        background: white;
+        padding: 1rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+
+    /* Filter Bar (Compact) */
+    .filter-bar {
+        background: white;
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        margin-bottom: 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+    }
+    .filter-btn {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-label);
+        background: #F3F4F6;
+        text-decoration: none;
+        border: 1px solid transparent;
+    }
+    .filter-btn:hover { background: #E5E7EB; }
+    .filter-btn.active { background: var(--primary); color: white; }
+
+    /* ═══════════════════════════════════════════════════════════════ */
+    /* 🩸 REQUEST CARDS (Compact & Dense)                             */
+    /* ═══════════════════════════════════════════════════════════════ */
+    .requests-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1rem;
+    }
+
+    .request-card {
+        background: white;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.2s;
+        position: relative;
+    }
+    .request-card:hover { border-color: var(--primary); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+
+    /* Top Strip */
+    .priority-strip { height: 4px; width: 100%; }
+    .strip-urgent { background: #F59E0B; }
+    .strip-emergency { background: #DC2626; }
+    .strip-routine { background: #3B82F6; }
+
+    .card-body { padding: 1rem; flex: 1; }
+
+    .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.75rem;
+    }
+
+    .hospital-name { font-size: 1rem; font-weight: 700; color: var(--text-dark); line-height: 1.2; }
+    .hospital-loc { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 3px; }
+
+    .badge {
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    .badge-urgent { background: #FEF3C7; color: #D97706; }
+    .badge-emergency { background: #FEE2E2; color: #DC2626; }
+
+    /* Dense Grid Inside Card */
+    .card-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        background: #F9FAFB;
+        padding: 0.5rem;
+        border-radius: 6px;
+    }
+
+    .info-item { text-align: center; }
+    .info-label { display: block; font-size: 0.65rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .info-val { display: block; font-size: 0.9rem; font-weight: 800; color: var(--text-dark); }
+    .val-blood { color: var(--primary); font-size: 1rem; }
+
+    .diagnosis-preview {
+        font-size: 0.8rem;
+        color: var(--text-label);
+        background: #F3F4F6;
+        padding: 6px;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .card-footer {
+        display: flex;
+        gap: 0.5rem;
+        border-top: 1px solid #F3F4F6;
+        padding-top: 0.75rem;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 8px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 1px solid transparent;
+        cursor: pointer;
+    }
+    .btn-donate { background: var(--primary); color: white; }
+    .btn-donate:hover { background: var(--primary-dark); }
+    .btn-outline { background: white; border-color: var(--border); color: var(--text-body); }
+    .btn-outline:hover { border-color: var(--text-dark); background: #F9FAFB; }
+
+    /* ═══════════════════════════════════════════════════════════════ */
+    /* 🌟 MODAL (Fixed Positioning)                                  */
+    /* ═══════════════════════════════════════════════════════════════ */
+    .modal-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(3px);
+        z-index: 99999; /* Very high z-index */
+        
+        /* Completely hidden by default */
+        display: none; 
+        
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+    /* When active, show flex and fade in */
+    .modal-overlay.active {
+        display: flex;
+        opacity: 1;
+    }
+
+    .modal-content {
+        background: white;
+        width: 100%;
+        max-width: 500px;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        z-index: 100000;
+        position: relative;
+    }
+
+    .modal-header {
+        background: var(--primary);
+        padding: 1rem 1.5rem;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .modal-header h3 { font-size: 1.1rem; font-weight: 700; }
+    .close-btn { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+    .modal-body { padding: 1.5rem; max-height: 70vh; overflow-y: auto; }
+
+    .modal-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+        border-bottom: 1px dashed #eee;
+        padding-bottom: 0.5rem;
+    }
+    .modal-row:last-child { border-bottom: none; }
+    
+    .m-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+    .m-val { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); text-align: right; }
+    .m-val.highlight { color: var(--primary); }
+
+    .diag-box {
+        background: var(--primary-light);
+        padding: 10px;
+        border-radius: 6px;
+        border-left: 3px solid var(--primary);
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        color: var(--text-dark);
+        line-height: 1.4;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .main-wrapper { margin-top: 80px; padding: 0 0.5rem; }
+        .stats-grid { grid-template-columns: 1fr; }
+        .requests-grid { grid-template-columns: 1fr; }
+        .card-info-grid { grid-template-columns: 1fr 1fr; }
+        .info-item:last-child { grid-column: 1 / -1; text-align: left; border-top: 1px solid #eee; padding-top: 4px; margin-top: 4px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- 🚀 NAVBAR                                                      -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<nav class="donor-navbar">
+    <a href="{% url 'home' %}" class="donor-brand">
+        Smart<span>Donor</span>
+    </a>
+    <ul class="donor-nav-links">
+        <li><a href="{% url 'home' %}" class="donor-nav-link">HOME</a></li>
+        <li><a href="#" class="donor-nav-link">PORTAL</a></li>
+        <li><a href="{% url 'appointment_history' %}" class="donor-nav-link">APPOINTMENTS</a></li>
+        <li><a href="{% url 'blood_requests' %}" class="donor-nav-link active">REQUESTS</a></li>
+        <li class="donor-avatar">ZA</li>
+    </ul>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- 🩸 MAIN CONTENT                                                 -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="main-wrapper">
+
+    <!-- Compact Header -->
+    <div class="page-header">
+        <div class="page-title">
+            <h1>Blood Requests</h1>
+            <p>Browse urgent blood needs from hospitals.</p>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-value">{{ total_requests|default:"0" }}</span>
+            <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" style="color:#DC2626;">{{ emergency_count|default:"0" }}</span>
+            <span class="stat-label">Emergency</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" style="color:#F59E0B;">{{ pending_count|default:"0" }}</span>
+            <span class="stat-label">Pending</span>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+        <a href="?status=all" class="filter-btn {% if filter_status == 'all' %}active{% endif %}">All</a>
+        <a href="?status=submitted" class="filter-btn {% if filter_status == 'submitted' %}active{% endif %}">Submitted</a>
+        <a href="?status=pending" class="filter-btn {% if filter_status == 'pending' %}active{% endif %}">Pending</a>
+        <a href="?status=completed" class="filter-btn {% if filter_status == 'completed' %}active{% endif %}">Completed</a>
+        <a href="?priority=urgent" class="filter-btn {% if filter_priority == 'urgent' %}active{% endif %}">⚡ Urgent</a>
+        <a href="?priority=emergency" class="filter-btn {% if filter_priority == 'emergency' %}active{% endif %}">🚨 Emergency</a>
+        {% if donor and donor.blood_group %}
+        <a href="?blood_group={{ donor.blood_group }}" class="filter-btn {% if filter_blood == donor.blood_group %}active{% endif %}">My Type ({{ donor.blood_group }})</a>
+        {% endif %}
+    </div>
+
+    <!-- Requests Grid -->
+    {% if requests %}
+    <div class="requests-grid">
+        
+        {% for request in requests %}
+        <div class="request-card">
+            <!-- Priority Strip -->
+            <div class="priority-strip {% if request.priority_level == 'emergency' %}strip-emergency{% elif request.priority_level == 'urgent' %}strip-urgent{% else %}strip-routine{% endif %}"></div>
+
+            <div class="card-body">
+                <div class="card-top">
+                    <div>
+                        <div class="hospital-name">{{ request.hospital.hospital_name }}</div>
+                        <div class="hospital-loc">
+                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            {{ request.hospital.address }}
+                        </div>
+                    </div>
+                    <span class="badge {% if request.priority_level == 'emergency' %}badge-emergency{% elif request.priority_level == 'urgent' %}badge-urgent{% endif %}">
+                        {{ request.priority_level|title }}
+                    </span>
+                </div>
+
+                <!-- Diagnosis Snippet -->
+                <div class="diagnosis-preview">
+                    <strong>Diag:</strong> {{ request.diagnosis|truncatewords:6 }}
+                </div>
+
+                <!-- Dense Info Grid -->
+                <div class="card-info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Blood</span>
+                        <span class="info-val val-blood">{{ request.blood_group }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Comp</span>
+                        <span class="info-val">{{ request.component_type }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Units</span>
+                        <span class="info-val">{{ request.quantity_units }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="card-footer">
+                <a href="{% url 'respond_to_request' request.pk %}" class="btn btn-donate">Donate</a>
+                
+                <!-- BUTTON WITH ALL DATA ATTRIBUTES FOR POPUP -->
+                <button class="btn btn-outline" onclick="openModal(this)" 
+                    data-hospital="{{ request.hospital.hospital_name }}"
+                    data-address="{{ request.hospital.address }}"
+                    data-blood="{{ request.blood_group }}"
+                    data-component="{{ request.component_type }}"
+                    data-units="{{ request.quantity_units }}"
+                    data-patient="{{ request.patient_name }}"
+                    data-gender="{{ request.patient_gender }}"
+                    data-weight="{{ request.patient_weight_kg }}"
+                    data-diagnosis="{{ request.diagnosis }}"
+                    data-hemoglobin="{{ request.hemoglobin }}"
+                    data-platelet="{{ request.platelet_count }}"
+                    data-inr="{{ request.inr_level }}"
+                    data-clinician="{{ request.clinician_name }}"
+                    data-contact="{{ request.clinician_contact }}"
+                    data-status="{{ request.status|title }}"
+                    data-date="{{ request.created_at|date:'F d, Y' }}">
+                    View Details
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center; padding:2rem; color:var(--text-muted);">No requests found.</div>
+    {% endif %}
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- 🌟 POPUP MODAL (MOVED OUTSIDE main-wrapper)                    -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="requestModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="mHospital">Hospital Name</h3>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body">
+            
+            <div class="diag-box">
+                <strong>Diagnosis:</strong> <span id="mDiagnosis">...</span>
+            </div>
+
+            <div class="modal-row">
+                <span class="m-label">Patient Name</span>
+                <span class="m-val" id="mPatient">...</span>
+            </div>
+            <div class="modal-row">
+                <span class="m-label">Blood Group</span>
+                <span class="m-val highlight" id="mBlood">...</span>
+            </div>
+            <div class="modal-row">
+                <span class="m-label">Component</span>
+                <span class="m-val" id="mComponent">...</span>
+            </div>
+            <div class="modal-row">
+                <span class="m-label">Units Required</span>
+                <span class="m-val" id="mUnits">...</span>
+            </div>
+             <div class="modal-row">
+                <span class="m-label">Gender / Weight</span>
+                <span class="m-val"><span id="mGender"></span> / <span id="mWeight"></span>kg</span>
+            </div>
+
+            <div style="height:10px;"></div>
+            <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; margin-bottom:5px;">Clinical Values</div>
+            
+            <div class="modal-row">
+                <span class="m-label">Hemoglobin</span>
+                <span class="m-val" id="mHb">...</span>
+            </div>
+            <div class="modal-row">
+                <span class="m-label">Platelet Count</span>
+                <span class="m-val" id="mPlatelet">...</span>
+            </div>
+            <div class="modal-row">
+                <span class="m-label">INR Level</span>
+                <span class="m-val" id="mINR">...</span>
+            </div>
+
+            <div style="height:10px;"></div>
+            <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; margin-bottom:5px;">Contact & Location</div>
+
+            <div class="modal-row">
+                <span class="m-label">Hospital Address</span>
+                <span class="m-val" id="mAddress" style="text-align:left; max-width:60%;">...</span>
+            </div>
+            <div class="modal-row">
+                <span class="m-label">Clinician</span>
+                <span class="m-val" id="mClinician">...</span>
+            </div>
+            <div class="modal-row">
+                <span class="m-label">Contact Number</span>
+                <span class="m-val highlight" id="mContact">...</span>
+            </div>
+             <div class="modal-row">
+                <span class="m-label">Requested Date</span>
+                <span class="m-val" id="mDate">...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Define functions on the window object to make them globally accessible for onclick
+    window.openModal = function(btn) {
+        const modal = document.getElementById('requestModal');
+        
+        // Safety check
+        if (!modal) {
+            console.error("Modal element not found in DOM.");
+            return;
+        }
+
+        // Get data
+        const data = {
+            hospital: btn.getAttribute('data-hospital'),
+            address: btn.getAttribute('data-address'),
+            blood: btn.getAttribute('data-blood'),
+            component: btn.getAttribute('data-component'),
+            units: btn.getAttribute('data-units'),
+            patient: btn.getAttribute('data-patient'),
+            gender: btn.getAttribute('data-gender'),
+            weight: btn.getAttribute('data-weight'),
+            diagnosis: btn.getAttribute('data-diagnosis'),
+            hb: btn.getAttribute('data-hemoglobin'),
+            platelet: btn.getAttribute('data-platelet'),
+            inr: btn.getAttribute('data-inr'),
+            clinician: btn.getAttribute('data-clinician'),
+            contact: btn.getAttribute('data-contact'),
+            date: btn.getAttribute('data-date')
+        };
+
+        // Fill Modal
+        document.getElementById('mHospital').textContent = data.hospital || 'N/A';
+        document.getElementById('mAddress').textContent = data.address || 'N/A';
+        document.getElementById('mBlood').textContent = data.blood || 'N/A';
+        document.getElementById('mComponent').textContent = data.component || 'N/A';
+        document.getElementById('mUnits').textContent = data.units || 'N/A';
+        document.getElementById('mPatient').textContent = data.patient || 'N/A';
+        document.getElementById('mGender').textContent = data.gender || 'N/A';
+        document.getElementById('mWeight').textContent = data.weight || 'N/A';
+        document.getElementById('mDiagnosis').textContent = data.diagnosis || 'N/A';
+        document.getElementById('mHb').textContent = data.hb || 'N/A';
+        document.getElementById('mPlatelet').textContent = data.platelet || 'N/A';
+        document.getElementById('mINR').textContent = data.inr || 'N/A';
+        document.getElementById('mClinician').textContent = data.clinician || 'N/A';
+        document.getElementById('mContact').textContent = data.contact || 'N/A';
+        document.getElementById('mDate').textContent = data.date || 'N/A';
+
+        // Show Modal
+        modal.style.display = 'flex';
+        // Small delay to allow display:flex to apply before opacity transition
+        setTimeout(() => {
+            modal.classList.add('active');
+        }, 10);
+    }
+
+    window.closeModal = function() {
+        const modal = document.getElementById('requestModal');
+        if (modal) {
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 200);
+        }
+    }
+
+    // Close when clicking outside the modal content
+    // Using addEventListener is safer than overwriting window.onclick
+    window.addEventListener('click', function(event) {
+        const modal = document.getElementById('requestModal');
+        // Check if the click target is the overlay (the background)
+        if (event.target == modal) {
+            window.closeModal();
+        }
+    });
+</script>
+{% endblock %}

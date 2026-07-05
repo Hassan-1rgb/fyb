@@ -1,0 +1,315 @@
+{% extends "hospital_base.html" %}
+{% load static %}
+
+{% block title %}Patient Details | Smart Donor{% endblock %}
+
+{% block extra_css %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap');
+    
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(180deg, #fef5f6 0%, #ffffff 100%);
+        color: #111827;
+    }
+
+    :root {
+        --hospital-primary: #c41e3a;
+        --hospital-dark: #9b1829;
+        --hospital-light: #fef5f5;
+    }
+
+    .detail-wrapper {
+        max-width: 1200px;
+        margin: 80px auto 40px;
+        padding: 0 20px;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--hospital-dark);
+        font-weight: 700;
+        text-decoration: none;
+        margin-bottom: 24px;
+        font-family: 'Space Grotesk', sans-serif;
+        transition: transform 0.2s;
+    }
+
+    .back-link:hover {
+        transform: translateX(-5px);
+    }
+
+    .profile-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        background: white;
+        padding: 32px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        margin-bottom: 24px;
+        border: 1px solid #e5e7eb;
+    }
+
+    .profile-info {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: var(--hospital-primary);
+        font-weight: 800;
+        border: 4px solid white;
+        box-shadow: 0 4px 12px rgba(196, 30, 58, 0.15);
+    }
+
+    .profile-text h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #111827;
+        margin: 0 0 8px 0;
+    }
+
+    .profile-text p {
+        color: #6b7280;
+        font-weight: 600;
+        margin: 0;
+        font-size: 1.1rem;
+    }
+
+    .blood-badge {
+        background: var(--hospital-primary);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+    }
+
+    .action-area {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn-request {
+        background: var(--hospital-primary);
+        color: white;
+        padding: 14px 28px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        font-family: 'Space Grotesk', sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 12px rgba(196, 30, 58, 0.25);
+        transition: all 0.3s;
+    }
+
+    .btn-request:hover {
+        background: var(--hospital-dark);
+        transform: translateY(-2px);
+    }
+
+    .grid-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .info-card {
+        background: white;
+        padding: 24px;
+        border-radius: 16px;
+        border: 1px solid #e5e7eb;
+    }
+
+    .info-card h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.1rem;
+        color: var(--hospital-primary);
+        margin-bottom: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: #6b7280;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .info-value {
+        color: #111827;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+
+    .requests-table {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        border: 1px solid #e5e7eb;
+    }
+
+    .table-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    .req-row {
+        display: grid;
+        grid-template-columns: 120px 1fr 150px 120px;
+        padding: 16px;
+        border-bottom: 1px solid #f3f4f6;
+        align-items: center;
+    }
+    
+    .req-row:last-child { border-bottom: none; }
+    
+    .req-date { font-weight: 700; color: #6b7280; font-size: 0.9rem; }
+    .req-status { padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; }
+    .status-pending { background: #fef3c7; color: #d97706; }
+    .status-approved { background: #d1fae5; color: #059669; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="detail-wrapper">
+
+    <a href="{% url 'hospital_patient_list' %}" class="back-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Patient List
+    </a>
+
+    <!-- Header Card -->
+    <div class="profile-header">
+        <div class="profile-info">
+            <div class="profile-avatar">
+                {{ patient.full_name|slice:":1"|upper }}
+            </div>
+            <div class="profile-text">
+                <h1>{{ patient.full_name }}</h1>
+                <p>ID: {% if patient.patient_id %}{{ patient.patient_id }}{% else %}PAT-{{ patient.id|stringformat:"04d" }}{% endif %} &bull; {{ patient.department|default:"General Ward" }}</p>
+            </div>
+        </div>
+        <div class="action-area">
+            <div class="blood-badge">
+                {{ patient.blood_group }}
+            </div>
+            <!-- ✅ THE MAGIC LINK: Passes patient.id to the URL -->
+            <a href="{% url 'create_blood_request_for_patient' patient.pk %}" class="btn-request">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                Create Blood Request
+            </a>
+        </div>
+    </div>
+
+    <!-- Details Grid -->
+    <div class="grid-cards">
+        <div class="info-card">
+            <h3>Personal Info</h3>
+            <div class="info-row">
+                <span class="info-label">Gender</span>
+                <span class="info-value">{{ patient.gender|title|default:"N/A" }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Age / DOB</span>
+                <span class="info-value">
+                    {% if patient.date_of_birth %}{{ patient.date_of_birth }}{% else %}N/A{% endif %}
+                </span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Weight</span>
+                <span class="info-value">{% if patient.weight_kg %}{{ patient.weight_kg }} kg{% else %}N/A{% endif %}</span>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>Contact Info</h3>
+            <div class="info-row">
+                <span class="info-label">Phone</span>
+                <span class="info-value">{{ patient.phone|default:"N/A" }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email</span>
+                <span class="info-value" style="font-size:0.9rem;">{{ patient.email|default:"N/A" }}</span>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>Admission Status</h3>
+            <div class="info-row">
+                <span class="info-label">Type</span>
+                <span class="info-value" style="text-transform: capitalize;">{{ patient.patient_type|default:"N/A" }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Casualty</span>
+                <span class="info-value">
+                    {% if patient.is_casualty %}<span style="color:#dc2626;">Yes</span>{% else %}No{% endif %}
+                </span>
+            </div>
+             <div class="info-row">
+                <span class="info-label">Discharged</span>
+                <span class="info-value">
+                    {% if patient.is_discharged %}Yes{% else %}Active{% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Requests History -->
+    <div class="requests-table">
+        <div class="table-header">
+            <h3 style="font-family:'Space Grotesk'; font-size:1.4rem;">Recent Blood Requests</h3>
+        </div>
+        {% if related_requests %}
+            <div class="req-row" style="background:#f9fafb; font-weight:700; color:#374151;">
+                <div>Date</div>
+                <div>Component</div>
+                <div>Units</div>
+                <div>Status</div>
+            </div>
+            {% for req in related_requests %}
+            <div class="req-row">
+                <div class="req-date">{{ req.created_at|date:"M d, Y" }}</div>
+                <div>{{ req.component_type }} <span style="font-size:0.8rem; color:#6b7280;">({{ req.blood_group }})</span></div>
+                <div>{{ req.quantity_units }}</div>
+                <div class="req-status status-{{ req.status }}">{{ req.status }}</div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align:center; padding:20px; color:#9ca3af; font-weight:600;">No recent blood requests found for this patient.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,1407 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In - Smart Donor{% endblock %}
+
+{% block extra_css %}
+    <style>
+        /* ═════════ LOGIN PAGE - SMART DONOR THEME ═════════ */
+        .site-main .container {
+            max-width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        .login-page {
+            min-height: calc(100vh - var(--nav-height));
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* ═════════ LEFT PANEL - BRANDING ═════════ */
+        .login-brand-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 3rem;
+            overflow: hidden;
+            background: linear-gradient(160deg, #5a0f21 0%, var(--gbf-darker) 25%, var(--gbf-primary) 60%, #d4243f 100%);
+        }
+
+        .login-brand-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1579154204601-01588f351e67?w=900&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+        }
+
+        /* Floating decorative shapes */
+        .login-decor {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .login-decor-1 {
+            width: 300px;
+            height: 300px;
+            top: -80px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+            animation: floatSlow 12s ease-in-out infinite alternate;
+        }
+
+        .login-decor-2 {
+            width: 200px;
+            height: 200px;
+            bottom: 10%;
+            left: -60px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: floatSlow 10s ease-in-out infinite alternate-reverse;
+        }
+
+        .login-decor-3 {
+            width: 120px;
+            height: 120px;
+            top: 35%;
+            right: 8%;
+            border: 1.5px solid rgba(255,255,255,0.08);
+            background: transparent;
+            animation: floatSlow 8s ease-in-out infinite alternate;
+        }
+
+        .login-decor-4 {
+            width: 60px;
+            height: 60px;
+            bottom: 25%;
+            right: 20%;
+            border: 1.5px solid rgba(255,255,255,0.06);
+            background: transparent;
+            animation: floatSlow 9s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-18px) scale(1.05); }
+        }
+
+        .login-brand-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 15% 85%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 85% 15%, rgba(255,255,255,0.04) 0%, transparent 45%);
+            z-index: 1;
+        }
+
+        .login-brand-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 420px;
+        }
+
+        .login-brand-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.6rem;
+            text-shadow: 0 3px 20px rgba(0,0,0,0.25);
+            line-height: 1.1;
+        }
+
+        .login-brand-tagline {
+            font-size: 1.08rem;
+            color: rgba(255,255,255,0.72);
+            line-height: 1.65;
+            margin-bottom: 3.2rem;
+            font-weight: 400;
+        }
+
+        .login-brand-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .login-brand-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.93rem;
+            font-weight: 500;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            opacity: 0;
+            transform: translateX(-12px);
+            animation: featureSlide 0.5s ease forwards;
+        }
+
+        .login-brand-features li:last-child {
+            border-bottom: none;
+        }
+
+        .login-brand-features li:nth-child(1) { animation-delay: 0.2s; }
+        .login-brand-features li:nth-child(2) { animation-delay: 0.35s; }
+        .login-brand-features li:nth-child(3) { animation-delay: 0.5s; }
+        .login-brand-features li:nth-child(4) { animation-delay: 0.65s; }
+
+        @keyframes featureSlide {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .login-brand-features li .feat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .login-brand-features li .feat-icon svg {
+            width: 17px;
+            height: 17px;
+            stroke: white;
+            stroke-width: 2.5;
+        }
+
+        .login-brand-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0;
+            animation: featureSlide 0.6s ease 0.8s forwards;
+        }
+
+        .brand-stat {
+            text-align: center;
+        }
+
+        .brand-stat-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+        }
+
+        .brand-stat-label {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.55);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            margin-top: 0.3rem;
+        }
+
+        /* ═════════ RIGHT PANEL - FORM ═════════ */
+        .login-form-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 3.5rem;
+            background: var(--bg);
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .login-form-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gbf-primary), var(--gbf-dark), var(--gbf-primary));
+            background-size: 200% 100%;
+            animation: shimmerBar 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmerBar {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .login-form-panel::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 95% 5%, rgba(196,30,58,0.03) 0%, transparent 40%),
+                radial-gradient(circle at 5% 95%, rgba(196,30,58,0.02) 0%, transparent 35%);
+            pointer-events: none;
+        }
+
+        .login-form-inner {
+            max-width: 420px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-form-header {
+            margin-bottom: 2.8rem;
+        }
+
+        .login-form-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--fg);
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.6rem;
+            line-height: 1.1;
+        }
+
+        .login-form-header p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .login-form-header .header-accent {
+            display: block;
+            width: 40px;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--gbf-primary), var(--gbf-dark));
+            margin-top: 1rem;
+        }
+
+        /* Error alert */
+        .login-alert {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            padding: 1rem 1.2rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, rgba(220,38,38,0.05), rgba(220,38,38,0.03));
+            border: 1.5px solid rgba(220,38,38,0.15);
+            border-left: 4px solid var(--danger);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--danger);
+            line-height: 1.55;
+            animation: alertShake 0.45s ease;
+        }
+
+        .login-alert svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        @keyframes alertShake {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-8px); }
+            30% { transform: translateX(7px); }
+            45% { transform: translateX(-5px); }
+            60% { transform: translateX(4px); }
+            75% { transform: translateX(-2px); }
+        }
+
+        /* Form fields */
+        .login-field {
+            margin-bottom: 1.5rem;
+        }
+
+        .login-field label {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.78rem;
+            color: var(--gbf-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.55rem;
+        }
+
+        .login-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .login-input-wrap .input-icon {
+            position: absolute;
+            left: 1rem;
+            width: 18px;
+            height: 18px;
+            color: #c0b5b5;
+            pointer-events: none;
+            transition: color 0.25s;
+            z-index: 1;
+        }
+
+        .login-input-wrap input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 2.9rem;
+            border: 2px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            font-size: 0.98rem;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--fg);
+            background: var(--bg-card);
+            transition: all 0.3s ease;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .login-input-wrap input:hover {
+            border-color: #ddd5d5;
+        }
+
+        .login-input-wrap input:focus {
+            border-color: var(--gbf-primary);
+            box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.08);
+            background: var(--bg-card);
+        }
+
+        .login-input-wrap input:focus ~ .input-icon,
+        .login-input-wrap input:focus + .input-icon {
+            color: var(--gbf-primary);
+        }
+
+        .login-input-wrap input::placeholder {
+            color: #c4b9b9;
+            font-weight: 400;
+        }
+
+        .toggle-pw {
+            position: absolute;
+            right: 0.6rem;
+            background: none;
+            border: none;
+            padding: 0.45rem;
+            cursor: pointer;
+            color: #c0b5b5;
+            transition: color 0.25s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            z-index: 1;
+        }
+
+        .toggle-pw:hover {
+            color: var(--gbf-primary);
+            transform: scale(1.1);
+        }
+
+        .toggle-pw:active {
+            transform: scale(0.95);
+        }
+
+        .toggle-pw svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Remember me & forgot */
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .login-remember {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .login-remember input[type="checkbox"] {
+            display: none;
+        }
+
+        .login-remember .checkmark {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--card-border);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            background: var(--bg-card);
+            flex-shrink: 0;
+        }
+
+        .login-remember .checkmark svg {
+            width: 12px;
+            height: 12px;
+            stroke: white;
+            stroke-width: 3;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.2s ease;
+        }
+
+        .login-remember input:checked + .checkmark {
+            background: var(--gbf-primary);
+            border-color: var(--gbf-primary);
+            box-shadow: 0 2px 8px rgba(196,30,58,0.25);
+        }
+
+        .login-remember input:checked + .checkmark svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .login-remember span {
+            font-size: 0.85rem;
+            color: var(--fg-secondary);
+            font-weight: 500;
+        }
+
+        .login-forgot {
+            font-size: 0.85rem;
+            color: var(--gbf-primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .login-forgot:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* Submit button */
+        .login-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            box-shadow: 0 6px 24px rgba(196, 30, 58, 0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+            margin-top: 0.3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-submit::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+            background-size: 250% 100%;
+            animation: btnShine 3s ease-in-out infinite;
+        }
+
+        @keyframes btnShine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .login-submit:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 32px rgba(196, 30, 58, 0.42), inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .login-submit:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 0 4px 16px rgba(196, 30, 58, 0.3);
+        }
+
+        .login-submit:focus-visible {
+            outline: 3px solid rgba(196,30,58,0.4);
+            outline-offset: 2px;
+        }
+
+        .login-submit svg {
+            width: 18px;
+            height: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-submit span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Divider */
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2.2rem 0;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+        }
+
+        .login-divider span {
+            font-size: 0.76rem;
+            color: var(--muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Register links */
+        .login-register-section {
+            text-align: center;
+        }
+
+        .login-register-section p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 1.1rem;
+        }
+
+        .login-register-btns {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .login-reg-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-sm);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            transition: all 0.3s ease;
+            border: 2px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-reg-btn.donor-btn {
+            color: var(--gbf-primary);
+            border-color: rgba(196, 30, 58, 0.2);
+            background: var(--accent-soft);
+        }
+
+        .login-reg-btn.donor-btn:hover {
+            background: rgba(196, 30, 58, 0.1);
+            border-color: var(--gbf-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(196, 30, 58, 0.15);
+            color: var(--gbf-primary);
+        }
+
+        .login-reg-btn.hospital-btn {
+            color: var(--hospital);
+            border-color: rgba(2,132,199,0.18);
+            background: var(--hospital-bg);
+        }
+
+        .login-reg-btn.hospital-btn:hover {
+            background: rgba(2,132,199,0.08);
+            border-color: var(--hospital);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(2,132,199,0.15);
+            color: var(--hospital);
+        }
+
+        .login-reg-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .login-reg-btn:focus-visible {
+            outline: 3px solid rgba(196,30,58,0.3);
+            outline-offset: 2px;
+        }
+
+        .login-reg-btn svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Footer text */
+        .login-footer-text {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 0.76rem;
+            color: #b5aead;
+            line-height: 1.7;
+        }
+
+        .login-footer-text a {
+            color: var(--gbf-primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .login-footer-text a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        /* ═════════ CUSTOM MODAL - TERMS & PRIVACY ═════════ */
+        .sd-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sd-modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .sd-modal {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 640px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.25), 0 0 0 1px var(--card-border);
+            transform: scale(0.92) translateY(20px);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .sd-modal-overlay.open .sd-modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .sd-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+            border-bottom: 2px solid var(--card-border);
+            background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+            flex-shrink: 0;
+        }
+
+        .sd-modal-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sd-modal-header-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .sd-modal-header-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sd-modal-header h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            margin: 0;
+        }
+
+        .sd-modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.12);
+            border: 1.5px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .sd-modal-close:hover {
+            background: rgba(255,255,255,0.25);
+            transform: rotate(90deg) scale(1.08);
+        }
+
+        .sd-modal-close svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .sd-modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .sd-modal-body h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--gbf-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin: 1.5rem 0 0.6rem;
+        }
+
+        .sd-modal-body h4:first-child {
+            margin-top: 0;
+        }
+
+        .sd-modal-body p {
+            font-size: 0.92rem;
+            color: var(--fg-secondary);
+            line-height: 1.75;
+            margin: 0 0 0.8rem;
+        }
+
+        .sd-modal-body ul {
+            padding-left: 1.2rem;
+            margin: 0 0 1rem;
+        }
+
+        .sd-modal-body ul li {
+            font-size: 0.92rem;
+            color: var(--fg-secondary);
+            line-height: 1.7;
+            margin-bottom: 0.4rem;
+            padding-left: 0.3rem;
+        }
+
+        .sd-modal-body ul li::marker {
+            color: var(--gbf-primary);
+        }
+
+        .sd-modal-footer {
+            padding: 1.2rem 2rem;
+            border-top: 1.5px solid var(--card-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            flex-shrink: 0;
+            background: var(--gbf-cream);
+        }
+
+        .sd-modal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.65rem 1.5rem;
+            border-radius: 50px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: none;
+            text-decoration: none;
+        }
+
+        .sd-modal-btn.secondary {
+            background: var(--bg-card);
+            color: var(--fg-secondary);
+            border: 2px solid var(--card-border);
+        }
+
+        .sd-modal-btn.secondary:hover {
+            border-color: #ccc;
+            background: var(--gbf-light);
+        }
+
+        .sd-modal-btn.primary {
+            background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+            color: white;
+            box-shadow: 0 4px 14px rgba(196,30,58,0.25);
+        }
+
+        .sd-modal-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196,30,58,0.35);
+        }
+
+        .sd-modal-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .sd-modal-effective {
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-align: center;
+            padding: 0 2rem 1rem;
+        }
+
+        /* ═════════ RESPONSIVE ═════════ */
+        @media (max-width: 992px) {
+            .login-page {
+                grid-template-columns: 1fr;
+            }
+
+            .login-brand-panel {
+                display: none;
+            }
+
+            .login-form-panel {
+                padding: 3rem 2rem;
+                min-height: calc(100vh - var(--nav-height));
+            }
+
+            .login-mobile-brand {
+                display: flex !important;
+                align-items: center;
+                gap: 0.75rem;
+                margin-bottom: 2.2rem;
+                padding-bottom: 1.5rem;
+                border-bottom: 2px solid var(--card-border);
+            }
+
+            .login-mobile-brand-img {
+                width: 54px;
+                height: 54px;
+                border-radius: 14px;
+                background: var(--gbf-light);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1.5px solid rgba(196,30,58,0.1);
+                flex-shrink: 0;
+            }
+
+            .login-mobile-brand-img img {
+                width: 48px;
+                height: 48px;
+                object-fit: contain;
+                mix-blend-mode: multiply;
+                filter: contrast(1.05);
+                padding: 0;
+                margin: 0;
+            }
+
+            .login-mobile-brand-info {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .login-mobile-brand-info .mob-name {
+                font-family: 'Space Grotesk', sans-serif;
+                font-weight: 900;
+                font-size: 1.35rem;
+                color: var(--fg);
+                line-height: 1.2;
+            }
+
+            .login-mobile-brand-info .mob-tag {
+                font-size: 0.78rem;
+                color: var(--muted);
+                font-weight: 500;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-form-panel {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .login-form-header h1 {
+                font-size: 1.85rem;
+            }
+
+            .login-register-btns {
+                flex-direction: column;
+            }
+
+            .login-options {
+                flex-direction: column;
+                gap: 0.8rem;
+                align-items: flex-start;
+            }
+
+            .sd-modal-overlay {
+                padding: 1rem;
+            }
+
+            .sd-modal {
+                max-height: 90vh;
+            }
+
+            .sd-modal-header {
+                padding: 1.2rem 1.5rem;
+            }
+
+            .sd-modal-body {
+                padding: 1.5rem;
+            }
+
+            .sd-modal-footer {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+            }
+
+            .sd-modal-btn {
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+<div class="login-page">
+
+    <!-- ═════════ LEFT: BRAND PANEL (NO LOGO) ═════════ -->
+    <div class="login-brand-panel">
+        <div class="login-brand-bg"></div>
+        <div class="login-decor login-decor-1"></div>
+        <div class="login-decor login-decor-2"></div>
+        <div class="login-decor login-decor-3"></div>
+        <div class="login-decor login-decor-4"></div>
+        <div class="login-brand-pattern"></div>
+        <div class="login-brand-content">
+            <div class="login-brand-name">Smart Donor</div>
+            <p class="login-brand-tagline">Connecting donors with those in need. Every drop has the power to save a life.</p>
+
+            <ul class="login-brand-features">
+                <li>
+                    <span class="feat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                    </span>
+                    Save up to 3 lives with each donation
+                </li>
+                <li>
+                    <span class="feat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </span>
+                    Verified hospitals & blood banks network
+                </li>
+                <li>
+                    <span class="feat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </span>
+                    Real-time blood availability tracking
+                </li>
+                <li>
+                    <span class="feat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
+                    Secure & confidential platform
+                </li>
+            </ul>
+
+            <div class="login-brand-stats">
+                <div class="brand-stat">
+                    <div class="brand-stat-num">50K+</div>
+                    <div class="brand-stat-label">Donors</div>
+                </div>
+                <div class="brand-stat">
+                    <div class="brand-stat-num">120+</div>
+                    <div class="brand-stat-label">Hospitals</div>
+                </div>
+                <div class="brand-stat">
+                    <div class="brand-stat-num">15K+</div>
+                    <div class="brand-stat-label">Lives Saved</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═════════ RIGHT: FORM PANEL ═════════ -->
+    <div class="login-form-panel">
+        <div class="login-form-inner">
+
+            <!-- Mobile-only compact brand -->
+            <div class="login-mobile-brand" style="display: none;">
+                <div class="login-mobile-brand-img">
+                    <img src="https://z-cdn-media.chatglm.cn/files/7114bd0e-67bb-4b75-866c-5005b222d018.png?auth_key=1876332754-fe4211cbe0344f8aae15ef28c95afd32-0-e91de6a930254f49af14cee5ed7b9f7b" alt="Smart Donor Logo">
+                </div>
+                <div class="login-mobile-brand-info">
+                    <span class="mob-name">Smart Donor</span>
+                    <span class="mob-tag">Connecting donors with those in need</span>
+                </div>
+            </div>
+
+            <div class="login-form-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to access your account dashboard</p>
+                <span class="header-accent"></span>
+            </div>
+
+            {% if error %}
+                <div class="login-alert">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>{{ error }}</span>
+                </div>
+            {% endif %}
+
+            <form method="post" autocomplete="off">
+                {% csrf_token %}
+
+                <div class="login-field">
+                    <label for="id_username">Username / Hospital Name</label>
+                    <div class="login-input-wrap">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <input type="text" name="username" id="id_username" placeholder="Enter username or hospital name" required autofocus>
+                    </div>
+                </div>
+
+                <div class="login-field">
+                    <label for="id_password">Password</label>
+                    <div class="login-input-wrap">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                        <input type="password" name="password" id="id_password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-pw" id="togglePw" aria-label="Toggle password visibility">
+                            <svg id="eyeOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            <svg id="eyeOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    <label class="login-remember">
+                        <input type="checkbox" name="remember">
+                        <span class="checkmark">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </span>
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="login-forgot">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="login-submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                    <span>Sign In</span>
+                </button>
+            </form>
+
+            <div class="login-divider">
+                <span>New to Smart Donor?</span>
+            </div>
+
+            <div class="login-register-section">
+                <p>Create an account to get started</p>
+                <div class="login-register-btns">
+                    <a href="{% url 'register' %}?role=donor" class="login-reg-btn donor-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                        Register as Donor
+                    </a>
+                    <a href="{% url 'register' %}?role=hospital" class="login-reg-btn hospital-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        Register as Hospital
+                    </a>
+                </div>
+            </div>
+
+            <div class="login-footer-text">
+                By signing in, you agree to our <a data-modal="termsModal">Terms of Service</a> and <a data-modal="privacyModal">Privacy Policy</a>.
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ═════════ TERMS OF SERVICE MODAL ═════════ -->
+<div class="sd-modal-overlay" id="termsModal">
+    <div class="sd-modal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+        <div class="sd-modal-header">
+            <div class="sd-modal-header-left">
+                <div class="sd-modal-header-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <h3 id="termsTitle">Terms of Service</h3>
+            </div>
+            <button class="sd-modal-close" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="sd-modal-body">
+            <h4>1. Acceptance of Terms</h4>
+            <p>By accessing and using Smart Donor, you accept and agree to be bound by these Terms of Service. If you do not agree, you may not use our platform.</p>
+
+            <h4>2. User Accounts</h4>
+            <p>You are responsible for maintaining the confidentiality of your account credentials. You must:</p>
+            <ul>
+                <li>Provide accurate and complete registration information</li>
+                <li>Update your information promptly when it changes</li>
+                <li>Immediately notify us of any unauthorized access to your account</li>
+                <li>Not share your login credentials with any third party</li>
+            </ul>
+
+            <h4>3. Donor Responsibilities</h4>
+            <p>As a registered donor, you agree to:</p>
+            <ul>
+                <li>Provide truthful health and medical history information</li>
+                <li>Follow all pre-donation and post-donation guidelines</li>
+                <li>Not misrepresent your eligibility to donate blood</li>
+                <li>Keep your donation records and availability status up to date</li>
+            </ul>
+
+            <h4>4. Hospital Responsibilities</h4>
+            <p>Hospitals and blood banks using our platform agree to:</p>
+            <ul>
+                <li>Verify all blood request information before posting</li>
+                <li>Follow all applicable medical and legal regulations</li>
+                <li>Maintain proper storage and handling of donated blood</li>
+                <li>Report any adverse events related to blood transfusions</li>
+            </ul>
+
+            <h4>5. Prohibited Activities</h4>
+            <p>Users may not use the platform to:</p>
+            <ul>
+                <li>Solicit or facilitate the sale of blood or blood products</li>
+                <li>Submit false information regarding blood type or health status</li>
+                <li>Harass, threaten, or intimidate other users</li>
+                <li>Attempt to gain unauthorized access to system resources</li>
+            </ul>
+
+            <h4>6. Limitation of Liability</h4>
+            <p>Smart Donor acts as an intermediary platform connecting donors with healthcare facilities. We do not provide medical advice, perform medical procedures, or guarantee the availability of blood products. Users acknowledge that blood donation and transfusion carry inherent risks.</p>
+
+            <h4>7. Modifications</h4>
+            <p>We reserve the right to modify these terms at any time. Continued use of the platform after modifications constitutes acceptance of the updated terms.</p>
+        </div>
+        <div class="sd-modal-effective">Last updated: January 1, 2025</div>
+        <div class="sd-modal-footer">
+            <button class="sd-modal-btn secondary" data-close="termsModal">Decline</button>
+            <button class="sd-modal-btn primary" data-close="termsModal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                I Agree
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ═════════ PRIVACY POLICY MODAL ═════════ -->
+<div class="sd-modal-overlay" id="privacyModal">
+    <div class="sd-modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+        <div class="sd-modal-header">
+            <div class="sd-modal-header-left">
+                <div class="sd-modal-header-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3 id="privacyTitle">Privacy Policy</h3>
+            </div>
+            <button class="sd-modal-close" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="sd-modal-body">
+            <h4>1. Information We Collect</h4>
+            <p>We collect the following types of information to provide our services:</p>
+            <ul>
+                <li><strong>Personal Information:</strong> Name, email address, phone number, date of birth, and address</li>
+                <li><strong>Medical Information:</strong> Blood type, donation history, and health screening responses</li>
+                <li><strong>Usage Data:</strong> Login frequency, pages visited, and interaction patterns</li>
+                <li><strong>Device Information:</strong> Browser type, operating system, and IP address</li>
+            </ul>
+
+            <h4>2. How We Use Your Information</h4>
+            <p>Your information is used exclusively for:</p>
+            <ul>
+                <li>Matching blood donors with hospital requests in real-time</li>
+                <li>Sending donation reminders and availability notifications</li>
+                <li>Improving platform functionality and user experience</li>
+                <li>Complying with legal and regulatory requirements</li>
+                <li>Communicating important updates about your account</li>
+            </ul>
+
+            <h4>3. Data Protection</h4>
+            <p>We implement industry-standard security measures including:</p>
+            <ul>
+                <li>End-to-end encryption for all data transmissions</li>
+                <li>Secure server infrastructure with regular security audits</li>
+                <li>Role-based access controls limiting data visibility</li>
+                <li>Regular data backup and disaster recovery procedures</li>
+            </ul>
+
+            <h4>4. Data Sharing</h4>
+            <p>We do not sell, rent, or trade your personal information. Data is shared only when:</p>
+            <ul>
+                <li>Required to fulfill a blood donation or request</li>
+                <li>Mandated by law or legal process</li>
+                <li>With your explicit written consent for a specific purpose</li>
+            </ul>
+
+            <h4>5. Your Rights</h4>
+            <p>You have the right to:</p>
+            <ul>
+                <li>Access, view, and download your personal data at any time</li>
+                <li>Request correction of inaccurate information</li>
+                <li>Request deletion of your account and associated data</li>
+                <li>Opt out of non-essential communications</li>
+                <li>Lodge a complaint with a supervisory authority</li>
+            </ul>
+
+            <h4>6. Data Retention</h4>
+            <p>We retain your data for as long as your account is active or as needed to provide services. Medical records related to donations are retained for the period required by applicable health regulations, typically a minimum of 10 years.</p>
+
+            <h4>7. Contact Us</h4>
+            <p>For any privacy-related questions or concerns, contact our Data Protection Officer at <strong>privacy@smartdonor.org</strong> or write to: Smart Donor, Blood Bank Wing, 4th Floor, New Delhi, 110001.</p>
+        </div>
+        <div class="sd-modal-effective">Last updated: January 1, 2025</div>
+        <div class="sd-modal-footer">
+            <button class="sd-modal-btn secondary" data-close="privacyModal">Close</button>
+            <button class="sd-modal-btn primary" data-close="privacyModal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Understood
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        (function() {
+            /* ── Password Toggle ── */
+            var toggleBtn = document.getElementById('togglePw');
+            var pwInput = document.getElementById('id_password');
+            var eyeOff = document.getElementById('eyeOff');
+            var eyeOn = document.getElementById('eyeOn');
+
+            if (toggleBtn && pwInput) {
+                toggleBtn.addEventListener('click', function() {
+                    if (pwInput.type === 'password') {
+                        pwInput.type = 'text';
+                        eyeOff.style.display = 'none';
+                        eyeOn.style.display = 'block';
+                    } else {
+                        pwInput.type = 'password';
+                        eyeOff.style.display = 'block';
+                        eyeOn.style.display = 'none';
+                    }
+                });
+            }
+
+            /* ── Modal System ── */
+            function openModal(id) {
+                var overlay = document.getElementById(id);
+                if (!overlay) return;
+                overlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                /* Focus the close button for accessibility */
+                var closeBtn = overlay.querySelector('.sd-modal-close');
+                if (closeBtn) setTimeout(function() { closeBtn.focus(); }, 100);
+            }
+
+            function closeModal(id) {
+                var overlay = document.getElementById(id);
+                if (!overlay) return;
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            /* Open modals via data-modal attribute on footer links */
+            document.querySelectorAll('[data-modal]').forEach(function(el) {
+                el.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openModal(this.getAttribute('data-modal'));
+                });
+            });
+
+            /* Close modals via data-close attribute on buttons */
+            document.querySelectorAll('[data-close]').forEach(function(el) {
+                el.addEventListener('click', function() {
+                    closeModal(this.getAttribute('data-close'));
+                });
+            });
+
+            /* Close modals via X button */
+            document.querySelectorAll('.sd-modal-close').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var overlay = this.closest('.sd-modal-overlay');
+                    if (overlay) closeModal(overlay.id);
+                });
+            });
+
+            /* Close modals by clicking overlay background */
+            document.querySelectorAll('.sd-modal-overlay').forEach(function(overlay) {
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === this) closeModal(this.id);
+                });
+            });
+
+            /* Close modals with Escape key */
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    var openModal = document.querySelector('.sd-modal-overlay.open');
+                    if (openModal) closeModal(openModal.id);
+                }
+            });
+        })();
+    </script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Donation Successful{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2>Thank you for your donation!</h2>
+    <p>Your donation has been recorded successfully.</p>
+    <a href="{% url 'donor_dashboard' %}" class="btn btn-primary mt-3">Go to Home</a>
+</div>
+{% endblock %}

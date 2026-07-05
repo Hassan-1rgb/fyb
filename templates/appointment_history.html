@@ -1,0 +1,768 @@
+{% extends 'donor_base.html' %}
+
+{% block title %}My Appointments - Blood Donation{% endblock %}
+
+{% block extra_css %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+        /* High Contrast Palette */
+        --primary: #E11D48; /* Rose 600 */
+        --primary-light: #FFF1F2;
+        --primary-dark: #9F1239;
+        
+        /* UPDATED: Much Darker Text Colors for Maximum Readability */
+        --text-main: #0F172A;       /* Slate 900 - Very Dark (Almost Black) */
+        --text-secondary: #1E293B;  /* Slate 800 - Dark Gray (Used for body text/paragraphs) */
+        --text-muted: #475569;      /* Slate 600 - Medium Dark Gray */
+        --text-light: #94A3B8;      /* Slate 400 - Light Gray (Icons/Details) */
+        
+        --bg-body: #F8FAFC; /* Slate 50 - Classic Light Background */
+        --surface: #FFFFFF;
+        
+        --border: #E2E8F0; /* Slate 200 */
+        
+        /* Status Colors */
+        --status-upcoming-bg: #ECFDF5;
+        --status-upcoming-text: #065F46;
+        --status-completed-bg: #F1F5F9;
+        --status-completed-text: #334155;
+        --status-cancelled-bg: #FEF2F2;
+        --status-cancelled-text: #991B1B;
+
+        /* Shadows */
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        
+        --radius: 12px;
+        --radius-lg: 16px;
+        --transition: all 0.2s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: 80px;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* LAYOUT & HEADER                                          */
+    /* ═══════════════════════════════════════════════════════ */
+    .page-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 40px 0 32px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .header-text h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-main); /* Very Dark */
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+    }
+
+    .header-text p {
+        color: var(--text-secondary); /* Dark Gray */
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: var(--primary);
+        color: white;
+        padding: 12px 24px;
+        border-radius: var(--radius);
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+        box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-1px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: white;
+        color: var(--text-main);
+        padding: 12px 24px;
+        border-radius: var(--radius);
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: var(--transition);
+        border: 1px solid var(--border);
+        cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+        background-color: #F1F5F9;
+        border-color: var(--text-secondary);
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* STATS CARDS                                              */
+    /* ═══════════════════════════════════════════════════════ */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        margin-bottom: 32px;
+    }
+
+    .stat-card {
+        background: var(--surface);
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: var(--transition);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--primary-light);
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    
+    .stat-icon.red { background: var(--primary-light); color: var(--primary); }
+    .stat-icon.green { background: var(--status-upcoming-bg); color: var(--status-upcoming-text); }
+    .stat-icon.gray { background: #F1F5F9; color: var(--text-secondary); }
+
+    .stat-info h3 {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .stat-info p {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text-main);
+        line-height: 1;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* TOOLBAR & FILTERS                                        */
+    /* ═══════════════════════════════════════════════════════ */
+    .toolbar {
+        background: var(--surface);
+        padding: 16px 24px;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        border: 1px solid var(--border);
+        border-bottom: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .filter-group {
+        display: flex;
+        background: #F1F5F9;
+        padding: 4px;
+        border-radius: 8px;
+        gap: 4px;
+    }
+
+    .filter-btn {
+        padding: 8px 16px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+        color: var(--text-main);
+    }
+
+    .filter-btn.active {
+        background: white;
+        color: var(--primary);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .results-info {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* DATA TABLE (DESKTOP)                                    */
+    /* ═══════════════════════════════════════════════════════ */
+    .table-container {
+        background: var(--surface);
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    thead {
+        background: #F8FAFC;
+        border-bottom: 2px solid var(--border);
+    }
+
+    th {
+        padding: 18px 24px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #1E293B; /* Dark Header */
+        font-weight: 700; 
+    }
+
+    td {
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.95rem; /* Slightly larger */
+        color: var(--text-secondary); /* Dark body text */
+        vertical-align: middle;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    tbody tr:hover {
+        background-color: #F8FAFC;
+    }
+
+    /* Table Specific Elements */
+    .date-cell {
+        font-weight: 700;
+        color: var(--text-main);
+        font-size: 0.95rem;
+    }
+    
+    .time-cell {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        margin-top: 4px;
+    }
+
+    /* UPDATED: Blood Badge - Fixed width issue for B-, AB+ etc */
+    .blood-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 45px;
+        height: 38px;
+        padding: 0 10px; /* Dynamic padding */
+        background: var(--primary-light);
+        color: var(--primary);
+        font-weight: 700;
+        border-radius: 8px;
+        font-size: 0.95rem;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 99px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .status-upcoming { background: var(--status-upcoming-bg); color: var(--status-upcoming-text); }
+    .status-completed { background: var(--status-completed-bg); color: var(--status-completed-text); }
+
+    .actions-cell {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-icon {
+        padding: 8px;
+        border-radius: 6px;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.2s;
+        border: 1px solid transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .btn-icon:hover {
+        background: white;
+        color: var(--primary);
+        border-color: var(--border);
+        box-shadow: var(--shadow-sm);
+    }
+
+    /* UPDATED: Delete Button Style */
+    .btn-icon.delete {
+        color: #DC2626;
+    }
+    .btn-icon.delete:hover {
+        background: #FEF2F2;
+        border-color: #FECACA;
+        color: #B91C1C;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* MOBILE CARDS (Hidden on Desktop)                         */
+    /* ═══════════════════════════════════════════════════════ */
+    .mobile-cards {
+        display: none;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .mobile-card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        position: relative;
+    }
+
+    .mobile-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+    }
+
+    .mobile-date {
+        font-weight: 700;
+        color: var(--text-main);
+        font-size: 1.1rem;
+    }
+    
+    .mobile-time {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+        font-weight: 500;
+    }
+
+    .mobile-card-body {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+    
+    .mobile-center {
+        font-weight: 600;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+    }
+
+    .mobile-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+        border-top: 1px dashed var(--border);
+    }
+
+    .mobile-actions {
+        display: flex;
+        gap: 12px;
+    }
+
+    /* Mobile Button Styles */
+    .mobile-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+    
+    .mobile-btn-delete {
+        color: #DC2626;
+        background: #FEF2F2;
+    }
+    .mobile-btn-delete:hover {
+        background: #FEE2E2;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* EMPTY STATE                                              */
+    /* ═══════════════════════════════════════════════════════ */
+    .empty-state {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 80px 20px;
+        text-align: center;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .empty-icon {
+        color: var(--text-muted);
+        margin-bottom: 20px;
+    }
+    
+    .empty-state h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        color: var(--text-main);
+        margin-bottom: 8px;
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* RESPONSIVE DESIGN                                        */
+    /* ═══════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 0 24px;
+        }
+
+        .btn-primary, .btn-secondary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .table-container {
+            display: none; /* Hide table on mobile */
+        }
+
+        .mobile-cards {
+            display: flex; /* Show cards on mobile */
+        }
+
+        .toolbar {
+            flex-direction: column;
+            align-items: stretch;
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+        }
+
+        .filter-group {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .filter-btn {
+            flex: 1;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-wrapper">
+    
+    <!-- Header -->
+    <header class="page-header">
+        <div class="header-text">
+            <h1>My Appointments</h1>
+            <p>Manage your donation schedule and history</p>
+        </div>
+        <div style="display: flex; gap: 12px; width: 100%; max-width: 400px; justify-content: flex-end;">
+            {% if appointments %}
+            <a href="{% url 'book_appointment' %}" class="btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Book Appointment
+            </a>
+            {% endif %}
+            <a href="{% url 'donor_dashboard' %}" class="btn-secondary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Home
+            </a>
+        </div>
+    </header>
+
+    <!-- Stats Overview -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon red">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <h3>Total</h3>
+                <p>{{ total_appointments }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <h3>Upcoming</h3>
+                <p>{{ upcoming_count }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon gray">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <h3>Completed</h3>
+                <p>{{ past_count }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters & Toolbar -->
+    {% if appointments %}
+    <div class="toolbar">
+        <div class="filter-group">
+            <a href="?filter=all" class="filter-btn {% if filter_status == 'all' %}active{% endif %}">All</a>
+            <a href="?filter=upcoming" class="filter-btn {% if filter_status == 'upcoming' %}active{% endif %}">Upcoming</a>
+            <a href="?filter=past" class="filter-btn {% if filter_status == 'past' %}active{% endif %}">Past</a>
+        </div>
+        <div class="results-info">
+            Showing {{ appointments|length }} result{{ appointments|length|pluralize }}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if appointments %}
+
+    <!-- DESKTOP: Table View -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Donation Center</th>
+                    <th>Blood Group</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>
+                        <div class="date-cell">{{ appointment.appointment_date|date:"M d, Y" }}</div>
+                        {% if appointment.appointment_date == today %}
+                            <span style="font-size: 0.7rem; background: #FEF3C7; color: #D97706; padding: 2px 6px; border-radius: 4px; font-weight: 700; margin-top: 4px; display: inline-block;">TODAY</span>
+                        {% endif %}
+                        <div class="time-cell">{{ appointment.time_slot }}</div>
+                    </td>
+                    <td>
+                        <div style="font-weight: 600; color: var(--text-main);">{{ appointment.donation_center.hospital_name }}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">{{ appointment.donation_center.address }}</div>
+                    </td>
+                    <td>
+                        <!-- Badge handles B-, AB+ etc. dynamically now -->
+                        <span class="blood-badge">{{ appointment.blood_group }}</span>
+                    </td>
+                    <td>
+                        {% if appointment.appointment_date >= today %}
+                            <span class="status-badge status-upcoming">Upcoming</span>
+                        {% else %}
+                            <span class="status-badge status-completed">Completed</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="actions-cell" style="justify-content: flex-end;">
+                            <a href="{% url 'appointment_detail' appointment.pk %}" class="btn-icon" title="View Details">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </a>
+                            <!-- LOGIC CHANGED: >= today allows cancelling same-day appointments -->
+                            {% if appointment.appointment_date >= today %}
+                                <a href="{% url 'cancel_appointment' appointment.pk %}" 
+                                   class="btn-icon delete" 
+                                   title="Cancel Appointment"
+                                   onclick="return confirm('Are you sure you want to cancel this appointment?')">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    </svg>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- MOBILE: Card View -->
+    <div class="mobile-cards">
+        {% for appointment in appointments %}
+        <div class="mobile-card">
+            <div class="mobile-card-header">
+                <div>
+                    <div class="mobile-date">{{ appointment.appointment_date|date:"M d, Y" }}</div>
+                    <div class="mobile-time">{{ appointment.time_slot }}</div>
+                </div>
+                <span class="blood-badge">{{ appointment.blood_group }}</span>
+            </div>
+            
+            <div class="mobile-card-body">
+                <div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 2px;">Location</div>
+                    <div class="mobile-center">{{ appointment.donation_center.hospital_name }}</div>
+                </div>
+                <div style="text-align: right;">
+                     {% if appointment.appointment_date >= today %}
+                        <span class="status-badge status-upcoming">Upcoming</span>
+                    {% else %}
+                        <span class="status-badge status-completed">Completed</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mobile-card-footer">
+                <a href="{% url 'appointment_detail' appointment.pk %}" class="mobile-btn" style="color: var(--primary);">
+                    View Details
+                </a>
+                <div class="mobile-actions">
+                     <!-- LOGIC CHANGED: >= today allows cancelling same-day appointments -->
+                     {% if appointment.appointment_date >= today %}
+                        <a href="{% url 'cancel_appointment' appointment.pk %}" 
+                           class="mobile-btn mobile-btn-delete" 
+                           onclick="return confirm('Are you sure you want to cancel this appointment?')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                            Cancel
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+
+    <!-- Empty State -->
+    <div class="empty-state">
+        <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+        </div>
+        <h3>No Appointments Found</h3>
+        <p>
+            {% if filter_status != 'all' %}
+                You don't have any {{ filter_status }} appointments.
+            {% else %}
+                You haven't booked any appointments yet. Start your journey by scheduling your first donation.
+            {% endif %}
+        </p>
+        <a href="{% url 'book_appointment' %}" class="btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            Book an Appointment
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,1020 @@
+{% extends 'donor_base.html' %}
+
+{% block title %}Book an Appointment - Smart Donor{% endblock %}
+
+{% block extra_css %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+        /* Clean Medical Palette */
+        --primary: #DC2626;
+        --primary-dark: #B91C1C;
+        --primary-light: #FEF2F2;
+        
+        /* UPDATED: Darker Text Colors for Readability */
+        --text-main: #111827;      /* Deep Black/Gray for headings */
+        --text-muted: #4B5563;     /* Dark Gray for paragraphs/subtitles */
+        --text-light: #6B7280;     /* Medium Dark Gray for 'Optional' labels */
+        
+        /* UPDATED: Classic Light Gray Background */
+        --bg-body: #F3F4F6; 
+        --bg-card: #FFFFFF;
+        
+        --border: #E5E7EB;
+        --border-focus: #DC2626;
+        
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        
+        /* Subtle, professional shadows */
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        
+        --transition: all 0.2s ease-in-out;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: 4rem;
+    }
+
+    /* Global Placeholder Styling - Darker for readability */
+    ::placeholder {
+        color: #9CA3AF; /* Darker placeholder text */
+        opacity: 1;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* HERO SECTION - Clean & Professional                      */
+    /* ═══════════════════════════════════════════════════════ */
+    .hero-section {
+        background-color: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        padding: 3rem 1rem 4rem;
+        text-align: center;
+        position: relative;
+    }
+
+    .hero-content {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background-color: var(--primary-light);
+        color: var(--primary-dark);
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(220, 38, 38, 0.1);
+    }
+
+    .hero-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 1rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+        color: var(--text-muted);
+        font-size: 1.125rem;
+        max-width: 550px;
+        margin: 0 auto;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* MAIN CONTAINER                                           */
+    /* ═══════════════════════════════════════════════════════ */
+    .main-container {
+        max-width: 900px;
+        margin: -3rem auto 0;
+        padding: 0 1.5rem;
+        position: relative;
+        z-index: 10;
+    }
+
+    /* Alerts */
+    .success-alert {
+        background-color: #ECFDF5;
+        border: 1px solid #A7F3D0;
+        color: #065F46;
+        padding: 1rem;
+        border-radius: var(--radius-md);
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .error-alert {
+        background-color: #FEF2F2;
+        border: 1px solid #FECACA;
+        color: #991B1B;
+        padding: 1rem;
+        border-radius: var(--radius-md);
+        margin-bottom: 2rem;
+        font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* INSTRUCTIONS - Minimalist Cards                           */
+    /* ═══════════════════════════════════════════════════════ */
+    .instructions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .instruction-card {
+        background: var(--bg-card);
+        padding: 1.5rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .instruction-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--primary);
+    }
+
+    .instruction-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--primary);
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    .instruction-card:hover::before {
+        opacity: 1;
+    }
+
+    .instruction-icon-wrapper {
+        width: 48px;
+        height: 48px;
+        background-color: var(--bg-body);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+    }
+
+    .instruction-number {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text-light);
+        background: var(--bg-body);
+        padding: 2px 8px;
+        border-radius: 12px;
+    }
+
+    .instruction-text h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text-main);
+    }
+
+    .instruction-text p {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* FORM CARD - Clean White Layout                           */
+    /* ═══════════════════════════════════════════════════════ */
+    .form-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+    }
+
+    /* Progress Bar (Simplified) */
+    .progress-container {
+        background: var(--bg-body);
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .progress-steps {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .progress-line {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: #E5E7EB;
+        z-index: 0;
+        transform: translateY(-50%);
+    }
+
+    .step {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .step-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--bg-card);
+        border: 2px solid #E5E7EB;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.875rem;
+        transition: var(--transition);
+    }
+
+    .step.active .step-circle {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+    }
+
+    .step-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .step.active .step-label {
+        color: var(--primary);
+    }
+
+    /* Form Header */
+    .form-header {
+        padding: 2rem 2.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .form-header-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--primary-light);
+        color: var(--primary);
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .form-header-text h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--text-main);
+    }
+
+    .form-header-text p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    .form-body {
+        padding: 2.5rem;
+    }
+
+    /* ═══════════════════════════════════════════════════════ */
+    /* FORM SECTIONS & FIELDS                                    */
+    /* ═══════════════════════════════════════════════════════ */
+    .form-section {
+        margin-bottom: 3rem;
+    }
+    
+    .form-section:last-of-type {
+        margin-bottom: 0;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--bg-body);
+    }
+
+    .section-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-body);
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .section-title-group h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-main);
+    }
+
+    .section-subtitle {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+    }
+
+    .section-badge {
+        margin-left: auto;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        background: var(--bg-body);
+        padding: 4px 12px;
+        border-radius: 20px;
+    }
+
+    /* Grid System */
+    .field-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .field-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .field-row.cols-1 { grid-template-columns: 1fr; }
+
+    /* Inputs */
+    .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .field-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .field-label svg {
+        width: 16px;
+        height: 16px;
+        color: var(--text-muted);
+    }
+    
+    .field-label .optional {
+        margin-left: auto;
+        font-weight: 400;
+        color: var(--text-light);
+        font-size: 0.8rem;
+        background: none;
+        border: none;
+        padding: 0;
+    }
+
+    .form-control, .form-select {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        font-family: inherit;
+        color: var(--text-main);
+        background-color: #F9FAFB;
+        border: 1px solid #D1D5DB;
+        border-radius: var(--radius-sm);
+        transition: var(--transition);
+        outline: none;
+    }
+
+    .form-control:hover {
+        background-color: #fff;
+        border-color: #9CA3AF;
+    }
+
+    .form-control:focus, .form-select:focus {
+        background-color: #fff;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .form-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-position: right 0.75rem center;
+        background-repeat: no-repeat;
+        background-size: 1rem;
+        padding-right: 2.5rem;
+        cursor: pointer;
+    }
+
+    .field-hint {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    /* Radio & Checkbox */
+    .radio-group {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .radio-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        flex: 1;
+    }
+
+    .radio-item:hover {
+        border-color: var(--text-muted);
+    }
+
+    .radio-item input {
+        accent-color: var(--primary);
+        width: 1.1rem;
+        height: 1.1rem;
+    }
+
+    .radio-item label {
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-main);
+    }
+
+    .checkbox-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        margin-top: 1.5rem; /* Align with input in grid */
+    }
+    
+    .checkbox-wrapper input {
+        accent-color: var(--primary);
+        width: 1.1rem;
+        height: 1.1rem;
+        cursor: pointer;
+    }
+
+    .checkbox-wrapper label {
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        color: var(--text-main);
+    }
+
+    /* Error States */
+    .field-error {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #FEF2F2;
+        color: #B91C1C;
+        padding: 0.75rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+        border: 1px solid #FECACA;
+    }
+
+    /* Submit Button */
+    .submit-section {
+        margin-top: 3rem;
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px dashed var(--border);
+    }
+
+    .btn-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: white;
+        background-color: var(--primary);
+        border: none;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 4px 6px rgba(220, 38, 38, 0.2);
+    }
+
+    .btn-submit:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 8px rgba(220, 38, 38, 0.3);
+    }
+
+    .submit-note {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-title { font-size: 2rem; }
+        .main-container { padding: 0 1rem; }
+        .field-row { grid-template-columns: 1fr !important; }
+        .form-header { flex-direction: column; text-align: center; }
+        .form-body { padding: 1.5rem; }
+        .radio-group { flex-direction: column; }
+        .section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+        .section-badge { margin-left: 0; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Schedule Your Visit
+        </div>
+        
+        <h1 class="hero-title">Book Your Donation Appointment</h1>
+        <p class="hero-subtitle">Take the first step towards saving lives — schedule your blood donation appointment today</p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-container">
+
+    <!-- Success Message -->
+    {% if success %}
+    <div class="success-alert">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <div>
+            <strong>Appointment Booked Successfully! 🎉</strong><br>
+            Your appointment has been confirmed. You will receive a confirmation email shortly.
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Error Messages -->
+    {% if form.non_field_errors %}
+    <div class="error-alert">
+        {% for error in form.non_field_errors %}
+            <strong>Error:</strong> {{ error }}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- INSTRUCTIONS GRID -->
+    <div class="instructions-grid">
+        <div class="instruction-card">
+            <div class="instruction-icon-wrapper">
+                <span class="instruction-number">1</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <div class="instruction-text">
+                <h4>Before Donation</h4>
+                <p>Eat a healthy meal, stay hydrated, and bring valid ID.</p>
+            </div>
+        </div>
+
+        <div class="instruction-card">
+            <div class="instruction-icon-wrapper">
+                <span class="instruction-number">2</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+            </div>
+            <div class="instruction-text">
+                <h4>During Visit</h4>
+                <p>Relax, our team will guide you through the entire process.</p>
+            </div>
+        </div>
+
+        <div class="instruction-card">
+            <div class="instruction-icon-wrapper">
+                <span class="instruction-number">3</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+            </div>
+            <div class="instruction-text">
+                <h4>After Donation</h4>
+                <p>Rest for 15 minutes, hydrate well, and avoid heavy lifting.</p>
+            </div>
+        </div>
+
+        <div class="instruction-card">
+            <div class="instruction-icon-wrapper">
+                <span class="instruction-number">4</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <div class="instruction-text">
+                <h4>Save Lives</h4>
+                <p>Your single donation can save up to 3 lives!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+        
+        <!-- FORM HEADER -->
+        <div class="form-header">
+            <div class="form-header-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+            </div>
+            <div class="form-header-text">
+                <h2>Appointment Booking</h2>
+                <p>Please fill in all required fields marked with *</p>
+            </div>
+        </div>
+
+        <form method="POST" id="appointment-form">
+            {% csrf_token %}
+
+            <div class="form-body">
+
+                <!-- PROGRESS STEPS -->
+                <div class="progress-container">
+                    <div class="progress-steps">
+                        <div class="progress-line"></div>
+                        <div class="step active">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">Personal Info</div>
+                        </div>
+                        <div class="step active">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">Appointment</div>
+                        </div>
+                        <div class="step active">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Health Info</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 1: PERSONAL INFORMATION -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="section-title-group">
+                            <h3>Personal Information</h3>
+                            <p class="section-subtitle">Your contact and identification details</p>
+                        </div>
+                        <span class="section-badge">Auto-filled</span>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="{{ form.name.id_for_label }}" class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                Full Name *
+                            </label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <div class="field-error">{{ form.name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="field-group">
+                            <label for="{{ form.email.id_for_label }}" class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                Email Address *
+                            </label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="field-error">{{ form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="field-group">
+                            <label for="{{ form.phone.id_for_label }}" class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                                Phone Number *
+                            </label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                <div class="field-error">{{ form.phone.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="field-row cols-2">
+                        <div class="field-group">
+                            <label for="{{ form.blood_group.id_for_label }}" class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                                Blood Group *
+                            </label>
+                            {{ form.blood_group }}
+                            {% if form.blood_group.errors %}
+                                <div class="field-error">{{ form.blood_group.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="field-group">
+                            <label for="{{ form.address.id_for_label }}" class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                Full Address <span class="optional">Optional</span>
+                            </label>
+                            {{ form.address }}
+                            {% if form.address.errors %}
+                                <div class="field-error">{{ form.address.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- SECTION 2: APPOINTMENT DETAILS -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                        <div class="section-title-group">
+                            <h3>Appointment Details</h3>
+                            <p class="section-subtitle">Schedule your visit date, time, and location</p>
+                        </div>
+                        <span class="section-badge">Required</span>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label for="{{ form.appointment_date.id_for_label }}" class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                Appointment Date *
+                            </label>
+                            {{ form.appointment_date }}
+                            <div class="field-hint">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                Select between today and 3 months ahead
+                            </div>
+                            {% if form.appointment_date.errors %}
+                                <div class="field-error">{{ form.appointment_date.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="field-group">
+                            <label for="{{ form.time_slot.id_for_label }}" class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                Preferred Time Slot *
+                            </label>
+                            {{ form.time_slot }}
+                            {% if form.time_slot.errors %}
+                                <div class="field-error">{{ form.time_slot.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="field-group">
+                            <label for="{{ form.donation_center.id_for_label }}" class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/></svg>
+                                Donation Center *
+                            </label>
+                            {{ form.donation_center }}
+                            {% if form.donation_center.errors %}
+                                <div class="field-error">{{ form.donation_center.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- SECTION 3: HEALTH INFORMATION -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <div class="section-title-group">
+                            <h3>Health Information</h3>
+                            <p class="section-subtitle">Important medical details for safe donation</p>
+                        </div>
+                        <span class="section-badge">Important</span>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            Have you donated blood before?
+                        </label>
+                        <div class="radio-group">
+                            {{ form.donated_before }}
+                        </div>
+                        {% if form.donated_before.errors %}
+                            <div class="field-error">{{ form.donated_before.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="field-group" id="last-donation-field" style="display: none;">
+                        <label for="{{ form.last_donation_date.id_for_label }}" class="field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Date of Last Donation
+                        </label>
+                        {{ form.last_donation_date }}
+                        {% if form.last_donation_date.errors %}
+                            <div class="field-error">{{ form.last_donation_date.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="field-row cols-2">
+                        <div class="field-group">
+                            <label for="{{ form.weight_check.id_for_label }}" class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><rect x="6" y="3" width="12" height="4" rx="1"/><circle cx="12" cy="15" r="4"/><path d="M12 11v-2"/></svg>
+                                Weight (kg) *
+                            </label>
+                            {{ form.weight_check }}
+                            <div class="field-hint">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                                Minimum 50 kg required
+                            </div>
+                            {% if form.weight_check.errors %}
+                                <div class="field-error">{{ form.weight_check.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="field-group">
+                            <div class="checkbox-wrapper">
+                                {{ form.is_healthy }}
+                                <label for="{{ form.is_healthy.id_for_label }}">
+                                    I confirm I am in good health today
+                                </label>
+                            </div>
+                            {% if form.is_healthy.errors %}
+                                <div class="field-error">{{ form.is_healthy.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <div class="submit-section">
+                    <button type="submit" class="btn-submit">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                        </svg>
+                        Book Appointment — Save Lives Today
+                    </button>
+                    <p class="submit-note">
+                        By submitting this form, you confirm that all provided information is accurate.
+                    </p>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    // Toggle Last Donation Date field visibility
+    const radios = document.querySelectorAll('input[name="donated_before"]');
+    const lastDonationDiv = document.getElementById('last-donation-field');
+    
+    function toggleLastDonation() {
+        const selected = document.querySelector('input[name="donated_before"]:checked');
+        if (selected && selected.value === 'True') {
+            lastDonationDiv.style.display = 'block';
+        } else {
+            lastDonationDiv.style.display = 'none';
+            const dateInput = document.getElementById('id_last_donation_date');
+            if (dateInput) dateInput.value = '';
+        }
+    }
+
+    radios.forEach(radio => {
+        radio.addEventListener('change', toggleLastDonation);
+    });
+    
+    toggleLastDonation();
+
+    // Set min/max dates for appointment date
+    const dateInput = document.getElementById('id_appointment_date');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        const maxDate = new Date();
+        maxDate.setMonth(maxDate.getMonth() + 3);
+        const maxDateStr = maxDate.toISOString().split('T')[0];
+        
+        dateInput.setAttribute('min', today);
+        dateInput.setAttribute('max', maxDateStr);
+    }
+
+    // Form validation enhancement
+    const form = document.getElementById('appointment-form');
+    form.addEventListener('submit', function(e) {
+        const weightInput = document.getElementById('id_weight_check');
+        if (weightInput.value && parseFloat(weightInput.value) < 50) {
+            e.preventDefault();
+            alert('⚠️ Minimum weight of 50 kg is required for blood donation.\n\nPlease ensure you meet this requirement for your safety.');
+            weightInput.focus();
+        }
+    });
+
+});
+</script>
+{% endblock %}

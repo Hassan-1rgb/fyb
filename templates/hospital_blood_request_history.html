@@ -1,0 +1,2202 @@
+{% extends 'hospital_base.html' %}
+
+{% block title %}Blood Request History | Smart Donor Hospital Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap');
+    
+    * {
+        box-sizing: border-box;
+    }
+    
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #ffffff;
+    }
+
+    :root {
+        --hospital-primary: #c41e3a;
+        --hospital-dark: #9b1829;
+        --hospital-darker: #7a1220;
+        --hospital-light: #fef5f5;
+        --hospital-cream: #fef7f9;
+        --hospital-success: #16a34a;
+        --hospital-info: #0284c7;
+        --text-primary: #111827;
+        --text-secondary: #4b5563;
+        --text-muted: #9ca3af;
+        --border-color: #e5e7eb;
+        --bg-gray: #f9fafb;
+        --nav-h: 72px;
+    }
+
+    .history-main-wrapper {
+        margin-top: var(--nav-h);
+        min-height: 100vh;
+        padding-bottom: 4rem;
+        background: linear-gradient(180deg, #fef5f6 0%, #ffffff 100%);
+    }
+
+    .history-hero-banner {
+        position: relative;
+        width: calc(100% + 48px);
+        margin: 24px -24px 0;
+        height: 320px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1a0a10 0%, #4a1520 50%, #2d0815 100%);
+    }
+
+    .history-hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600&q=80');
+        background-size: cover;
+        background-position: center 35%;
+        opacity: 0.35;
+    }
+
+    .history-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(170deg, rgba(60, 10, 20, 0.93) 0%, rgba(196, 30, 58, 0.88) 50%, rgba(100, 15, 30, 0.95) 100%);
+    }
+
+    .history-hero-content {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        height: 100%;
+        padding: 2.5rem 3rem;
+        max-width: 1280px;
+        margin: 0 auto;
+    }
+
+    .history-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 50px;
+        padding: 8px 18px;
+        margin-bottom: 1.5rem;
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .history-hero-badge svg { width: 14px; height: 14px; }
+
+    .history-hero-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.4rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .history-hero-subtitle {
+        font-size: 1.05rem;
+        color: rgba(255,255,255,0.85);
+        max-width: 600px;
+        line-height: 1.6;
+        margin: 0 0 2rem 0;
+    }
+
+    .history-hero-stats {
+        display: flex;
+        gap: 0;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(10px);
+        border-radius: 14px;
+        padding: 6px;
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .history-hero-stat {
+        text-align: center;
+        padding: 14px 28px;
+        position: relative;
+    }
+
+    .history-hero-stat:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1px;
+        height: 28px;
+        background: rgba(255,255,255,0.2);
+    }
+
+    .history-hero-stat-num {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: white;
+        line-height: 1;
+    }
+
+    .history-hero-stat-label {
+        font-size: 0.7rem;
+        color: rgba(255,255,255,0.6);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+        margin-top: 4px;
+    }
+
+    .history-content-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 36px 24px;
+    }
+
+    .filter-section {
+        background: white;
+        border-radius: 18px;
+        border: 1px solid var(--border-color);
+        padding: 24px 28px;
+        margin-bottom: 28px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .filter-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .filter-title-group {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .filter-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--hospital-primary), var(--hospital-dark));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.1rem;
+    }
+
+    .filter-icon svg { width: 20px; height: 20px; stroke-width: 2; fill: none; }
+
+    .filter-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--text-primary);
+    }
+
+    .filter-subtitle {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        font-weight: 600;
+        margin-top: 2px;
+    }
+
+    .search-box {
+        position: relative;
+        width: 320px;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 12px 18px 12px 46px;
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        outline: none;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .search-box input:focus {
+        border-color: var(--hospital-primary);
+        box-shadow: 0 0 0 4px rgba(196,30,58,0.1);
+    }
+
+    .search-box svg {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        width: 16px;
+        height: 16px;
+        stroke-width: 2;
+        fill: none;
+    }
+
+    .filter-tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .filter-tab {
+        padding: 11px 22px;
+        border-radius: 10px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg-gray);
+        color: var(--text-secondary);
+        text-decoration: none;
+        outline: none;
+    }
+
+    .filter-tab:hover {
+        background: var(--hospital-light);
+        color: var(--hospital-primary);
+        border-color: rgba(196,30,58,0.2);
+        transform: translateY(-2px);
+    }
+
+    .filter-tab.active {
+        background: var(--hospital-primary);
+        color: white;
+        border-color: var(--hospital-primary);
+        box-shadow: 0 4px 16px rgba(196,30,58,0.3);
+    }
+
+    .filter-tab .count-badge {
+        background: rgba(255,255,255,0.25);
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 800;
+    }
+
+    .filter-tab.active .count-badge {
+        background: rgba(255,255,255,0.35);
+    }
+
+    .filter-tab[data-status="completed"] { background: #ecfdf5; color: #059669; }
+    .filter-tab[data-status="completed"]:hover,
+    .filter-tab[data-status="completed"].active { background: #059669; color: white; }
+
+    .filter-tab[data-status="pending"] { background: #fffbeb; color: #d97706; }
+    .filter-tab[data-status="pending"]:hover,
+    .filter-tab[data-status="pending"].active { background: #d97706; color: white; }
+
+    .filter-tab[data-status="cancelled"] { background: #f3f4f6; color: #6b7280; }
+    .filter-tab[data-status="cancelled"]:hover,
+    .filter-tab[data-status="cancelled"].active { background: #6b7280; color: white; }
+
+    .requests-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 20px;
+        margin-bottom: 32px;
+    }
+
+    .request-card {
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+        cursor: default;
+    }
+
+    .request-card:hover {
+        box-shadow: 0 12px 36px rgba(196,30,58,0.15);
+        transform: translateY(-4px);
+        border-color: rgba(196,30,58,0.3);
+    }
+
+    .request-card-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .patient-info-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .patient-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, var(--hospital-primary), var(--hospital-dark));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.4rem;
+        font-weight: 800;
+        font-family: 'Space Grotesk', sans-serif;
+        flex-shrink: 0;
+    }
+
+    .patient-info-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .patient-name {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .patient-phone {
+        font-size: 0.88rem;
+        color: var(--hospital-primary);
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .patient-phone svg { 
+        width: 14px; 
+        height: 14px; 
+        stroke-width: 2; 
+        fill: none; 
+        flex-shrink: 0;
+    }
+
+    .patient-phone a {
+        color: inherit;
+        text-decoration: none;
+        transition: opacity 0.2s;
+    }
+
+    .patient-phone a:hover { opacity: 0.75; }
+
+    .date-display {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        background: var(--hospital-light);
+        border-radius: 10px;
+        border-left: 4px solid var(--hospital-primary);
+    }
+
+    .date-display svg { 
+        color: var(--hospital-primary); 
+        width: 16px; 
+        height: 16px; 
+        stroke-width: 2; 
+        fill: none; 
+        flex-shrink: 0;
+    }
+
+    .date-display span {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+    }
+
+    .date-display strong { color: var(--text-primary); }
+
+    .status-badge-mini {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        width: fit-content;
+    }
+
+    .status-badge-mini.completed { background: #ecfdf5; color: #059669; }
+    .status-badge-mini.pending { background: #fffbeb; color: #d97706; }
+    .status-badge-mini.cancelled { background: #f3f4f6; color: #6b7280; }
+
+    .view-details-btn {
+        width: 100%;
+        padding: 13px 20px;
+        border-radius: 11px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        border: none;
+        background: linear-gradient(135deg, var(--hospital-primary), var(--hospital-dark));
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 4px 14px rgba(196,30,58,0.25);
+        outline: none;
+    }
+
+    .view-details-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(196,30,58,0.35);
+    }
+
+    .view-details-btn svg { 
+        width: 16px; 
+        height: 16px; 
+        stroke-width: 2; 
+        fill: none; 
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 18px;
+        border: 2px dashed var(--border-color);
+        grid-column: 1 / -1;
+    }
+
+    .empty-state-icon {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 1.5rem;
+        background: var(--bg-gray);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: var(--text-muted);
+        opacity: 0.5;
+    }
+
+    .empty-state-icon svg {
+        width: 40px;
+        height: 40px;
+        stroke-width: 1.5;
+        fill: none;
+    }
+
+    .empty-state h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+    }
+
+    .empty-state p { color: var(--text-muted); font-size: 0.92rem; font-weight: 600; }
+
+    .pagination-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 32px;
+        padding: 20px;
+        background: white;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+    }
+
+    .pagination-btn {
+        padding: 10px 18px;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        cursor: pointer;
+        border: 2px solid var(--border-color);
+        background: white;
+        color: var(--text-secondary);
+        transition: all 0.2s ease;
+        font-family: 'Space Grotesk', sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        outline: none;
+    }
+
+    .pagination-btn svg { width: 14px; height: 14px; stroke-width: 2; fill: none; }
+
+    .pagination-btn:hover:not(:disabled) {
+        border-color: var(--hospital-primary);
+        color: var(--hospital-primary);
+        transform: translateY(-2px);
+    }
+
+    .pagination-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .pagination-info { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; padding: 0 12px; }
+
+    /* ============================================
+       MODAL STYLES - FULLY FIXED
+       ============================================ */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(8px);
+        z-index: 999999;
+    }
+
+    .modal-overlay.show-modal {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    @keyframes fadeIn { 
+        from { opacity: 0; } 
+        to { opacity: 1; } 
+    }
+
+    @keyframes slideUp {
+        from { 
+            opacity: 0; 
+            transform: translateY(40px) scale(0.95); 
+        }
+        to { 
+            opacity: 1; 
+            transform: translateY(0) scale(1); 
+        }
+    }
+
+    .modal-container {
+        background: white;
+        border-radius: 20px;
+        width: 100%;
+        max-width: 750px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+        animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+    }
+
+    .modal-header {
+        padding: 24px 28px;
+        border-bottom: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(135deg, var(--hospital-primary), var(--hospital-dark));
+        color: white;
+        border-radius: 20px 20px 0 0;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .modal-header-icon {
+        width: 48px;
+        height: 48px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-header-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke-width: 2;
+        fill: none;
+    }
+
+    .modal-header-text h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.35rem;
+        font-weight: 800;
+        margin-bottom: 4px;
+        letter-spacing: -0.01em;
+    }
+
+    .modal-header-text p { 
+        font-size: 0.82rem; 
+        opacity: 0.9; 
+        font-weight: 500; 
+        margin: 0;
+    }
+
+    .modal-close-btn {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        cursor: pointer;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        outline: none;
+        flex-shrink: 0;
+    }
+
+    .modal-close-btn:hover {
+        background: rgba(255, 255, 255, 0.35);
+        transform: rotate(90deg);
+    }
+
+    .modal-close-btn svg {
+        width: 18px;
+        height: 18px;
+        stroke-width: 2.5;
+        fill: none;
+    }
+
+    .modal-body { 
+        padding: 28px; 
+    }
+
+    .modal-section { 
+        margin-bottom: 24px; 
+    }
+    
+    .modal-section:last-child { 
+        margin-bottom: 0; 
+    }
+
+    .modal-section-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .modal-section-title svg { 
+        color: var(--hospital-primary); 
+        width: 18px; 
+        height: 18px; 
+        stroke-width: 2; 
+        fill: none; 
+    }
+
+    .patient-profile-modal {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 22px;
+        background: linear-gradient(135deg, var(--hospital-light), #ffffff);
+        border-radius: 14px;
+        border: 2px solid rgba(196,30,58,0.15);
+        margin-bottom: 24px;
+    }
+
+    .patient-profile-avatar {
+        width: 76px;
+        height: 76px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, var(--hospital-primary), var(--hospital-dark));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.9rem;
+        font-weight: 800;
+        font-family: 'Space Grotesk', sans-serif;
+        flex-shrink: 0;
+    }
+
+    .patient-profile-info h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 5px;
+        margin-top: 0;
+    }
+
+    .patient-profile-info p {
+        font-size: 0.87rem;
+        color: var(--text-secondary);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+    }
+
+    .patient-profile-info p svg { 
+        color: var(--hospital-primary); 
+        width: 14px; 
+        height: 14px; 
+        stroke-width: 2; 
+        fill: none; 
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .detail-item {
+        background: var(--bg-gray);
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+    }
+
+    .detail-item.full-width { 
+        grid-column: 1 / -1; 
+    }
+
+    .detail-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .detail-label svg { 
+        width: 13px; 
+        height: 13px; 
+        stroke-width: 2; 
+        fill: none; 
+        color: var(--hospital-primary); 
+    }
+
+    .detail-value {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.4;
+    }
+
+    .detail-value.highlight { 
+        color: var(--hospital-primary); 
+        font-size: 1.05rem; 
+    }
+
+    .meta-badges-row { 
+        display: flex; 
+        flex-wrap: wrap; 
+        gap: 10px; 
+        margin-bottom: 16px; 
+    }
+
+    .meta-badge-detail {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .meta-badge-detail.blood { 
+        background: var(--hospital-light); 
+        color: var(--hospital-primary); 
+        border: 1px solid rgba(196,30,58,0.2); 
+    }
+    
+    .meta-badge-detail.emergency { 
+        background: #fef2f2; 
+        color: #dc2626; 
+        border: 1px solid rgba(220, 38, 38, 0.2); 
+    }
+    
+    .meta-badge-detail.urgent { 
+        background: #fff7ed; 
+        color: #ea580c; 
+        border: 1px solid rgba(234, 88, 12, 0.2); 
+    }
+    
+    .meta-badge-detail.units { 
+        background: #eff6ff; 
+        color: #2563eb; 
+        border: 1px solid rgba(37, 99, 235, 0.2); 
+    }
+    
+    .meta-badge-detail.component { 
+        background: #ede9fe; 
+        color: #7c3aed; 
+        border: 1px solid rgba(124, 58, 237, 0.2); 
+    }
+
+    .meta-badge-detail svg {
+        width: 14px;
+        height: 14px;
+        stroke-width: 2;
+        fill: none;
+    }
+
+    .status-banner-modal {
+        padding: 16px 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 0.92rem;
+    }
+
+    .status-banner-modal.completed { 
+        background: #ecfdf5; 
+        color: #065f46; 
+        border-left: 5px solid #10b981; 
+    }
+    
+    .status-banner-modal.pending { 
+        background: #fffbeb; 
+        color: #92400e; 
+        border-left: 5px solid #f59e0b; 
+    }
+    
+    .status-banner-modal.cancelled { 
+        background: #f3f4f6; 
+        color: #4b5563; 
+        border-left: 5px solid #9ca3af; 
+    }
+    
+    .status-banner-modal svg { 
+        width: 20px; 
+        height: 20px; 
+        stroke-width: 2; 
+        fill: none; 
+        flex-shrink: 0;
+    }
+
+    .donor-info-box-modal {
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 20px;
+        font-size: 0.88rem;
+        color: #065f46;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .donor-info-box-modal svg { 
+        width: 24px; 
+        height: 24px; 
+        stroke-width: 2; 
+        fill: none; 
+        color: #059669; 
+        margin-top: 2px; 
+        flex-shrink: 0;
+    }
+    
+    .donor-info-box-modal strong { 
+        color: #047857; 
+    }
+
+    .clinician-info-box {
+        background: #fef3c7;
+        border: 1px solid #fde68a;
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 20px;
+        font-size: 0.87rem;
+        color: #92400e;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .clinician-info-box svg { 
+        width: 24px; 
+        height: 24px; 
+        stroke-width: 2; 
+        fill: none; 
+        color: #d97706; 
+        margin-top: 2px; 
+        flex-shrink: 0;
+    }
+    
+    .clinician-info-box strong { 
+        color: #b45309; 
+    }
+
+    .description-box {
+        background: #f3e8ff;
+        border: 1px solid #ddd6fe;
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 20px;
+        font-size: 0.88rem;
+        color: #6b21a8;
+        line-height: 1.6;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .description-box svg {
+        width: 20px;
+        height: 20px;
+        stroke-width: 2;
+        fill: none;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .description-box strong { 
+        color: #7c3aed; 
+    }
+
+    .modal-footer {
+        padding: 20px 28px;
+        border-top: 2px solid var(--border-color);
+        background: var(--bg-gray);
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        border-radius: 0 0 20px 20px;
+        position: sticky;
+        bottom: 0;
+    }
+
+    .btn-modal {
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        outline: none;
+    }
+
+    .btn-modal-secondary { 
+        background: white; 
+        color: var(--text-secondary); 
+        border: 2px solid var(--border-color); 
+    }
+    
+    .btn-modal-secondary:hover { 
+        border-color: var(--text-muted); 
+        background: var(--bg-gray); 
+    }
+
+    .btn-modal-primary { 
+        background: var(--hospital-primary); 
+        color: white; 
+        box-shadow: 0 4px 14px rgba(196,30,58,0.3); 
+    }
+    
+    .btn-modal-primary:hover { 
+        background: var(--hospital-dark); 
+        transform: translateY(-2px); 
+        box-shadow: 0 6px 20px rgba(196,30,58,0.4); 
+    }
+
+    .btn-modal svg { 
+        width: 16px; 
+        height: 16px; 
+        stroke-width: 2; 
+        fill: none; 
+    }
+
+    @media (max-width: 1024px) {
+        .requests-grid { 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+        }
+        
+        .modal-container { 
+            max-width: 90%; 
+        }
+        
+        .detail-grid { 
+            grid-template-columns: 1fr; 
+        }
+    }
+
+    @media (max-width: 768px) {
+        :root { 
+            --nav-h: auto; 
+        }
+        
+        .history-hero-banner { 
+            height: 280px; 
+            margin: 16px -14px 0; 
+            width: calc(100% + 28px); 
+        }
+        
+        .history-hero-content { 
+            padding: 2rem 1.5rem; 
+        }
+        
+        .history-hero-title { 
+            font-size: 1.8rem; 
+        }
+        
+        .history-hero-stats { 
+            flex-wrap: wrap; 
+        }
+        
+        .history-hero-stat { 
+            padding: 10px 20px; 
+        }
+        
+        .history-hero-stat:not(:last-child)::after { 
+            display: none; 
+        }
+        
+        .filter-section { 
+            padding: 18px 20px; 
+        }
+        
+        .filter-header { 
+            flex-direction: column; 
+            align-items: stretch; 
+        }
+        
+        .search-box { 
+            width: 100%; 
+        }
+        
+        .filter-tabs { 
+            overflow-x: auto; 
+            flex-wrap: nowrap; 
+            padding-bottom: 8px; 
+        }
+        
+        .filter-tab { 
+            flex-shrink: 0; 
+        }
+        
+        .requests-grid { 
+            grid-template-columns: 1fr; 
+        }
+        
+        .history-content-container { 
+            padding: 24px 16px; 
+        }
+        
+        .modal-container { 
+            max-width: 100%; 
+            margin: 10px; 
+            max-height: 95vh; 
+        }
+        
+        .modal-header { 
+            padding: 20px; 
+        }
+        
+        .modal-body { 
+            padding: 20px; 
+        }
+        
+        .modal-footer { 
+            flex-direction: column; 
+            padding: 16px 20px; 
+        }
+        
+        .btn-modal { 
+            width: 100%; 
+            justify-content: center; 
+        }
+        
+        .patient-profile-modal { 
+            flex-direction: column; 
+            text-align: center; 
+        }
+    }
+
+    @media (max-width: 480px) {
+        .history-hero-title { 
+            font-size: 1.5rem; 
+        }
+        
+        .history-hero-stat-num { 
+            font-size: 1.2rem; 
+        }
+        
+        .filter-tabs { 
+            gap: 8px; 
+        }
+        
+        .filter-tab { 
+            padding: 9px 16px; 
+            font-size: 0.8rem; 
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- MAIN WRAPPER -->
+<div class="history-main-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="history-hero-banner">
+        <div class="history-hero-bg"></div>
+        <div class="history-hero-overlay"></div>
+        <div class="history-hero-content">
+            <div class="history-hero-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg> 
+                Request Management
+            </div>
+            <h1 class="history-hero-title">Blood Request History</h1>
+            <p class="history-hero-subtitle">Track and manage all blood requests — monitor pending submissions, view completed donations, and review cancelled requests.</p>
+            <div class="history-hero-stats">
+                <div class="history-hero-stat">
+                    <div class="history-hero-stat-num">{{ pending_count|default:"0" }}</div>
+                    <div class="history-hero-stat-label">Pending</div>
+                </div>
+                <div class="history-hero-stat">
+                    <div class="history-hero-stat-num">{{ completed_count|default:"0" }}</div>
+                    <div class="history-hero-stat-label">Completed</div>
+                </div>
+                <div class="history-hero-stat">
+                    <div class="history-hero-stat-num">{{ cancelled_count|default:"0" }}</div>
+                    <div class="history-hero-stat-label">Cancelled</div>
+                </div>
+                <div class="history-hero-stat">
+                    <div class="history-hero-stat-num">{{ total_requests|default:"0" }}</div>
+                    <div class="history-hero-stat-label">Total</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENT CONTAINER -->
+    <div class="history-content-container">
+
+        <!-- FILTER SECTION -->
+        <div class="filter-section">
+            <div class="filter-header">
+                <div class="filter-title-group">
+                    <div class="filter-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="filter-title">Filter Requests</div>
+                        <div class="filter-subtitle">Quickly find specific requests by status</div>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search by patient name or phone...">
+                </div>
+            </div>
+            
+            <div class="filter-tabs">
+                <button type="button" class="filter-tab active" data-status="all" onclick="filterRequests(event, 'all')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg> 
+                    All Requests
+                    <span class="count-badge">{{ total_requests|default:"0" }}</span>
+                </button>
+                <button type="button" class="filter-tab" data-status="pending" onclick="filterRequests(event, 'pending')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg> 
+                    Pending
+                    <span class="count-badge">{{ pending_count|default:"0" }}</span>
+                </button>
+                <button type="button" class="filter-tab" data-status="completed" onclick="filterRequests(event, 'completed')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg> 
+                    Completed
+                    <span class="count-badge">{{ completed_count|default:"0" }}</span>
+                </button>
+                <button type="button" class="filter-tab" data-status="cancelled" onclick="filterRequests(event, 'cancelled')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                    </svg> 
+                    Cancelled
+                    <span class="count-badge">{{ cancelled_count|default:"0" }}</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- REQUESTS GRID -->
+        <div class="requests-grid" id="requestsGrid">
+            
+            {% if all_requests %}
+                
+                {% for req in all_requests %}
+                
+                <div class="request-card" 
+                     data-status="{{ req.status }}" 
+                     data-search="{{ req.patient_name }} {{ req.clinician_contact|default:'' }}"
+                     data-id="{{ req.id }}"
+                     data-patient-name="{{ req.patient_name|default:'N/A' }}"
+                     data-patient-gender="{{ req.patient_gender|default:'N/A' }}"
+                     data-patient-weight="{{ req.patient_weight_kg|default:'N/A' }}"
+                     data-patient-phone="{{ req.clinician_contact|default:'N/A' }}"
+                     data-blood-group="{{ req.blood_group }}"
+                     data-priority="{{ req.priority_level|default:'normal' }}"
+                     data-urgency="{{ req.urgency|default:'normal' }}"
+                     data-units="{{ req.quantity_units|default:1 }}"
+                     data-component="{{ req.component_type|default:'Whole Blood' }}"
+                     data-diagnosis="{{ req.diagnosis|default:'N/A' }}"
+                     data-hemoglobin="{{ req.hemoglobin|default:'N/A' }}"
+                     data-platelet="{{ req.platelet_count|default:'N/A' }}"
+                     data-inr="{{ req.inr_level|default:'N/A' }}"
+                     data-description="{{ req.description|default:'N/A' }}"
+                     data-clinician="{{ req.clinician_name|default:'N/A' }}"
+                     data-clinician-contact="{{ req.clinician_contact|default:'N/A' }}"
+                     data-consent="{{ req.informed_consent_confirmed|default:'No' }}"
+                     data-created="{{ req.created_at|date:'M d, Y g:i A' }}"
+                     data-created-date="{{ req.created_at|date:'l, F d, Y' }}"
+                     data-completed="{{ req.completed_at|date:'F d, Y'|default:'Not yet' }}"
+                     data-donor="{% if req.accepted_by %}{{ req.accepted_by.user.get_full_name|default:req.accepted_by.user.username }}{% else %}None{% endif %}"
+                     data-donor-blood="{% if req.accepted_by.blood_group %}{{ req.accepted_by.blood_group }}{% endif %}"
+                     data-donor-phone="{% if req.accepted_by.phone %}{{ req.accepted_by.phone }}{% endif %}">
+                    
+                    <div class="request-card-body">
+                        
+                        <div class="patient-info-row">
+                            <div class="patient-avatar">
+                                {{ req.patient_name.0|default:'P' }}
+                            </div>
+                            <div class="patient-info-text">
+                                <div class="patient-name">{{ req.patient_name|default:'N/A' }}</div>
+                                {% if req.clinician_contact %}
+                                <div class="patient-phone">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                                    </svg>
+                                    <a href="tel:{{ req.clinician_contact }}">{{ req.clinician_contact }}</a>
+                                </div>
+                                {% else %}
+                                <div class="patient-phone" style="color:#9ca3af;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <line x1="1" y1="1" x2="23" y2="23"/>
+                                        <path d="M16.5 12.5l-3 3L9 11l3-3"/>
+                                    </svg> 
+                                    No contact provided
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="date-display">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <span><strong>Created:</strong> {{ req.created_at|date:"M d, Y" }} at {{ req.created_at|date:"g:i A" }}</span>
+                        </div>
+
+                        <div class="status-badge-mini {% if req.status == 'completed' %}completed{% elif req.status == 'cancelled' %}cancelled{% else %}pending{% endif %}">
+                            {% if req.status == 'completed' %}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14" stroke-width="2.5">
+                                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg> 
+                                Completed
+                            {% elif req.status == 'cancelled' %}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14" stroke-width="2.5">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="15" y1="9" x2="9" y2="15"/>
+                                    <line x1="9" y1="9" x2="15" y2="15"/>
+                                </svg> 
+                                Cancelled
+                            {% else %}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="14" height="14" stroke-width="2.5">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg> 
+                                {{ req.status|title }}
+                            {% endif %}
+                        </div>
+
+                        <button type="button" class="view-details-btn" data-request-id="{{ req.id }}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg> 
+                            View Full Details
+                        </button>
+                        
+                    </div>
+                </div>
+                {% endfor %}
+
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                    </div>
+                    <h3>No Requests Found</h3>
+                    <p>There are no blood requests matching your current filter criteria.</p>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <!-- PAGINATION -->
+        {% if all_requests|length > 0 %}
+        <div class="pagination-wrapper">
+            <button type="button" class="pagination-btn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg> 
+                Previous
+            </button>
+            <span class="pagination-info">Showing {{ all_requests|length }} of {{ total_requests|default:all_requests|length }} requests</span>
+            <button type="button" class="pagination-btn" disabled>
+                Next 
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </button>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- ============================================
+     DETAIL MODAL POPUP
+     ============================================ -->
+<div class="modal-overlay" id="detailModal">
+    
+    <div class="modal-container">
+        
+        <div class="modal-header">
+            <div style="display:flex;align-items:center;gap:16px;">
+                <div class="modal-header-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <line x1="9" y1="18" x2="15" y2="18"/>
+                    </svg>
+                </div>
+                <div class="modal-header-text">
+                    <h2>Blood Request Details</h2>
+                    <p>Complete request information &amp; medical data</p>
+                </div>
+            </div>
+            <button type="button" class="modal-close-btn" id="modalCloseBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="modal-body">
+            
+            <div class="patient-profile-modal">
+                <div class="patient-profile-avatar" id="modalAvatar">P</div>
+                <div class="patient-profile-info">
+                    <h3 id="modalPatientName">Patient Name</h3>
+                    <p>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                        </svg> 
+                        <span id="modalPhone">Contact Number</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <div class="status-banner-modal" id="modalStatusBanner">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span><strong>PENDING</strong> — Awaiting donor response</span>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
+                    </svg> 
+                    Blood Requirements
+                </div>
+                <div class="meta-badges-row" id="modalBadges">
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg> 
+                    Patient Demographics
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg> 
+                            Request ID
+                        </div>
+                        <div class="detail-value highlight" id="modalRequestId">#REQ-001</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <line x1="19" y1="8" x2="19" y2="16"/>
+                            </svg> 
+                            Gender
+                        </div>
+                        <div class="detail-value" id="modalGender">Male</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 18a8 8 0 118-8 8 8 0 01-8 8z"/>
+                            </svg> 
+                            Weight
+                        </div>
+                        <div class="detail-value" id="modalWeight">72 kg</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                                <line x1="4" y1="22" x2="4" y2="15"/>
+                            </svg> 
+                            Priority
+                        </div>
+                        <div class="detail-value" id="modalPriority">Normal</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg> 
+                    Medical Information
+                </div>
+                
+                <div class="detail-grid" style="margin-bottom:16px;">
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
+                            </svg> 
+                            Hemoglobin
+                        </div>
+                        <div class="detail-value" id="modalHemoglobin">12.5 g/dL</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg> 
+                            Platelet Count
+                        </div>
+                        <div class="detail-value" id="modalPlatelet">250,000/uL</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg> 
+                            INR Level
+                        </div>
+                        <div class="detail-value" id="modalINR">1.0</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9.5 2A2.5 2.5 0 0112 4.5v15a2.5 2.5 0 01-4.96.44 2.5 2.5 0 01-2.96-3.08 3 3 0 01-.34-5.58 2.5 2.5 0 011.32-4.24 2.5 2.5 0 011.98-3A2.5 2.5 0 019.5 2z"/>
+                                <path d="M14.5 2A2.5 2.5 0 0012 4.5v15a2.5 2.5 0 004.96.44 2.5 2.5 0 002.96-3.08 3 3 0 00.34-5.58 2.5 2.5 0 00-1.32-4.24 2.5 2.5 0 00-1.98-3A2.5 2.5 0 0014.5 2z"/>
+                            </svg> 
+                            Component Type
+                        </div>
+                        <div class="detail-value" id="modalComponent">Whole Blood</div>
+                    </div>
+                </div>
+
+                <div style="background:linear-gradient(135deg,#fef2f2,#fff1f2);border:2px solid #fecaca;border-radius:12px;padding:16px 18px;">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:#dc2626;font-size:1.2rem;width:22px;height:22px;stroke-width:2;">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        <strong style="color:#991b1b;font-family:'Space Grotesk';font-size:0.95rem;">DIAGNOSIS</strong>
+                    </div>
+                    <p id="modalDiagnosis" style="color:#7f1d1d;font-size:0.92rem;font-weight:600;line-height:1.6;">Diagnosis details here...</p>
+                </div>
+            </div>
+
+            <div class="modal-section" id="modalDescriptionSection" style="display:none;">
+                <div class="description-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <line x1="9" y1="18" x2="15" y2="18"/>
+                    </svg>
+                    <div>
+                        <strong>Additional Notes / Description:</strong>
+                        <p id="modalDescription" style="margin-top:6px;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg> 
+                    Clinician Information
+                </div>
+                <div class="clinician-info-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <div>
+                        <strong>Treating Clinician:</strong> <span id="modalClinician">Dr. Smith</span><br>
+                        <strong>Contact:</strong> <a href="#" id="modalClinicianPhoneLink" style="color:#92400e;text-decoration:none;font-weight:700;"></a>
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;font-size:0.85rem;color:#166534;font-weight:600;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:#16a34a;width:18px;height:18px;stroke-width:2;">
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Informed Consent: <strong id="modalConsent">Confirmed</strong></span>
+                </div>
+            </div>
+
+            <div class="modal-section" id="modalDonorSection" style="display:none;">
+                <div class="modal-section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 010 7.75"/>
+                    </svg> 
+                    Assigned Donor
+                </div>
+                <div class="donor-info-box-modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <div>
+                        <strong>Accepted By:</strong> <span id="modalDonorName">Donor Name</span>
+                        <span style="background:white;padding:2px 8px;border-radius:5px;margin-left:6px;font-weight:700;" id="modalDonorBlood">(O+)</span>
+                        &bull; 
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:14px;height:14px;stroke-width:2;">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                        </svg> 
+                        <a href="#" style="color:#059669;text-decoration:none;font-weight:700;" id="modalDonorPhoneLink">Phone</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-section">
+                <div class="modal-section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg> 
+                    Timeline
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg> 
+                            Created On
+                        </div>
+                        <div class="detail-value" id="modalCreated">Jan 15, 2025</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg> 
+                            Completed On
+                        </div>
+                        <div class="detail-value" id="modalCompleted">In Progress</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn-modal btn-modal-secondary" id="modalCloseBtnFooter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg> 
+                Close
+            </button>
+            <button type="button" class="btn-modal btn-modal-primary" id="modalPrintBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M6 9V2h12v7"/>
+                    <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                    <rect x="6" y="14" width="12" height="8"/>
+                </svg> 
+                Print Details
+            </button>
+        </div>
+    </div>
+    
+</div>
+
+<!-- ALL JAVASCRIPT - placed inside the content block
+     to ensure it always loads even if the base template
+     does not define an extra_js block -->
+<script>
+(function() {
+    'use strict';
+
+    // ==========================================
+    // UTILITY: Safely get element text
+    // ==========================================
+    function safeText(el) {
+        return el ? (el.textContent || '').trim() : '';
+    }
+
+    function safeSet(el, value) {
+        if (el) el.textContent = value;
+    }
+
+    // ==========================================
+    // FILTER FUNCTIONALITY
+    // ==========================================
+    function filterRequests(event, status) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        
+        // Update active tab
+        var tabs = document.querySelectorAll('.filter-tab');
+        for (var i = 0; i < tabs.length; i++) {
+            tabs[i].classList.remove('active');
+            if (tabs[i].getAttribute('data-status') === status) {
+                tabs[i].classList.add('active');
+            }
+        }
+
+        // Get all cards
+        var cards = document.querySelectorAll('.request-card');
+        var visibleCount = 0;
+
+        // Define pending statuses
+        var pendingStatuses = ['pending', 'submitted', 'draft', 'cross_matching', 'ready', 'issued'];
+
+        // Filter cards based on status
+        for (var j = 0; j < cards.length; j++) {
+            var card = cards[j];
+            var cardStatus = (card.getAttribute('data-status') || '').toLowerCase();
+            
+            if (status === 'all') {
+                card.style.display = '';
+                visibleCount++;
+            } 
+            else if (status === 'pending') {
+                if (pendingStatuses.indexOf(cardStatus) !== -1) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            } 
+            else {
+                if (cardStatus === status.toLowerCase()) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        }
+
+        // Update pagination info
+        var paginationInfo = document.querySelector('.pagination-info');
+        if (paginationInfo) {
+            paginationInfo.textContent = 'Showing ' + visibleCount + ' request' + (visibleCount !== 1 ? 's' : '');
+        }
+
+        // Show/hide empty state
+        var emptyState = document.querySelector('.empty-state');
+        if (emptyState) {
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+        
+        return false;
+    }
+
+    // Make filterRequests available globally for onclick handlers
+    window.filterRequests = filterRequests;
+
+    // ==========================================
+    // SEARCH FUNCTIONALITY
+    // ==========================================
+    function initSearch() {
+        var searchInput = document.getElementById('searchInput');
+        if (!searchInput) return;
+
+        searchInput.addEventListener('input', function(e) {
+            var searchTerm = e.target.value.toLowerCase().trim();
+            var cards = document.querySelectorAll('.request-card');
+            
+            for (var i = 0; i < cards.length; i++) {
+                var card = cards[i];
+                var searchText = (card.getAttribute('data-search') || '').toLowerCase();
+                
+                if (searchText.indexOf(searchTerm) !== -1 || searchTerm === '') {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    }
+
+    // ==========================================
+    // MODAL FUNCTIONALITY - COMPLETELY REWRITTEN
+    // ==========================================
+
+    function extractRequestData(card) {
+        var getAttr = function(attr) {
+            var val = card.getAttribute('data-' + attr);
+            return (val !== null && val !== undefined) ? val : 'N/A';
+        };
+
+        return {
+            id: getAttr('id'),
+            patientName: getAttr('patient-name'),
+            gender: getAttr('patient-gender'),
+            weight: getAttr('patient-weight'),
+            phone: getAttr('patient-phone'),
+            bloodGroup: getAttr('blood-group'),
+            priority: getAttr('priority'),
+            urgency: getAttr('urgency'),
+            units: parseInt(getAttr('units')) || 1,
+            component: getAttr('component'),
+            diagnosis: getAttr('diagnosis'),
+            hemoglobin: getAttr('hemoglobin'),
+            platelet: getAttr('platelet'),
+            inr: getAttr('inr'),
+            description: getAttr('description'),
+            clinician: getAttr('clinician'),
+            clinicianContact: getAttr('clinician-contact'),
+            consent: getAttr('consent'),
+            created: getAttr('created'),
+            createdDate: getAttr('created-date'),
+            completed: getAttr('completed'),
+            status: getAttr('status'),
+            donor: getAttr('donor'),
+            donorBlood: getAttr('donor-blood'),
+            donorPhone: getAttr('donor-phone')
+        };
+    }
+
+    function populateModal(data) {
+        // PATIENT PROFILE HEADER
+        var avatarEl = document.getElementById('modalAvatar');
+        var patientNameEl = document.getElementById('modalPatientName');
+        var phoneEl = document.getElementById('modalPhone');
+        
+        if (avatarEl) avatarEl.textContent = data.patientName.charAt(0).toUpperCase();
+        if (patientNameEl) patientNameEl.textContent = data.patientName;
+        if (phoneEl) phoneEl.textContent = data.phone !== 'N/A' ? data.phone : 'No contact provided';
+        
+        // STATUS BANNER
+        var statusBanner = document.getElementById('modalStatusBanner');
+        if (statusBanner) {
+            var statusLower = data.status.toLowerCase();
+            statusBanner.className = 'status-banner-modal';
+            
+            if (statusLower === 'completed') {
+                statusBanner.classList.add('completed');
+                statusBanner.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span><strong>COMPLETED</strong> — Blood successfully donated</span>';
+            } else if (statusLower === 'cancelled') {
+                statusBanner.classList.add('cancelled');
+                statusBanner.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><span><strong>CANCELLED</strong> — Request was cancelled</span>';
+            } else {
+                statusBanner.classList.add('pending');
+                statusBanner.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span><strong>' + data.status.toUpperCase() + '</strong> — Awaiting donor response</span>';
+            }
+        }
+        
+        // BLOOD REQUIREMENTS BADGES
+        var badgesEl = document.getElementById('modalBadges');
+        if (badgesEl) {
+            var badgesHTML = '';
+            badgesHTML += '<span class="meta-badge-detail blood">';
+            badgesHTML += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg> ';
+            badgesHTML += data.bloodGroup;
+            badgesHTML += '</span>';
+            
+            badgesHTML += '<span class="meta-badge-detail units">';
+            badgesHTML += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> ';
+            badgesHTML += data.units + ' Unit' + (data.units > 1 ? 's' : '');
+            badgesHTML += '</span>';
+            
+            badgesHTML += '<span class="meta-badge-detail component">';
+            badgesHTML += '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9.5 2A2.5 2.5 0 0112 4.5v15a2.5 2.5 0 01-4.96.44 2.5 2.5 0 01-2.96-3.08 3 3 0 01-.34-5.58 2.5 2.5 0 011.32-4.24 2.5 2.5 0 011.98-3A2.5 2.5 0 019.5 2z"/><path d="M14.5 2A2.5 2.5 0 0012 4.5v15a2.5 2.5 0 004.96.44 2.5 2.5 0 002.96-3.08 3 3 0 00.34-5.58 2.5 2.5 0 00-1.32-4.24 2.5 2.5 0 00-1.98-3A2.5 2.5 0 0014.5 2z"/></svg> ';
+            badgesHTML += data.component;
+            badgesHTML += '</span>';
+            
+            if (data.priority && data.priority.toLowerCase() === 'emergency') {
+                badgesHTML += '<span class="meta-badge-detail emergency"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg> Emergency</span>';
+            } else if (data.priority && data.priority.toLowerCase() === 'urgent') {
+                badgesHTML += '<span class="meta-badge-detail urgent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Urgent</span>';
+            }
+            
+            badgesEl.innerHTML = badgesHTML;
+        }
+        
+        // PATIENT DEMOGRAPHICS
+        var requestIdEl = document.getElementById('modalRequestId');
+        var genderEl = document.getElementById('modalGender');
+        var weightEl = document.getElementById('modalWeight');
+        var priorityEl = document.getElementById('modalPriority');
+        
+        if (requestIdEl) requestIdEl.textContent = '#' + data.id;
+        if (genderEl) genderEl.textContent = data.gender || 'N/A';
+        if (weightEl) weightEl.textContent = (data.weight !== 'N/A') ? data.weight + ' kg' : 'N/A';
+        if (priorityEl) priorityEl.textContent = data.priority ? data.priority.charAt(0).toUpperCase() + data.priority.slice(1) : 'Normal';
+        
+        // MEDICAL INFORMATION
+        var hemoglobinEl = document.getElementById('modalHemoglobin');
+        var plateletEl = document.getElementById('modalPlatelet');
+        var inrEl = document.getElementById('modalINR');
+        var componentEl = document.getElementById('modalComponent');
+        var diagnosisEl = document.getElementById('modalDiagnosis');
+        
+        if (hemoglobinEl) hemoglobinEl.textContent = (data.hemoglobin !== 'N/A') ? data.hemoglobin + ' g/dL' : 'N/A';
+        if (plateletEl) plateletEl.textContent = (data.platelet !== 'N/A') ? data.platelet + '/uL' : 'N/A';
+        if (inrEl) inrEl.textContent = data.inr || 'N/A';
+        if (componentEl) componentEl.textContent = data.component || 'Whole Blood';
+        if (diagnosisEl) diagnosisEl.textContent = data.diagnosis || 'No diagnosis provided';
+        
+        // DESCRIPTION
+        var descSection = document.getElementById('modalDescriptionSection');
+        var descEl = document.getElementById('modalDescription');
+        
+        if (descSection && descEl) {
+            if (data.description && data.description !== 'N/A') {
+                descSection.style.display = 'block';
+                descEl.textContent = data.description;
+            } else {
+                descSection.style.display = 'none';
+            }
+        }
+        
+        // CLINICIAN INFO
+        var clinicianEl = document.getElementById('modalClinician');
+        var clinicianPhoneLink = document.getElementById('modalClinicianPhoneLink');
+        
+        if (clinicianEl) clinicianEl.textContent = data.clinician || 'N/A';
+        
+        if (clinicianPhoneLink) {
+            if (data.clinicianContact && data.clinicianContact !== 'N/A') {
+                clinicianPhoneLink.href = 'tel:' + data.clinicianContact;
+                clinicianPhoneLink.textContent = data.clinicianContact;
+                clinicianPhoneLink.style.display = 'inline';
+            } else {
+                clinicianPhoneLink.style.display = 'none';
+            }
+        }
+        
+        var consentEl = document.getElementById('modalConsent');
+        if (consentEl) {
+            var consentVal = (data.consent || '').toLowerCase();
+            if (consentVal === 'yes' || consentVal === 'true' || consentVal === '1') {
+                consentEl.textContent = 'Confirmed';
+                consentEl.style.color = '#059669';
+            } else {
+                consentEl.textContent = 'Not Confirmed';
+                consentEl.style.color = '#dc2626';
+            }
+        }
+        
+        // DONOR INFO
+        var donorSection = document.getElementById('modalDonorSection');
+        var donorNameEl = document.getElementById('modalDonorName');
+        var donorBloodEl = document.getElementById('modalDonorBlood');
+        var donorPhoneLink = document.getElementById('modalDonorPhoneLink');
+        
+        if (donorSection) {
+            if (data.donor && data.donor !== 'None' && data.donor !== 'N/A') {
+                donorSection.style.display = 'block';
+                
+                if (donorNameEl) donorNameEl.textContent = data.donor;
+                
+                if (donorBloodEl) {
+                    if (data.donorBlood && data.donorBlood !== 'N/A') {
+                        donorBloodEl.textContent = '(' + data.donorBlood + ')';
+                        donorBloodEl.style.display = 'inline';
+                    } else {
+                        donorBloodEl.style.display = 'none';
+                    }
+                }
+                
+                if (donorPhoneLink) {
+                    if (data.donorPhone && data.donorPhone !== 'N/A') {
+                        donorPhoneLink.href = 'tel:' + data.donorPhone;
+                        donorPhoneLink.textContent = data.donorPhone;
+                        donorPhoneLink.style.display = 'inline';
+                    } else {
+                        donorPhoneLink.style.display = 'none';
+                    }
+                }
+            } else {
+                donorSection.style.display = 'none';
+            }
+        }
+        
+        // TIMESTAMPS
+        var createdEl = document.getElementById('modalCreated');
+        var completedEl = document.getElementById('modalCompleted');
+        
+        if (createdEl) createdEl.textContent = data.createdDate !== 'N/A' ? data.createdDate : data.created;
+        if (completedEl) completedEl.textContent = data.completed || 'In Progress';
+    }
+
+    function openDetailModal(card) {
+        if (!card) {
+            console.error('[BloodRequestHistory] Could not find request card');
+            return;
+        }
+        
+        // Extract data from the card
+        var data = extractRequestData(card);
+        
+        // Populate the modal with data
+        populateModal(data);
+        
+        // Show the modal
+        var modal = document.getElementById('detailModal');
+        if (modal) {
+            modal.classList.add('show-modal');
+            document.body.style.overflow = 'hidden';
+        } else {
+            console.error('[BloodRequestHistory] Modal element #detailModal not found!');
+        }
+    }
+
+    function closeDetailModal() {
+        var modal = document.getElementById('detailModal');
+        if (modal) {
+            modal.classList.remove('show-modal');
+            document.body.style.overflow = '';
+        }
+    }
+
+    // ==========================================
+    // EVENT LISTENERS - ROBUST ATTACHMENT
+    // Using BOTH event delegation AND direct binding
+    // ==========================================
+    
+    function initEventListeners() {
+        var modal = document.getElementById('detailModal');
+        var closeBtn = document.getElementById('modalCloseBtn');
+        var closeBtnFooter = document.getElementById('modalCloseBtnFooter');
+        var printBtn = document.getElementById('modalPrintBtn');
+
+        // ---- Close modal: X button ----
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                closeDetailModal();
+            });
+        }
+
+        // ---- Close modal: Footer Close button ----
+        if (closeBtnFooter) {
+            closeBtnFooter.addEventListener('click', function(e) {
+                e.preventDefault();
+                closeDetailModal();
+            });
+        }
+
+        // ---- Print button ----
+        if (printBtn) {
+            printBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.print();
+            });
+        }
+
+        // ---- Close on overlay click ----
+        if (modal) {
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeDetailModal();
+                }
+            });
+        }
+
+        // ---- Close on Escape key ----
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' || e.keyCode === 27) {
+                closeDetailModal();
+            }
+        });
+
+        // ==========================================
+        // KEY FIX: Event Delegation for "View Details" buttons
+        // This works EVEN IF buttons are dynamically added
+        // ==========================================
+        document.addEventListener('click', function(e) {
+            // Find if click was on or inside a .view-details-btn
+            var btn = e.target.closest('.view-details-btn');
+            if (btn) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Find the parent request card
+                var card = btn.closest('.request-card');
+                if (card) {
+                    openDetailModal(card);
+                } else {
+                    console.error('[BloodRequestHistory] Button clicked but no parent .request-card found');
+                }
+            }
+        });
+
+        // Also bind directly to each button as a fallback
+        var detailButtons = document.querySelectorAll('.view-details-btn');
+        for (var i = 0; i < detailButtons.length; i++) {
+            (function(button) {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    var card = button.closest('.request-card');
+                    if (card) {
+                        openDetailModal(card);
+                    }
+                });
+            })(detailButtons[i]);
+        }
+    }
+
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+    
+    // Run when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+            initSearch();
+            initEventListeners();
+            filterRequests(null, 'all');
+        });
+    } else {
+        // DOM already loaded (script is at bottom of content block)
+        initSearch();
+        initEventListeners();
+        filterRequests(null, 'all');
+    }
+
+})();
+</script>
+
+{% endblock %}
+
+
+{% block extra_js %}
+{% endblock %}

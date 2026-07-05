@@ -1,0 +1,1480 @@
+{% extends 'donor_base.html' %}
+
+{% block title %}Donor Portal | Smart Donor{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --donor-primary: #c41e3a;
+        --donor-dark: #9b1829;
+        --donor-darker: #7a1220;
+        --donor-light: #fef5f5;
+        --donor-cream: #fef7f9;
+        --donor-accent: #d97706;
+        --donor-success: #16a34a;
+        --donor-info: #0284c7;
+        --donor-shadow: 0 8px 32px rgba(196, 30, 58, 0.15);
+        --donor-shadow-lg: 0 20px 60px rgba(196, 30, 58, 0.2);
+        --nav-h: 72px;
+    }
+
+    /* ═════════ MAIN WRAPPER ═════════ */
+    .donor-main-wrapper {
+        margin-top: 0;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #faf5f6 0%, #f8f2f4 40%, #ffffff 100%);
+        position: relative;
+    }
+
+    .donor-main-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 400px;
+        background: radial-gradient(ellipse at 50% -10%, rgba(196, 30, 58, 0.06) 0%, transparent 70%);
+        pointer-events: none;
+    }
+
+    /* ═════════ HERO BANNER ═════════ */
+    .donor-hero-banner {
+        position: relative;
+        width: calc(100% + 48px);
+        margin: 24px -24px 0;
+        height: 380px;
+        overflow: hidden;
+    }
+
+    .donor-hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=1600&q=85');
+        background-size: cover;
+        background-position: center 35%;
+        transform: scale(1.05);
+        animation: heroZoom 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+        0% { transform: scale(1.05); }
+        100% { transform: scale(1.15); }
+    }
+
+    .donor-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            170deg,
+            rgba(60, 10, 25, 0.85) 0%,
+            rgba(196, 30, 58, 0.75) 40%,
+            rgba(140, 20, 40, 0.88) 100%
+        );
+        z-index: 1;
+    }
+
+    .donor-hero-grain {
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .donor-hero-pattern {
+        position: absolute;
+        inset: 0;
+        background-image:
+            radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 45%),
+            radial-gradient(circle at 80% 30%, rgba(255,255,255,0.04) 0%, transparent 35%),
+            radial-gradient(circle at 60% 80%, rgba(255,255,255,0.03) 0%, transparent 40%);
+        z-index: 3;
+    }
+
+    .donor-hero-bottom-fade {
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 120px;
+        background: linear-gradient(to top, #faf5f6, transparent);
+        z-index: 4;
+    }
+
+    .donor-hero-content {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        height: 100%;
+        padding: 3rem 3.5rem;
+        max-width: 1280px;
+        margin: 0 auto;
+    }
+
+    .donor-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 50px;
+        padding: 0.5rem 1.3rem;
+        margin-bottom: 1.5rem;
+        color: rgba(255,255,255,0.95);
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        animation: badgeFadeIn 0.8s ease 0.2s both;
+    }
+
+    @keyframes badgeFadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .donor-hero-badge svg { width: 14px; height: 14px; }
+
+    .donor-hero-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        font-weight: 900;
+        color: white;
+        margin-bottom: 0.6rem;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        animation: heroTitleIn 0.8s ease 0.3s both;
+    }
+
+    @keyframes heroTitleIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .donor-hero-title .highlight {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .donor-hero-subtitle {
+        font-size: clamp(0.92rem, 1.4vw, 1.1rem);
+        color: rgba(255,255,255,0.75);
+        max-width: 500px;
+        line-height: 1.65;
+        margin: 0 0 2rem 0;
+        animation: heroSubIn 0.8s ease 0.4s both;
+    }
+
+    @keyframes heroSubIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .donor-hero-stats {
+        display: flex;
+        gap: 0;
+        animation: heroStatsIn 0.8s ease 0.5s both;
+    }
+
+    @keyframes heroStatsIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .donor-hero-stat {
+        text-align: center;
+        padding: 14px 28px;
+        position: relative;
+    }
+
+    .donor-hero-stat:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1px;
+        height: 32px;
+        background: rgba(255,255,255,0.15);
+    }
+
+    .donor-hero-stat-num {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: white;
+        line-height: 1;
+    }
+
+    .donor-hero-stat-label {
+        font-size: 0.7rem;
+        color: rgba(255,255,255, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 600;
+        margin-top: 0.4rem;
+    }
+
+    /* ═════════ DASHBOARD CONTENT ═════════ */
+    .donor-dashboard-wrapper {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 40px 24px 3rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Eligibility Banner */
+    .eligibility-banner {
+        padding: 16px 22px;
+        border-radius: 16px;
+        margin-bottom: 28px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border: 1px solid;
+        transition: all 0.3s ease;
+    }
+
+    .eligibility-banner.eligible {
+        background: linear-gradient(135deg, rgba(236, 253, 245, 0.95), rgba(209, 250, 229, 0.95));
+        color: #065f46;
+        border-color: rgba(5, 150, 105, 0.15);
+        box-shadow: 0 4px 16px rgba(5, 150, 105, 0.1);
+    }
+
+    .eligibility-banner.not-eligible {
+        background: linear-gradient(135deg, rgba(254, 251, 235, 0.95), rgba(254, 243, 199, 0.95));
+        color: #92400e;
+        border-color: rgba(217, 119, 6, 0.15);
+        box-shadow: 0 4px 16px rgba(217, 119, 6, 0.1);
+    }
+
+    .eligibility-banner svg { width: 26px; height: 26px; flex-shrink: 0; }
+
+    /* Toggle Availability */
+    .toggle-avail-wrapper { text-align: center; margin-bottom: 32px; }
+
+    .btn-toggle-avail {
+        padding: 14px 36px;
+        border-radius: 50px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.92rem;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.35s ease;
+    }
+
+    .btn-toggle-avail.available {
+        background: linear-gradient(135deg, #059669, #047857);
+        color: white;
+        box-shadow: 0 6px 25px rgba(5, 150, 105, 0.3);
+    }
+
+    .btn-toggle-avail.unavailable {
+        background: white;
+        color: #64748b;
+        border: 2px solid #e2e8f0;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .btn-toggle-avail:hover { transform: translateY(-3px) scale(1.02); }
+
+    .btn-toggle-avail.available:hover {
+        box-shadow: 0 10px 35px rgba(5, 150, 105, 0.45);
+    }
+
+    /* Stats Grid */
+    .donor-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 32px;
+    }
+
+    .donor-stat-card {
+        background: white;
+        border-radius: 18px;
+        padding: 24px 22px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .donor-stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+
+    .donor-stat-card:nth-child(1)::before { background: linear-gradient(90deg, var(--donor-primary), #e85a71); }
+    .donor-stat-card:nth-child(2)::before { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+    .donor-stat-card:nth-child(3)::before { background: linear-gradient(90deg, #059669, #34d399); }
+    .donor-stat-card:nth-child(4)::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+
+    .donor-stat-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
+        border-color: transparent;
+    }
+
+    .donor-stat-card:hover::before { transform: scaleX(1); }
+
+    .donor-stat-icon {
+        width: 48px; height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+    }
+
+    .donor-stat-icon.purple { background: linear-gradient(135deg, #fef2f2, #fecaca); color: var(--donor-primary); }
+    .donor-stat-icon.blue { background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #2563eb; }
+    .donor-stat-icon.green { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; }
+    .donor-stat-icon.amber { background: linear-gradient(135deg, #fffbeb, #fef3c7); color: #d97706; }
+
+    .donor-stat-icon svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+    .donor-stat-value {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #111827;
+        line-height: 1;
+        margin-bottom: 5px;
+    }
+
+    .donor-stat-label {
+        font-size: 0.8rem;
+        color: #9ca3af;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    .donor-stat-sublabel {
+        font-size: 0.75rem;
+        color: #d1d5db;
+        margin-top: 3px;
+    }
+
+    /* Quick Actions */
+    .quick-actions-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 32px;
+    }
+
+    .quick-action-card-donor {
+        background: white;
+        border-radius: 20px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        padding: 0;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        display: block;
+    }
+
+    .quick-action-card-bg {
+        height: 120px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .quick-action-card-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .quick-action-card-donor:hover .quick-action-card-bg img { transform: scale(1.1); }
+
+    .quick-action-card-bg-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+    }
+
+    .quick-action-card-donor:nth-child(1) .quick-action-card-bg-overlay {
+        background: linear-gradient(180deg, rgba(196, 30, 58, 0.1) 0%, rgba(196, 30, 58, 0.6) 100%);
+    }
+    .quick-action-card-donor:nth-child(2) .quick-action-card-bg-overlay {
+        background: linear-gradient(180deg, rgba(5, 150, 105, 0.1) 0%, rgba(5, 150, 105, 0.6) 100%);
+    }
+    .quick-action-card-donor:nth-child(3) .quick-action-card-bg-overlay {
+        background: linear-gradient(180deg, rgba(37, 99, 235, 0.1) 0%, rgba(37, 99, 235, 0.6) 100%);
+    }
+
+    .quick-action-card-bg-icon {
+        position: absolute;
+        bottom: -18px;
+        left: 22px;
+        width: 52px; height: 52px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        transition: transform 0.3s ease;
+    }
+
+    .quick-action-card-donor:hover .quick-action-card-bg-icon { transform: scale(1.1) rotate(-5deg); }
+
+    .quick-action-card-donor:nth-child(1) .quick-action-card-bg-icon { background: linear-gradient(135deg, var(--donor-primary), var(--donor-dark)); color: white; }
+    .quick-action-card-donor:nth-child(2) .quick-action-card-bg-icon { background: linear-gradient(135deg, #059669, #047857); color: white; }
+    .quick-action-card-donor:nth-child(3) .quick-action-card-bg-icon { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; }
+
+    .quick-action-card-bg-icon svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+    .quick-action-card-body {
+        padding: 30px 22px 22px;
+    }
+
+    .quick-action-title-donor {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 6px;
+    }
+
+    .quick-action-desc-donor {
+        font-size: 0.84rem;
+        color: #9ca3af;
+        line-height: 1.6;
+        margin-bottom: 14px;
+    }
+
+    .quick-action-btn-donor {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 20px;
+        border-radius: 50px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.82rem;
+        transition: all 0.3s ease;
+    }
+
+    .quick-action-card-donor:nth-child(1) .quick-action-btn-donor { background: var(--donor-light); color: var(--donor-primary); }
+    .quick-action-card-donor:nth-child(2) .quick-action-btn-donor { background: #ecfdf5; color: #059669; }
+    .quick-action-card-donor:nth-child(3) .quick-action-btn-donor { background: #eff6ff; color: #2563eb; }
+
+    .quick-action-btn-donor:hover { transform: translateX(4px); }
+
+    .quick-action-btn-donor svg { width: 14px; height: 14px; }
+
+    .quick-action-card-donor:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        border-color: transparent;
+    }
+
+    /* ═════════ HOW IT WORKS ═════════ */
+    .donor-how-section {
+        background: white;
+        border-radius: 22px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        margin-bottom: 32px;
+        overflow: hidden;
+    }
+
+    .donor-how-header {
+        padding: 24px 28px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .donor-how-header-icon {
+        width: 40px; height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--donor-primary), var(--donor-dark));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .donor-how-header-icon svg { width: 20px; height: 20px; color: white; stroke: currentColor; stroke-width: 2; fill: none; }
+
+    .donor-how-header h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #111827;
+        margin: 0;
+    }
+
+    .donor-how-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 28px;
+        gap: 16px;
+    }
+
+    .donor-step-card {
+        text-align: center;
+        padding: 20px 14px;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .donor-step-card:hover {
+        background: var(--donor-cream);
+        transform: translateY(-4px);
+    }
+
+    .donor-step-card:not(:last-child)::after {
+        content: '→';
+        position: absolute;
+        right: -10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #e5e7eb;
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .donor-step-num-circle {
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--donor-primary), var(--donor-dark));
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+        box-shadow: 0 4px 14px rgba(196, 30, 58, 0.25);
+    }
+
+    .donor-step-card-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 6px;
+        line-height: 1.3;
+    }
+
+    .donor-step-card-desc {
+        font-size: 0.8rem;
+        color: #9ca3af;
+        line-height: 1.55;
+    }
+
+    /* ═════════ QUOTE BANNER ═════════ */
+    .donor-quote-banner {
+        position: relative;
+        padding: 0;
+        border-radius: 22px;
+        margin-bottom: 32px;
+        overflow: hidden;
+        height: 180px;
+        box-shadow: 0 12px 40px rgba(196, 30, 58, 0.25);
+    }
+
+    .donor-quote-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1400&q=80');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .donor-quote-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(196, 30, 58, 0.9), rgba(120, 15, 30, 0.92));
+    }
+
+    .donor-quote-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .donor-quote-text {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+        font-weight: 800;
+        color: white;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    .donor-quote-attr {
+        font-size: 0.82rem;
+        color: rgba(255,255,255, 0.5);
+        margin-top: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+    }
+
+    /* ═════════ REQUESTS PANEL ═════════ */
+    .requests-panel {
+        background: white;
+        border-radius: 20px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        margin-bottom: 24px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .requests-panel:hover { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); }
+
+    .requests-panel-head {
+        padding: 18px 24px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .requests-panel-head-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .requests-panel-head-left svg { width: 20px; height: 20px; color: var(--donor-primary); stroke: currentColor; stroke-width: 2; fill: none; }
+
+    .requests-panel-head h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        margin: 0;
+        color: #111827;
+    }
+
+    .requests-badge-count {
+        background: linear-gradient(135deg, var(--donor-primary), var(--donor-dark));
+        color: white;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        font-family: 'Space Grotesk', sans-serif;
+        box-shadow: 0 3px 10px rgba(196, 30, 58, 0.2);
+    }
+
+    .requests-panel-body { padding: 20px; }
+
+    .request-mini-card {
+        padding: 18px;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        border-radius: 14px;
+        margin-bottom: 12px;
+        transition: all 0.3s ease;
+        background: white;
+        border-left: 4px solid var(--donor-primary);
+    }
+
+    .request-mini-card:last-child { margin-bottom: 0; }
+
+    .request-mini-card:hover {
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        transform: translateX(4px);
+    }
+
+    .request-mini-card.emergency { border-left-color: #dc2626; border-left-width: 5px; }
+
+    .request-mini-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+    }
+
+    .request-mini-badge {
+        font-weight: 700;
+        font-size: 0.72rem;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-family: 'Space Grotesk', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .request-mini-badge.blood { background: linear-gradient(135deg, var(--donor-primary), var(--donor-dark)); color: white; }
+    .request-mini-badge.emergency { background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; animation: emergencyPulse 2s infinite; }
+    .request-mini-badge.urgent { background: linear-gradient(135deg, #ea580c, #c2410c); color: white; }
+
+    @keyframes emergencyPulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+        50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+    }
+
+    .request-mini-patient {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #111827;
+        font-family: 'Space Grotesk', sans-serif;
+        margin-bottom: 3px;
+    }
+
+    .request-mini-hospital {
+        font-size: 0.82rem;
+        color: #9ca3af;
+    }
+
+    .btn-accept-request {
+        padding: 9px 20px;
+        border-radius: 50px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.82rem;
+        background: linear-gradient(135deg, #059669, #047857);
+        color: white;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+        box-shadow: 0 3px 14px rgba(5, 150, 105, 0.25);
+        margin-top: 12px;
+    }
+
+    .btn-accept-request:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(5, 150, 105, 0.4);
+    }
+
+    .btn-accept-request svg { width: 14px; height: 14px; }
+
+    .empty-state-requests { text-align: center; padding: 2.5rem 2rem; color: #d1d5db; }
+
+    .empty-state-requests svg { width: 50px; height: 50px; margin: 0 auto 0.8rem; opacity: 0.4; }
+
+    .empty-state-requests p { margin: 0; font-size: 0.95rem; font-weight: 600; font-family: 'Space Grotesk', sans-serif; color: #9ca3af; }
+    .empty-state-requests .sub { font-size: 0.82rem; opacity: 0.7; margin-top: 6px; font-weight: 400; }
+
+    /* History Table */
+    .recent-history-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .recent-history-table th {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #9ca3af;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 12px 16px;
+        border: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        text-align: left;
+        background: #fafafa;
+    }
+
+    .recent-history-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #f3f4f6;
+        font-size: 0.86rem;
+        color: #374151;
+    }
+
+    .recent-history-table tbody tr { transition: background 0.2s ease; }
+    .recent-history-table tbody tr:hover { background: #fef5f5; }
+
+    /* ═════════ PROFILE SECTION ═════════ */
+    .donor-profile-section {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 40px 24px 3rem;
+        display: none;
+        position: relative;
+        z-index: 1;
+    }
+
+    .donor-profile-card {
+        background: white;
+        border-radius: 24px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        animation: profileSlideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes profileSlideUp {
+        from { opacity: 0; transform: translateY(30px) scale(0.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .donor-profile-banner {
+        height: 160px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .donor-profile-banner-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=1200&q=80');
+        background-size: cover;
+        background-position: center 30%;
+    }
+
+    .donor-profile-banner-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(196, 30, 58, 0.85), rgba(120, 18, 40, 0.9));
+    }
+
+    .donor-profile-header {
+        text-align: center;
+        padding: 0 28px 28px;
+        margin-top: -55px;
+        position: relative;
+    }
+
+    .donor-profile-avatar-xl {
+        width: 110px; height: 110px;
+        border-radius: 50%;
+        border: 4px solid white;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        background: white;
+    }
+
+    .donor-profile-name {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #111827;
+        margin: 12px 0 8px;
+    }
+
+    .donor-profile-role {
+        display: inline-block;
+        background: var(--donor-light);
+        color: var(--donor-primary);
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .donor-profile-details {
+        padding: 24px 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .donor-detail-item {
+        background: #fafafa;
+        padding: 16px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .donor-detail-item:hover {
+        border-color: var(--donor-primary);
+        background: white;
+        box-shadow: 0 4px 12px rgba(196, 30, 58, 0.06);
+    }
+
+    .donor-detail-label {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.72rem;
+        color: #9ca3af;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 700;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .donor-detail-label svg { width: 13px; height: 13px; opacity: 0.4; stroke: currentColor; stroke-width: 2; fill: none; }
+
+    .donor-detail-value {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .donor-profile-actions {
+        padding: 0 28px 28px;
+        display: flex;
+        gap: 12px;
+    }
+
+    .donor-btn-profile {
+        flex: 1;
+        padding: 14px 24px;
+        border-radius: 50px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        transition: all 0.35s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .donor-btn-primary-profile {
+        background: linear-gradient(135deg, var(--donor-primary), var(--donor-dark));
+        color: white;
+        box-shadow: 0 6px 22px rgba(196, 30, 58, 0.3);
+    }
+
+    .donor-btn-primary-profile:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 32px rgba(196, 30, 58, 0.4);
+        color: white;
+    }
+
+    .donor-btn-secondary-profile {
+        background: white;
+        color: #374151;
+        border: 2px solid #e5e7eb;
+    }
+
+    .donor-btn-secondary-profile:hover {
+        background: var(--donor-light);
+        border-color: var(--donor-primary);
+        color: var(--donor-primary);
+        transform: translateY(-3px);
+    }
+
+    .donor-btn-profile svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+    .donor-close-profile-btn {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        z-index: 10;
+    }
+
+    .donor-close-profile-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg) scale(1.1);
+    }
+
+    .donor-close-profile-btn svg { width: 16px; height: 16px; color: white; stroke: currentColor; stroke-width: 2.5; fill: none; }
+
+    /* ═════════ RESPONSIVE ═════════ */
+    @media (max-width: 1024px) {
+        .donor-stats-grid { grid-template-columns: repeat(2, 1fr); }
+        .donor-how-steps { grid-template-columns: repeat(2, 1fr); }
+        .donor-step-card:not(:last-child)::after { display: none; }
+        .donor-hero-banner { height: 340px; }
+    }
+
+    @media (max-width: 768px) {
+        :root { --nav-h: auto; }
+
+        .donor-hero-banner {
+            height: 300px;
+            margin: 16px -14px 0;
+            width: calc(100% + 28px);
+        }
+
+        .donor-hero-content { padding: 2rem 1.5rem; }
+        .donor-hero-stats { gap: 0; }
+        .donor-hero-stat { padding: 10px 18px; }
+        .donor-hero-stat-num { font-size: 1.3rem; }
+
+        .donor-stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+        .quick-actions-row { grid-template-columns: 1fr; }
+
+        .donor-how-steps { grid-template-columns: 1fr 1fr; padding: 20px; }
+
+        .donor-quote-banner { height: 150px; }
+    }
+
+    @media (max-width: 480px) {
+        .donor-stats-grid { grid-template-columns: 1fr; }
+        .donor-how-steps { grid-template-columns: 1fr; }
+        .donor-profile-details { grid-template-columns: 1fr; }
+        .donor-profile-actions { flex-direction: column; }
+        .donor-btn-profile { width: 100%; }
+        .donor-hero-banner { height: 280px; }
+        .donor-hero-title { font-size: 1.5rem; }
+        .donor-hero-subtitle { font-size: 0.85rem; }
+        .donor-hero-stat { padding: 8px 14px; }
+        .donor-hero-stat-num { font-size: 1.1rem; }
+        .donor-hero-stat-label { font-size: 0.62rem; }
+        .donor-quote-text { font-size: 1.15rem; }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--donor-primary), var(--donor-dark)); border-radius: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ═════════ MAIN WRAPPER (pushes below navbar) ═════════ -->
+<div class="donor-main-wrapper">
+
+<!-- ═════════ HERO BANNER ═════════ -->
+<div class="donor-hero-banner">
+    <div class="donor-hero-bg"></div>
+    <div class="donor-hero-overlay"></div>
+    <div class="donor-hero-grain"></div>
+    <div class="donor-hero-pattern"></div>
+    <div class="donor-hero-bottom-fade"></div>
+    <div class="donor-hero-content">
+        <div class="donor-hero-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+            Donor Dashboard
+        </div>
+        <h1 class="donor-hero-title">Welcome Back, <span class="highlight">{{ donor.user.get_full_name|default:donor.user.username }}</span>!</h1>
+        <p class="donor-hero-subtitle">Track your donations, manage appointments, and continue saving lives through our platform.</p>
+        <div class="donor-hero-stats">
+            <div class="donor-hero-stat">
+                <div class="donor-hero-stat-num">{{ donor.blood_group|default:"—" }}</div>
+                <div class="donor-hero-stat-label">Blood Group</div>
+            </div>
+            <div class="donor-hero-stat">
+                <div class="donor-hero-stat-num">{{ total_donations|default:0 }}</div>
+                <div class="donor-hero-stat-label">Donations</div>
+            </div>
+            <div class="donor-hero-stat">
+                <div class="donor-hero-stat-num">{% if donor.is_available %}Active{% else %}Offline{% endif %}</div>
+                <div class="donor-hero-stat-label">Status</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═════════ DASHBOARD CONTENT ═════════ -->
+<div class="donor-dashboard-wrapper" id="donorDashboardSection">
+
+    {% if can_donate %}
+    <div class="eligibility-banner eligible">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div>
+            <strong>You are eligible to donate!</strong>
+            {% if last_donation_date %}<span style="opacity:0.8;"> — Last donation: {{ last_donation_date }} ({{ days_since_last }} days ago)</span>{% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="eligibility-banner not-eligible">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div>
+            <strong>Donation cooldown active</strong> — You can donate again after <strong>{{ next_eligible }}</strong>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="toggle-avail-wrapper">
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="toggle_available" class="btn-toggle-avail {% if donor.is_available %}available{% else %}unavailable{% endif %}">
+                {% if donor.is_available %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/><circle cx="12" cy="12" r="3"/></svg>
+                    You're Visible to Hospitals
+                {% else %}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                    Hidden from Hospitals
+                {% endif %}
+            </button>
+        </form>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="donor-stats-grid">
+        <div class="donor-stat-card">
+            <div class="donor-stat-icon purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+            </div>
+            <div class="donor-stat-value">{{ donor.blood_group|default:"N/A" }}</div>
+            <div class="donor-stat-label">Blood Group</div>
+        </div>
+        <div class="donor-stat-card">
+            <div class="donor-stat-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </div>
+            <div class="donor-stat-value">{{ total_donations|default:0 }}</div>
+            <div class="donor-stat-label">Total Donations</div>
+            {% if total_units %}<div class="donor-stat-sublabel">{{ total_units }} unit{{ total_units|pluralize }} donated</div>{% endif %}
+        </div>
+        <div class="donor-stat-card">
+            <div class="donor-stat-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="donor-stat-value">{{ upcoming_appointments|default:0 }}</div>
+            <div class="donor-stat-label">Appointments</div>
+        </div>
+        <div class="donor-stat-card">
+            <div class="donor-stat-icon {% if donor.is_verified %}green{% else %}amber{% endif %}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="donor-stat-value">{% if donor.is_verified %}Yes{% else %}Pending{% endif %}</div>
+            <div class="donor-stat-label">Verified</div>
+        </div>
+    </div>
+
+    <!-- Quick Actions with Image Cards -->
+    <div class="quick-actions-row">
+        <a href="{% url 'donation_form' %}" class="quick-action-card-donor">
+            <div class="quick-action-card-bg">
+                <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=600&q=75" alt="Donate Blood">
+                <div class="quick-action-card-bg-overlay"></div>
+                <div class="quick-action-card-bg-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                </div>
+            </div>
+            <div class="quick-action-card-body">
+                <div class="quick-action-title-donor">Donate Blood</div>
+                <div class="quick-action-desc-donor">Schedule a new donation and save up to 3 lives today.</div>
+                <div class="quick-action-btn-donor">
+                    Donate Now
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+            </div>
+        </a>
+        <a href="{% url 'book_appointment' %}" class="quick-action-card-donor">
+            <div class="quick-action-card-bg">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=75" alt="Book Appointment">
+                <div class="quick-action-card-bg-overlay"></div>
+                <div class="quick-action-card-bg-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+            </div>
+            <div class="quick-action-card-body">
+                <div class="quick-action-title-donor">Book Appointment</div>
+                <div class="quick-action-desc-donor">Reserve your time slot at the nearest blood bank.</div>
+                <div class="quick-action-btn-donor">
+                    Book Slot
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+            </div>
+        </a>
+        <a href="{% url 'blood_requests' %}" class="quick-action-card-donor">
+            <div class="quick-action-card-bg">
+                <img src="https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?w=600&q=75" alt="Blood Requests">
+                <div class="quick-action-card-bg-overlay"></div>
+                <div class="quick-action-card-bg-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                </div>
+            </div>
+            <div class="quick-action-card-body">
+                <div class="quick-action-title-donor">Blood Requests</div>
+                <div class="quick-action-desc-donor">View and respond to urgent requests from hospitals.</div>
+                <div class="quick-action-btn-donor">
+                    View Requests
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- How It Works -->
+    <div class="donor-how-section">
+        <div class="donor-how-header">
+            <div class="donor-how-header-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            </div>
+            <h3>How Donation Works</h3>
+        </div>
+        <div class="donor-how-steps">
+            <div class="donor-step-card">
+                <div class="donor-step-num-circle">1</div>
+                <div class="donor-step-card-title">Register & Complete Profile</div>
+                <div class="donor-step-card-desc">Fill your blood group, contact details, and address to activate your account.</div>
+            </div>
+            <div class="donor-step-card">
+                <div class="donor-step-num-circle">2</div>
+                <div class="donor-step-card-title">Set Availability</div>
+                <div class="donor-step-card-desc">Toggle visible so hospitals can find and request your blood type.</div>
+            </div>
+            <div class="donor-step-card">
+                <div class="donor-step-num-circle">3</div>
+                <div class="donor-step-card-title">Accept Requests</div>
+                <div class="donor-step-card-desc">Get matched with hospital requests and accept ones you can fulfill.</div>
+            </div>
+            <div class="donor-step-card">
+                <div class="donor-step-num-circle">4</div>
+                <div class="donor-step-card-title">Donate & Save Lives</div>
+                <div class="donor-step-card-desc">Visit the blood bank, complete donation, and save up to 3 lives!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Banner -->
+    <div class="donor-quote-banner">
+        <div class="donor-quote-bg"></div>
+        <div class="donor-quote-overlay"></div>
+        <div class="donor-quote-content">
+            <div class="donor-quote-text">"Every drop counts. Every donor is a hero."</div>
+            <p class="donor-quote-attr">— Smart Donor Foundation</p>
+        </div>
+    </div>
+
+    <!-- Blood Requests Panel -->
+    {% if available_requests %}
+    <div class="requests-panel">
+        <div class="requests-panel-head">
+            <div class="requests-panel-head-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                <h3>Blood Requests ({{ donor.blood_group }})</h3>
+            </div>
+            <span class="requests-badge-count">{{ available_requests|length }}</span>
+        </div>
+        <div class="requests-panel-body">
+            {% for req in available_requests %}
+            <div class="request-mini-card {% if req.priority_level == 'emergency' %}emergency{% endif %}">
+                <div class="request-mini-meta">
+                    <span class="request-mini-badge blood">{{ req.blood_group }}</span>
+                    {% if req.priority_level == 'emergency' %}
+                        <span class="request-mini-badge emergency">EMERGENCY</span>
+                    {% elif req.priority_level == 'urgent' %}
+                        <span class="request-mini-badge urgent">URGENT</span>
+                    {% endif %}
+                    <span style="font-size:0.75rem;color:#9ca3af;">{{ req.quantity_units|default:1 }} unit{{ req.quantity_units|pluralize }}</span>
+                </div>
+                <div class="request-mini-patient">{{ req.patient_name|default:"Patient" }}</div>
+                <div class="request-mini-hospital">{{ req.hospital.hospital_name|default:"Hospital" }} &bull; {{ req.created_at|date:"M d, Y" }}</div>
+                <form method="post" style="margin-top:12px;display:inline-block;">
+                    {% csrf_token %}
+                    <input type="hidden" name="request_id" value="{{ req.id }}">
+                    <input type="hidden" name="accept_request" value="1">
+                    <button type="submit" class="btn-accept-request">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        Accept Request
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% elif donor.is_available %}
+    <div class="requests-panel">
+        <div class="requests-panel-head">
+            <div class="requests-panel-head-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                <h3>Blood Requests</h3>
+            </div>
+        </div>
+        <div class="requests-panel-body">
+            <div class="empty-state-requests">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                <p>No pending requests for {{ donor.blood_group }}</p>
+                <p class="sub">You'll see matching requests here when hospitals need your blood type!</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Donation History -->
+    {% if donation_history %}
+    <div class="requests-panel">
+        <div class="requests-panel-head">
+            <div class="requests-panel-head-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                <h3>Recent History</h3>
+            </div>
+            <a href="{% url 'donation_history' %}" style="font-size:0.82rem;color:var(--donor-primary);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;">
+                View All
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </div>
+        <div class="requests-panel-body" style="padding:0;overflow-x:auto;">
+            <table class="recent-history-table">
+                <thead>
+                    <tr><th>Date</th><th>Blood Group</th><th>Units</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for d in donation_history %}
+                    <tr>
+                        <td><strong>{{ d.donated_at|date:"M d, Y" }}</strong></td>
+                        <td><span class="request-mini-badge blood">{{ d.blood_group }}</span></td>
+                        <td><strong>{{ d.units_donated }}</strong></td>
+                        <td><span style="color:#059669;font-weight:600;font-size:0.8rem;">Completed</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</div><!-- END .donor-main-wrapper -->
+
+<!-- ═════════ PROFILE SECTION (outside main wrapper for independent scrolling) ═════════ -->
+<div id="donorProfileSection" class="donor-profile-section">
+    <div class="donor-profile-card">
+        <div class="donor-profile-banner">
+            <div class="donor-profile-banner-bg"></div>
+            <div class="donor-profile-banner-overlay"></div>
+            <button class="donor-close-profile-btn" onclick="toggleDonorProfile()" title="Close Profile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="donor-profile-header">
+            <img src="https://ui-avatars.com/api/?name={{ donor.user.username }}&background=c41e3a&color=fff&size=200&bold=true"
+                 alt="{{ donor.user.username }}" class="donor-profile-avatar-xl">
+            <h2 class="donor-profile-name">{{ donor.user.get_full_name|default:donor.user.username }}</h2>
+            <span class="donor-profile-role">Blood Donor</span>
+            {% if total_donations > 0 %}
+            <p style="margin-top:10px;color:#9ca3af;font-size:0.85rem;line-height:1.6;">
+                {{ total_donations }} donation{{ total_donations|pluralize }} &bull; <strong style="color:#059669;">{{ total_units }}</strong> unit{{ total_units|pluralize }} donated
+            </p>
+            {% endif %}
+        </div>
+        <div class="donor-profile-details">
+            <div class="donor-detail-item">
+                <div class="donor-detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Username</div>
+                <div class="donor-detail-value">{{ donor.user.username }}</div>
+            </div>
+            <div class="donor-detail-item">
+                <div class="donor-detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email</div>
+                <div class="donor-detail-value">{{ donor.user.email|default:"Not Available" }}</div>
+            </div>
+            <div class="donor-detail-item">
+                <div class="donor-detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Phone</div>
+                <div class="donor-detail-value">{{ donor.phone|default:"Not Available" }}</div>
+            </div>
+            <div class="donor-detail-item">
+                <div class="donor-detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Address</div>
+                <div class="donor-detail-value">{{ donor.address|default:"Not Available" }}</div>
+            </div>
+            <div class="donor-detail-item">
+                <div class="donor-detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>Blood Group</div>
+                <div class="donor-detail-value" style="color:var(--donor-primary);font-size:1.1rem;font-weight:700;">{{ donor.blood_group|default:"N/A" }}</div>
+            </div>
+            <div class="donor-detail-item">
+                <div class="donor-detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Verification</div>
+                <div class="donor-detail-value">{% if donor.is_verified %}<span style="color:#059669;">Verified</span>{% else %}<span style="color:#d97706;">Pending</span>{% endif %}</div>
+            </div>
+            {% if last_donation_date %}
+            <div class="donor-detail-item">
+                <div class="donor-detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Last Donation</div>
+                <div class="donor-detail-value">{{ last_donation_date }}</div>
+            </div>
+            {% endif %}
+            {% if next_eligible %}
+            <div class="donor-detail-item">
+                <div class="donor-detail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Next Eligible</div>
+                <div class="donor-detail-value" style="color:#d97706;">{{ next_eligible }}</div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="donor-profile-actions">
+            <a href="{% url 'donation_form' %}" class="donor-btn-profile donor-btn-primary-profile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                Donate Now
+            </a>
+            <button onclick="toggleDonorProfile()" class="donor-btn-profile donor-btn-secondary-profile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+(function() {
+    /* Profile toggle */
+    window.toggleDonorProfile = function() {
+        var profileSection = document.getElementById('donorProfileSection');
+        var dashboardSection = document.getElementById('donorDashboardSection');
+        var mainWrapper = document.querySelector('.donor-main-wrapper');
+
+        if (profileSection.style.display === 'block') {
+            profileSection.style.display = 'none';
+            mainWrapper.style.display = 'block';
+        } else {
+            mainWrapper.style.display = 'none';
+            profileSection.style.display = 'block';
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.querySelectorAll('.dropdown-menu.show').forEach(function(m) {
+            m.classList.remove('show');
+        });
+    };
+
+    /* Staggered entrance animation */
+    document.addEventListener('DOMContentLoaded', function() {
+        var cards = document.querySelectorAll('.donor-stat-card, .quick-action-card-donor, .donor-step-card, .requests-panel, .donor-how-section, .donor-quote-banner');
+        cards.forEach(function(el, i) {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+            setTimeout(function() {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 100 + i * 70);
+        });
+    });
+})();
+</script>
+{% endblock %}

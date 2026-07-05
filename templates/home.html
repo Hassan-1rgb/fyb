@@ -1,0 +1,2474 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    /* ════════════ SMART DONOR — PROFESSIONAL REDESIGN ════════════ */
+    
+    :root {
+        --sd-primary: #c41e3a;
+        --sd-primary-dark: #9b1829;
+        --sd-primary-light: #e85a71;
+        --sd-accent: #ff6b6b;
+        --sd-cream: #fef5f5;
+        --sd-dark: #1a1a2e;
+        --sd-text-muted: #5a5a6e;
+        --sd-white: #ffffff;
+        --sd-gray-50: #f8f9fa;
+        --sd-gray-100: #f1f3f5;
+        --nav-height: 80px;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.6;
+        color: var(--sd-dark);
+        overflow-x: hidden;
+    }
+
+    /* ════════════ NEW HERO SECTION - CLEAN DESIGN ════════════ */
+    .sd-hero-new {
+        background: #f5f5f5;
+        padding: 0;
+    }
+
+    .sd-hero-banner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 1400px;
+        margin: 0 auto;
+        background: linear-gradient(to right, #e8e8e8 0%, #d5d5d5 50%, transparent 50%), 
+                    url('https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=1400&auto=format&fit=crop&q=80');
+        background-size: cover;
+        background-position: center;
+        min-height: 450px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sd-hero-content-new {
+        padding: 4rem 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: linear-gradient(to right, rgba(232, 232, 232, 0.95) 0%, rgba(213, 213, 213, 0.9) 70%, transparent 100%);
+        z-index: 2;
+        position: relative;
+    }
+
+    .sd-hero-title-new {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 700;
+        color: #2c3e50;
+        line-height: 1.2;
+        margin: 0 0 1rem 0;
+        letter-spacing: -0.02em;
+    }
+
+    .text-red {
+        color: #c41e3a;
+        font-weight: 800;
+    }
+
+    .sd-hero-subtitle-new {
+        font-size: 1.25rem;
+        color: #34495e;
+        margin: 0 0 2rem 0;
+        font-weight: 400;
+        line-height: 1.5;
+    }
+
+    .sd-register-btn-new {
+        display: inline-block;
+        padding: 0.9rem 2.5rem;
+        background: #c41e3a;
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.05rem;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+        align-self: flex-start;
+        border: none;
+        cursor: pointer;
+    }
+
+    .sd-register-btn-new:hover {
+        background: #a01829;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(196, 30, 58, 0.4);
+        color: white;
+    }
+
+    .sd-hero-image-new {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sd-hero-image-new img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+
+    /* ════════════ DASHBOARD STATS SECTION ════════════ */
+    .sd-dashboard-section {
+        background: white;
+        padding: 3rem 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .sd-dashboard-title {
+        text-align: center;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0 0 2.5rem 0;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid #c41e3a;
+        display: inline-block;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .sd-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .sd-stat-card {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 2rem;
+        background: #f8f9fa;
+        border-radius: 12px;
+        border: 2px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+    .sd-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-color: #c41e3a;
+        background: white;
+    }
+
+    .sd-stat-icon {
+        font-size: 3rem;
+        flex-shrink: 0;
+    }
+
+    .sd-stat-info {
+        flex: 1;
+    }
+
+    .sd-stat-number-new {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #2c3e50;
+        line-height: 1;
+        margin-bottom: 0.4rem;
+    }
+
+    .sd-stat-label-new {
+        font-size: 1rem;
+        color: #6c757d;
+        font-weight: 500;
+        line-height: 1.3;
+    }
+
+    /* ════════════ TRUST BAR ════════════ */
+    .sd-trust-bar {
+        padding: 3rem 2%;
+        background: white;
+        border-top: 1px solid var(--sd-gray-100);
+        border-bottom: 1px solid var(--sd-gray-100);
+    }
+
+    .sd-trust-container {
+        max-width: 100%;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .sd-trust-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        opacity: 0.7;
+        transition: opacity 0.3s ease;
+    }
+
+    .sd-trust-item:hover {
+        opacity: 1;
+    }
+
+    .sd-trust-icon {
+        font-size: 2.5rem;
+    }
+
+    .sd-trust-text {
+        font-weight: 700;
+        color: var(--sd-dark);
+        font-size: 1.1rem;
+    }
+
+    /* ════════════ WHY SECTION ════════════ */
+    .sd-why-section {
+        padding: 8rem 2%;
+        background: linear-gradient(to bottom, white 0%, var(--sd-cream) 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sd-section-header {
+        text-align: center;
+        max-width: 90%;
+        margin: 0 auto 5rem;
+    }
+
+    .sd-section-label {
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(255, 107, 107, 0.1));
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--sd-primary);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 1rem;
+    }
+
+    .sd-section-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        color: var(--sd-primary);
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    .sd-section-subtitle {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: var(--sd-text-muted);
+    }
+
+    .sd-why-container {
+        max-width: 100%;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+    }
+
+    .sd-why-content h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        color: var(--sd-primary);
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+    }
+
+    .sd-why-text {
+        font-size: 1.1rem;
+        line-height: 1.9;
+        color: var(--sd-text-muted);
+        margin-bottom: 2.5rem;
+    }
+
+    .sd-features-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 3rem 0;
+    }
+
+    .sd-features-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.2rem;
+        padding: 1.2rem 0;
+        border-bottom: 1px solid rgba(196, 30, 58, 0.08);
+        font-size: 1.05rem;
+        color: var(--sd-text-muted);
+        line-height: 1.65;
+        transition: all 0.3s ease;
+    }
+
+    .sd-features-list li:hover {
+        padding-left: 0.5rem;
+        color: var(--sd-primary);
+    }
+
+    .sd-feature-icon {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, var(--sd-primary), var(--sd-accent));
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        margin-top: 2px;
+        color: white;
+    }
+
+    .sd-why-images {
+        position: relative;
+        display: grid;
+        gap: 2rem;
+    }
+
+    .sd-why-img-main {
+        width: 100%;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(196, 30, 58, 0.2);
+        object-fit: cover;
+        transition: all 0.5s ease;
+    }
+
+    .sd-why-img-small {
+        width: 48%;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        position: absolute;
+        bottom: -30px;
+        right: -30px;
+        object-fit: cover;
+        border: 5px solid white;
+        transition: all 0.5s ease;
+    }
+
+    .sd-why-img-container {
+        position: relative;
+    }
+
+    /* ════════════ DONOR ELIGIBILITY - IMAGE OVERLAY DESIGN ════════════ */
+    .sd-safety-section {
+        padding: 0;
+        background: var(--sd-dark);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sd-safety-intro {
+        padding: 6rem 2% 4rem;
+        background: linear-gradient(135deg, var(--sd-primary), var(--sd-primary-dark));
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .sd-safety-intro .sd-section-label {
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+    }
+
+    .sd-safety-intro .sd-section-title {
+        color: white;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        margin-bottom: 1rem;
+    }
+
+    .sd-safety-intro p {
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.8;
+        font-weight: 400;
+    }
+
+    .sd-safety-grid-new {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        position: relative;
+        z-index: 2;
+    }
+
+    .sd-overlay-card {
+        position: relative;
+        height: 320px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .sd-overlay-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .sd-overlay-card:hover img {
+        transform: scale(1.15);
+    }
+
+    .sd-overlay-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to top, rgba(26, 26, 46, 0.95) 0%, rgba(26, 26, 46, 0.4) 50%, rgba(26, 26, 46, 0.1) 100%);
+        transition: all 0.5s ease;
+        z-index: 1;
+    }
+
+    .sd-overlay-card:hover::before {
+        background: linear-gradient(to top, rgba(196, 30, 58, 0.95) 0%, rgba(196, 30, 58, 0.6) 60%, rgba(196, 30, 58, 0.2) 100%);
+    }
+
+    .sd-overlay-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 2rem;
+        z-index: 2;
+        transform: translateY(20px);
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .sd-overlay-card:hover .sd-overlay-content {
+        transform: translateY(0);
+    }
+
+    .sd-overlay-icon {
+        width: 55px;
+        height: 55px;
+        background: linear-gradient(135deg, var(--sd-primary), var(--sd-accent));
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 8px 20px rgba(196, 30, 58, 0.4);
+        transition: all 0.4s ease;
+    }
+
+    .sd-overlay-card:hover .sd-overlay-icon {
+        transform: scale(1.15) rotate(5deg);
+        background: white;
+    }
+
+    .sd-overlay-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        line-height: 1.2;
+    }
+
+    .sd-overlay-text {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.65;
+        font-weight: 400;
+        margin: 0;
+    }
+
+    .sd-overlay-text strong {
+        color: var(--sd-accent);
+        font-weight: 700;
+    }
+
+    /* ════════════ HOSPITAL STANDARDS - PROFESSIONAL DESIGN ════════════ */
+    .sd-hospital-section {
+        padding: 0;
+        background: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sd-hospital-hero {
+        position: relative;
+        height: 500px;
+        overflow: hidden;
+    }
+
+    .sd-hospital-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .sd-hospital-hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to right, rgba(26, 26, 46, 0.92) 0%, rgba(26, 26, 46, 0.7) 50%, rgba(26, 26, 46, 0.3) 100%);
+        display: flex;
+        align-items: center;
+        padding: 0 2%;
+    }
+
+    .sd-hospital-hero-content {
+        max-width: 700px;
+        z-index: 2;
+    }
+
+    .sd-hospital-hero-content .sd-section-label {
+        background: rgba(196, 30, 58, 0.2);
+        color: white;
+        border-color: rgba(196, 30, 58, 0.4);
+    }
+
+    .sd-hospital-hero-content h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        color: white;
+        margin: 1rem 0 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    .sd-hospital-hero-content p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.15rem;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .sd-hospital-standards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0;
+        background: var(--sd-gray-50);
+        position: relative;
+        z-index: 2;
+    }
+
+    .sd-standard-item {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 0;
+        background: white;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border-right: 1px solid var(--sd-gray-100);
+        border-bottom: 1px solid var(--sd-gray-100);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sd-standard-item:nth-child(odd) {
+        border-left: 1px solid var(--sd-gray-100);
+    }
+
+    .sd-standard-item:hover {
+        background: var(--sd-cream);
+        transform: translateX(10px);
+        box-shadow: -5px 5px 30px rgba(196, 30, 58, 0.15);
+        z-index: 3;
+    }
+
+    .sd-standard-image {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sd-standard-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .sd-standard-item:hover .sd-standard-image img {
+        transform: scale(1.1);
+    }
+
+    .sd-standard-image::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to right, rgba(196, 30, 58, 0.1), transparent);
+        pointer-events: none;
+    }
+
+    .sd-standard-content {
+        padding: 2.5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .sd-standard-number {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--sd-primary);
+        opacity: 0.15;
+        line-height: 1;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .sd-standard-item:hover .sd-standard-number {
+        opacity: 0.3;
+        transform: scale(1.1);
+    }
+
+    .sd-standard-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--sd-dark);
+        margin-bottom: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+    }
+
+    .sd-standard-desc {
+        font-size: 1rem;
+        color: var(--sd-text-muted);
+        line-height: 1.7;
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .sd-standard-desc strong {
+        color: var(--sd-primary);
+        font-weight: 700;
+    }
+
+    .sd-standard-badge {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        background: linear-gradient(135deg, var(--sd-primary), var(--sd-accent));
+        color: white;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 20px;
+        margin-top: 1rem;
+        align-self: flex-start;
+    }
+
+    /* ════════════ IMPACT SECTION ════════════ */
+    .sd-impact-section {
+        padding: 8rem 2%;
+        background: var(--sd-dark);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sd-impact-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 900px;
+        height: 900px;
+        background: radial-gradient(circle, rgba(196, 30, 58, 0.15) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .sd-impact-section .sd-section-title {
+        color: white;
+    }
+
+    .sd-impact-section .sd-section-subtitle {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .sd-impact-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 5rem;
+        align-items: center;
+        margin-top: 4rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    .sd-impact-images {
+        display: grid;
+        gap: 2rem;
+    }
+
+    .sd-impact-img-large {
+        width: 100%;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        object-fit: cover;
+    }
+
+    .sd-impact-img-collage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .sd-impact-img-small {
+        width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        object-fit: cover;
+        transition: all 0.4s ease;
+    }
+
+    .sd-impact-img-small:hover {
+        transform: scale(1.05);
+    }
+
+    .sd-impact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+
+    .sd-impact-item {
+        display: flex;
+        gap: 1.5rem;
+        align-items: flex-start;
+    }
+
+    .sd-impact-number {
+        flex-shrink: 0;
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--sd-primary), var(--sd-accent));
+        border-radius: 50%;
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 800;
+    }
+
+    .sd-impact-content h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+    }
+
+    .sd-impact-content p {
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0;
+    }
+
+    /* ════════════ TESTIMONIALS ════════════ */
+    .sd-testimonial-section {
+        padding: 8rem 2%;
+        background: linear-gradient(to bottom, white 0%, var(--sd-cream) 100%);
+    }
+
+    .sd-testimonial-container {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .sd-testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+        margin-top: 4rem;
+    }
+
+    .sd-testimonial-card {
+        background: white;
+        padding: 3rem;
+        border-radius: 24px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease;
+        position: relative;
+    }
+
+    .sd-testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: 1.5rem;
+        left: 2rem;
+        font-size: 5rem;
+        color: var(--sd-primary);
+        opacity: 0.1;
+        font-family: Georgia, serif;
+        line-height: 1;
+    }
+
+    .sd-testimonial-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(196, 30, 58, 0.15);
+    }
+
+    .sd-testimonial-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--sd-text-muted);
+        margin-bottom: 2rem;
+        font-style: italic;
+        position: relative;
+        z-index: 1;
+    }
+
+    .sd-testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .sd-testimonial-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--sd-primary);
+    }
+
+    .sd-testimonial-info h4 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--sd-dark);
+        margin-bottom: 0.2rem;
+    }
+
+    .sd-testimonial-info p {
+        font-size: 0.9rem;
+        color: var(--sd-text-light);
+        margin: 0;
+    }
+
+    /* ════════════ MISSION CARDS ════════════ */
+    .sd-mission-section {
+        padding: 8rem 2%;
+        background: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sd-mission-section::before {
+        content: '';
+        position: absolute;
+        bottom: -20%;
+        left: -10%;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(196, 30, 58, 0.04) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .sd-mission-container {
+        max-width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .sd-mission-subtitle {
+        text-align: center;
+        font-size: 1.15rem;
+        color: var(--sd-text-muted);
+        margin-bottom: 4rem;
+        line-height: 1.7;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .sd-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+    }
+
+    .sd-mission-card {
+        background: linear-gradient(135deg, var(--sd-primary) 0%, var(--sd-primary-dark) 100%);
+        color: white;
+        padding: 3.5rem 2.5rem;
+        border-radius: 24px;
+        text-align: center;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .sd-mission-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        pointer-events: none;
+        transition: all 0.5s ease;
+    }
+
+    .sd-mission-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, transparent, white, transparent);
+        transform: scaleX(0);
+        transition: transform 0.5s ease;
+    }
+
+    .sd-mission-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 30px 70px rgba(196, 30, 58, 0.4);
+    }
+
+    .sd-mission-card:hover::after {
+        transform: scaleX(1);
+    }
+
+    .sd-card-icon {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.2rem;
+        color: white;
+        position: relative;
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 24px;
+        backdrop-filter: blur(10px);
+        transition: all 0.4s ease;
+    }
+
+    .sd-mission-card:hover .sd-card-icon {
+        transform: scale(1.15) rotate(10deg);
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .sd-mission-card h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        position: relative;
+        z-index: 1;
+    }
+
+    .sd-mission-card p {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        margin-bottom: 2.5rem;
+        opacity: 0.95;
+        position: relative;
+        z-index: 1;
+    }
+
+    .sd-card-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 2.5rem;
+        background: white;
+        color: var(--sd-primary);
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.4s ease;
+        position: relative;
+        z-index: 1;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+    }
+
+    .sd-card-btn:hover {
+        background: var(--sd-cream);
+        transform: scale(1.08);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ════════════ CTA SECTION ════════════ */
+    .sd-cta-section {
+        padding: 8rem 2%;
+        background: linear-gradient(135deg, var(--sd-primary) 0%, var(--sd-primary-dark) 100%);
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        color: white;
+    }
+
+    .sd-cta-section::before {
+        content: '';
+        position: absolute;
+        top: -100%;
+        left: -20%;
+        width: 1200px;
+        height: 1200px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+        border-radius: 50%;
+        animation: pulseCTA 10s ease-in-out infinite;
+    }
+
+    @keyframes pulseCTA {
+        0%, 100% { transform: scale(1); opacity: 0.5; }
+        50% { transform: scale(1.2); opacity: 0.8; }
+    }
+
+    .sd-cta-container {
+        max-width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .sd-cta-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    .sd-cta-text {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 3rem;
+        opacity: 0.95;
+    }
+
+    .sd-cta-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .sd-cta-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1.2rem 3rem;
+        background: white;
+        color: var(--sd-primary);
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .sd-cta-btn-primary:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .sd-cta-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1.2rem 3rem;
+        background: transparent;
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: 2px solid white;
+        border-radius: 50px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .sd-cta-btn-secondary:hover {
+        background: white;
+        color: var(--sd-primary);
+        transform: translateY(-5px);
+    }
+
+    /* ════════════ BLOG POPUP MODAL ════════════ */
+    .sd-blog-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+    }
+
+    .sd-blog-modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .sd-blog-modal {
+        background: white;
+        border-radius: 28px;
+        max-width: 550px;
+        width: 90%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        transform: scale(0.8) translateY(50px);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+    }
+
+    .sd-blog-modal-overlay.active .sd-blog-modal {
+        transform: scale(1) translateY(0);
+    }
+
+    .sd-blog-modal-close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        width: 40px;
+        height: 40px;
+        background: var(--sd-gray-100);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--sd-text-muted);
+        transition: all 0.3s ease;
+        z-index: 10;
+    }
+
+    .sd-blog-modal-close:hover {
+        background: var(--sd-primary);
+        color: white;
+        transform: rotate(90deg);
+    }
+
+    .sd-blog-modal-header {
+        background: linear-gradient(135deg, var(--sd-primary), var(--sd-primary-dark));
+        padding: 3rem 2.5rem 2.5rem;
+        text-align: center;
+        color: white;
+        position: relative;
+    }
+
+    .sd-blog-modal-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -30%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .sd-blog-modal-icon {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.8rem;
+        margin: 0 auto 1.5rem;
+        backdrop-filter: blur(10px);
+        position: relative;
+        z-index: 1;
+    }
+
+    .sd-blog-modal-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.85rem;
+        font-weight: 800;
+        margin-bottom: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        position: relative;
+        z-index: 1;
+    }
+
+    .sd-blog-modal-subtitle {
+        font-size: 1.05rem;
+        opacity: 0.95;
+        line-height: 1.6;
+        position: relative;
+        z-index: 1;
+    }
+
+    .sd-blog-modal-body {
+        padding: 2.5rem;
+    }
+
+    .sd-blog-form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .sd-blog-form-label {
+        display: block;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--sd-dark);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .sd-blog-form-input,
+    .sd-blog-form-select,
+    .sd-blog-form-textarea {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border: 2px solid var(--sd-gray-100);
+        border-radius: 12px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+        background: var(--sd-gray-50);
+    }
+
+    .sd-blog-form-input:focus,
+    .sd-blog-form-select:focus,
+    .sd-blog-form-textarea:focus {
+        outline: none;
+        border-color: var(--sd-primary);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.1);
+    }
+
+    .sd-blog-form-textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .sd-blog-form-checkbox {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .sd-blog-form-checkbox input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        accent-color: var(--sd-primary);
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .sd-blog-form-checkbox label {
+        font-size: 0.93rem;
+        color: var(--sd-text-muted);
+        line-height: 1.5;
+        cursor: pointer;
+    }
+
+    .sd-blog-form-checkbox label a {
+        color: var(--sd-primary);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .sd-blog-form-checkbox label a:hover {
+        text-decoration: underline;
+    }
+
+    .sd-blog-submit-btn {
+        width: 100%;
+        padding: 1.2rem;
+        background: linear-gradient(135deg, var(--sd-primary), var(--sd-primary-dark));
+        color: white;
+        border: none;
+        border-radius: 14px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .sd-blog-submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .sd-blog-submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(196, 30, 58, 0.4);
+    }
+
+    .sd-blog-submit-btn:hover::before {
+        left: 100%;
+    }
+
+    .sd-blog-modal-footer {
+        padding: 1.5rem 2.5rem;
+        background: var(--sd-gray-50);
+        text-align: center;
+        border-top: 1px solid var(--sd-gray-100);
+    }
+
+    .sd-blog-modal-footer p {
+        font-size: 0.9rem;
+        color: var(--sd-text-muted);
+        margin: 0;
+    }
+
+    .sd-blog-modal-footer a {
+        color: var(--sd-primary);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .sd-blog-modal-footer a:hover {
+        text-decoration: underline;
+    }
+
+    /* Blog trigger button style */
+    .sd-blog-trigger-btn {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 65px;
+        height: 65px;
+        background: linear-gradient(135deg, var(--sd-primary), var(--sd-accent));
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        box-shadow: 0 8px 30px rgba(196, 30, 58, 0.4);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        z-index: 9998;
+        animation: blogPulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes blogPulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 8px 30px rgba(196, 30, 58, 0.4); }
+        50% { transform: scale(1.08); box-shadow: 0 12px 40px rgba(196, 30, 58, 0.6); }
+    }
+
+    .sd-blog-trigger-btn:hover {
+        transform: scale(1.15) rotate(10deg);
+        animation: none;
+    }
+
+    /* ════════════ RESPONSIVE DESIGN ════════════ */
+    @media (max-width: 1200px) {
+        .sd-why-container,
+        .sd-impact-grid {
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        .sd-hospital-standards-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sd-standard-item {
+            grid-template-columns: 150px 1fr;
+        }
+
+        .sd-safety-grid-new {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .sd-hero-banner {
+            grid-template-columns: 1fr;
+            min-height: auto;
+        }
+
+        .sd-hero-content-new {
+            padding: 3rem 2rem;
+            background: rgba(232, 232, 232, 0.95);
+        }
+
+        .sd-hero-image-new {
+            min-height: 300px;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .sd-why-img-small {
+            display: none;
+        }
+
+        .sd-testimonial-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sd-cards-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sd-hospital-hero {
+            height: 400px;
+        }
+
+        .sd-hospital-hero-overlay {
+            background: linear-gradient(to bottom, rgba(26, 26, 46, 0.95) 0%, rgba(26, 26, 46, 0.7) 100%);
+        }
+
+        .sd-hero-title-new {
+            font-size: 2.2rem;
+        }
+
+        .sd-stats-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .sd-hero-new {
+            padding-top: calc(var(--nav-height) + 2rem);
+        }
+
+        .sd-hero-content-new {
+            padding: 2.5rem 1.5rem;
+        }
+
+        .sd-hero-title-new {
+            font-size: 2rem;
+        }
+
+        .sd-hero-subtitle-new {
+            font-size: 1.1rem;
+        }
+
+        .sd-section-title {
+            font-size: 2.2rem;
+        }
+
+        .sd-trust-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .sd-safety-grid-new {
+            grid-template-columns: 1fr;
+        }
+
+        .sd-overlay-card {
+            height: 280px;
+        }
+
+        .sd-standard-item {
+            grid-template-columns: 1fr;
+        }
+
+        .sd-standard-image {
+            height: 200px;
+        }
+
+        .sd-cta-buttons {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .sd-dashboard-section {
+            padding: 2rem 1rem;
+        }
+
+        .sd-dashboard-title {
+            font-size: 1.6rem;
+        }
+
+        .sd-stat-card {
+            padding: 1.5rem;
+        }
+
+        .sd-stat-number-new {
+            font-size: 2rem;
+        }
+
+        .sd-blog-modal {
+            width: 95%;
+            margin: 1rem;
+        }
+
+        .sd-blog-modal-header {
+            padding: 2.5rem 1.5rem 2rem;
+        }
+
+        .sd-blog-modal-body {
+            padding: 2rem 1.5rem;
+        }
+
+        .sd-blog-trigger-btn {
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 56px;
+            height: 56px;
+            font-size: 1.5rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .sd-hero-title-new {
+            font-size: 1.75rem;
+        }
+
+        .sd-hero-subtitle-new {
+            font-size: 1rem;
+        }
+
+        .sd-register-btn-new {
+            width: 100%;
+            text-align: center;
+        }
+
+        .sd-overlay-card {
+            height: 250px;
+        }
+
+        .sd-overlay-content {
+            padding: 1.5rem;
+        }
+
+        .sd-overlay-title {
+            font-size: 1.15rem;
+        }
+
+        .sd-standard-content {
+            padding: 1.5rem;
+        }
+
+        .sd-mission-card {
+            padding: 2.5rem 2rem;
+        }
+
+        .sd-stat-icon {
+            font-size: 2.5rem;
+        }
+
+        .sd-stat-number-new {
+            font-size: 1.75rem;
+        }
+
+        .sd-blog-modal-title {
+            font-size: 1.5rem;
+        }
+    }
+
+    /* ════════════ ANIMATIONS ════════════ */
+    .sd-reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .sd-reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .sd-reveal-delay-1 { transition-delay: 0.1s; }
+    .sd-reveal-delay-2 { transition-delay: 0.2s; }
+    .sd-reveal-delay-3 { transition-delay: 0.3s; }
+</style>
+
+<div class="page-wrapper">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="sd-hero-new">
+        <div class="sd-hero-banner">
+            <div class="sd-hero-content-new">
+                <h1 class="sd-hero-title-new">
+                    Save <span class="text-red">Lives</span>,<br>
+                    Donate <span class="text-red">Blood</span>
+                </h1>
+                <p class="sd-hero-subtitle-new">Join us in making a difference!</p>
+                <a href="{% url 'register' %}" class="sd-register-btn-new">Register Now</a>
+            </div>
+            <div class="sd-hero-image-new">
+                <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=900&auto=format&fit=crop&q=80" alt="Professional healthcare worker with blood donation equipment">
+            </div>
+        </div>
+
+        <!-- Dashboard Stats Section -->
+        <div class="sd-dashboard-section">
+            <h2 class="sd-dashboard-title">Dashboard</h2>
+            <div class="sd-stats-grid">
+                <div class="sd-stat-card">
+                    <div class="sd-stat-icon">👥</div>
+                    <div class="sd-stat-info">
+                        <div class="sd-stat-number-new">12,345</div>
+                        <div class="sd-stat-label-new">Registered Donors</div>
+                    </div>
+                </div>
+                <div class="sd-stat-card">
+                    <div class="sd-stat-icon">🏥</div>
+                    <div class="sd-stat-info">
+                        <div class="sd-stat-number-new">56</div>
+                        <div class="sd-stat-label-new">Partnered Hospitals</div>
+                    </div>
+                </div>
+                <div class="sd-stat-card">
+                    <div class="sd-stat-icon">🩸</div>
+                    <div class="sd-stat-info">
+                        <div class="sd-stat-number-new">8,920</div>
+                        <div class="sd-stat-label-new">Successful Donations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== TRUST BAR ==================== -->
+    <section class="sd-trust-bar">
+        <div class="sd-trust-container">
+            <div class="sd-trust-item sd-reveal">
+                <span class="sd-trust-icon">🏥</span>
+                <span class="sd-trust-text">56+ Partner Hospitals</span>
+            </div>
+            <div class="sd-trust-item sd-reveal">
+                <span class="sd-trust-icon">👨‍⚕️</span>
+                <span class="sd-trust-text">Certified Medical Staff</span>
+            </div>
+            <div class="sd-trust-item sd-reveal">
+                <span class="sd-trust-icon">🛡️</span>
+                <span class="sd-trust-text">Government Approved</span>
+            </div>
+            <div class="sd-trust-item sd-reveal">
+                <span class="sd-trust-icon">⭐</span>
+                <span class="sd-trust-text">4.9/5 Donor Rating</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== WHY SAFE BLOOD SAVES LIVES ==================== -->
+    <section class="sd-why-section">
+        <div class="sd-why-container">
+            <div class="sd-why-content sd-reveal">
+                <div class="sd-section-label">Why It Matters</div>
+                <h2>Why Safe Blood Saves Lives</h2>
+                <p class="sd-why-text">
+                    Every day, thousands of patients in hospitals urgently need life-saving blood transfusions. From accident victims fighting for their lives to mothers during childbirth, from cancer patients undergoing treatment to surgical procedures—your donation makes the critical difference between life and death.
+                </p>
+
+                <ul class="sd-features-list">
+                    <li>
+                        <span class="sd-feature-icon">⏱️</span>
+                        <span><strong>Every 2 seconds,</strong> someone needs blood somewhere in the world.</span>
+                    </li>
+                    <li>
+                        <span class="sd-feature-icon">❤️</span>
+                        <span><strong>1 single donation</strong> can save up to 3 precious lives.</span>
+                    </li>
+                    <li>
+                        <span class="sd-feature-icon">🏥</span>
+                        <span>Hospitals face <strong>constant shortages</strong> of safe blood supply.</span>
+                    </li>
+                    <li>
+                        <span class="sd-feature-icon">🌍</span>
+                        <span>Blood cannot be manufactured—it can only come from <strong>generous donors like you</strong>.</span>
+                    </li>
+                </ul>
+
+                <a href="#donor-safety" class="sd-register-btn-new">
+                    <span>🛡️</span> View Safety Standards
+                </a>
+            </div>
+
+            <div class="sd-why-images sd-reveal">
+                <div class="sd-why-img-container">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&auto=format&fit=crop&q=80" alt="Confident medical professional ready to help" class="sd-why-img-main">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&auto=format&fit=crop&q=80" alt="Community coming together for blood donation" class="sd-why-img-small">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== DONOR ELIGIBILITY & SAFETY - IMAGE OVERLAY DESIGN ==================== -->
+    <section class="sd-safety-section" id="donor-safety">
+        <!-- Hero Banner -->
+        <div class="sd-safety-intro sd-reveal">
+            <div class="sd-section-label">Your Safety First</div>
+            <h2 class="sd-section-title">👤 Donor Eligibility & Safety Guidelines</h2>
+            <p>
+                Your health and safety are our <strong>absolute top priorities</strong>. Before donating, please ensure you meet these eligibility criteria and follow our comprehensive safety guidelines.
+            </p>
+        </div>
+
+        <!-- Image Overlay Grid -->
+        <div class="sd-safety-grid-new">
+            <!-- Card 1: Age Requirement -->
+            <div class="sd-overlay-card sd-reveal">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&auto=format&fit=crop&q=80" alt="Healthcare professional consulting with patient">
+                <div class="sd-overlay-content">
+                    <div class="sd-overlay-icon">🎂</div>
+                    <h3 class="sd-overlay-title">Age Requirement</h3>
+                    <p class="sd-overlay-text">Must be between <strong>18–60 years old</strong> to donate blood safely and effectively.</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Weight Minimum -->
+            <div class="sd-overlay-card sd-reveal">
+                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&auto=format&fit=crop&q=80" alt="Female doctor in professional setting">
+                <div class="sd-overlay-content">
+                    <div class="sd-overlay-icon">⚖️</div>
+                    <h3 class="sd-overlay-title">Weight Minimum</h3>
+                    <p class="sd-overlay-text">Minimum weight requirement of <strong>50kg or more</strong> ensures safe donation process.</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Good Health -->
+            <div class="sd-overlay-card sd-reveal">
+                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=600&auto=format&fit=crop&q=80" alt="Doctor with stethoscope examining patient">
+                <div class="sd-overlay-content">
+                    <div class="sd-overlay-icon">💪</div>
+                    <h3 class="sd-overlay-title">Good Physical Health</h3>
+                    <p class="sd-overlay-text">Should be in <strong>good physical health condition</strong> with no underlying medical issues.</p>
+                </div>
+            </div>
+
+            <!-- Card 4: No Infections -->
+            <div class="sd-overlay-card sd-reveal">
+                <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=600&auto=format&fit=crop&q=80" alt="Medical professional in scrubs">
+                <div class="sd-overlay-content">
+                    <div class="sd-overlay-icon">🌡️</div>
+                    <h3 class="sd-overlay-title">No Active Infections</h3>
+                    <p class="sd-overlay-text">No fever, cold, flu, or any <strong>active infection</strong> at time of donation.</p>
+                </div>
+            </div>
+
+            <!-- Card 5: Surgery Recovery -->
+            <div class="sd-overlay-card sd-reveal">
+                <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&auto=format&fit=crop&q=80" alt="Surgeon in operating room">
+                <div class="sd-overlay-content">
+                    <div class="sd-overlay-icon">🏥</div>
+                    <h3 class="sd-overlay-title">Surgery Recovery Period</h3>
+                    <p class="sd-overlay-text">No recent surgery within the <strong>last 6 months</strong> to ensure full recovery.</p>
+                </div>
+            </div>
+
+            <!-- Card 6: Hemoglobin Levels -->
+            <div class="sd-overlay-card sd-reveal">
+                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=600&auto=format&fit=crop&q=80" alt="Laboratory technician performing blood test">
+                <div class="sd-overlay-content">
+                    <div class="sd-overlay-icon">🩸</div>
+                    <h3 class="sd-overlay-title">Normal Hemoglobin Levels</h3>
+                    <p class="sd-overlay-text">Hemoglobin level should be within <strong>normal healthy range</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Card 7: Disease-Free Status -->
+            <div class="sd-overlay-card sd-reveal">
+<img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=600&auto=format&fit=crop&q=80" alt="Hospital laboratory diagnostics">                <div class="sd-overlay-content">
+                    <div class="sd-overlay-icon">🛡️</div>
+                    <h3 class="sd-overlay-title">Disease-Free Status</h3>
+                    <p class="sd-overlay-text">Must not have <strong>Hepatitis B/C, HIV</strong>, or other serious diseases.</p>
+                </div>
+            </div>
+
+            <!-- Card 8: Pregnancy Status -->
+            <div class="sd-overlay-card sd-reveal">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&auto=format&fit=crop&q=80" alt="Prenatal care consultation">
+                <div class="sd-overlay-content">
+                    <div class="sd-overlay-icon">🤰</div>
+                    <h3 class="sd-overlay-title">Pregnancy Status</h3>
+                    <p class="sd-overlay-text">Should not donate if currently <strong>pregnant or breastfeeding</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Card 9: Adequate Rest - UPDATED WITH HUMAN IMAGE -->
+            <div class="sd-overlay-card sd-reveal">
+    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&auto=format&fit=crop&q=80" alt="Peaceful sleep before blood donation">
+
+    <div class="sd-overlay-content">
+        <div class="sd-overlay-icon">😴</div>
+        <h3 class="sd-overlay-title">Adequate Rest Before Donation</h3>
+
+        <p class="sd-overlay-text">
+            Get proper sleep of <strong>6–8 hours</strong> before your donation appointment for optimal recovery and safety.
+        </p>
+    </div>
+
+            </div>
+
+            <!-- Card 10: Stay Hydrated - UPDATED WITH HUMAN IMAGE -->
+            <div class="sd-overlay-card sd-reveal">
+<img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?w=600&auto=format&fit=crop&q=80" alt="Person drinking water before donation">
+    <div class="sd-overlay-content">
+        <div class="sd-overlay-icon">💧</div>
+
+        <h3 class="sd-overlay-title">Stay Well Hydrated</h3>
+
+        <p class="sd-overlay-text">
+            Drink plenty of water (<strong>500ml+ or more</strong>) before donating blood to maintain proper fluid levels.
+        </p>
+    </div>
+</div>
+
+            <!-- Card 11: Avoid Substances - UPDATED WITH HUMAN IMAGE -->
+            <div class="sd-overlay-card sd-reveal">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&auto=format&fit=crop&q=80" alt="Healthy lifestyle choice avoiding alcohol and smoking">
+                <div class="sd-overlay-content">
+                    <div class="sd-overlay-icon">🚭</div>
+                    <h3 class="sd-overlay-title">Avoid Alcohol & Smoking</h3>
+                    <p class="sd-overlay-text">Avoid smoking and alcohol consumption for <strong>24 hours before</strong> donation for best results and safety.</p>
+                </div>
+            </div>
+
+            <!-- Card 12: Healthy Diet -->
+            <div class="sd-overlay-card sd-reveal">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&auto=format&fit=crop&q=80" alt="Nutritious iron-rich healthy foods for blood donors">
+                <div class="sd-overlay-content">
+                    <div class="sd-overlay-icon">🥗</div>
+                    <h3 class="sd-overlay-title">Nutritious Iron-Rich Diet</h3>
+                    <p class="sd-overlay-text">Eat nutritious food with an <strong>iron-rich diet</strong> before donating to maintain healthy hemoglobin levels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== HOSPITAL SAFETY STANDARDS - PROFESSIONAL HERO + GRID WITH IMAGES ==================== -->
+    <section class="sd-hospital-section">
+        <!-- Hero Banner with Hospital Image Background -->
+        <div class="sd-hospital-hero sd-reveal">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&auto=format&fit=crop&q=80" alt="Modern hospital corridor with professional lighting">
+            <div class="sd-hospital-hero-overlay">
+                <div class="sd-hospital-hero-content">
+                    <div class="sd-section-label">Our Commitment To Excellence</div>
+                    <h2>🏥 Hospital Safety Standards</h2>
+                    <p>
+                        We maintain the <strong>highest international medical standards</strong> at every partner hospital to ensure your complete safety, comfort, and peace of mind throughout the entire donation experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Grid Layout with Images -->
+        <div class="sd-hospital-standards-grid">
+            <!-- Standard 1: Sterile Equipment -->
+            <div class="sd-standard-item sd-reveal">
+                <div class="sd-standard-image">
+                    <img src="https://images.unsplash.com/photo-1581595219315-a187dd40c322?w=400&auto=format&fit=crop&q=80">
+                </div>
+                <div class="sd-standard-content">
+                    <div class="sd-standard-number">01</div>
+                    <h3 class="sd-standard-title">Sterile Equipment</h3>
+                    <p class="sd-standard-desc">
+                        Use of <strong>sterilized & disposable needles</strong> for every single donation—never reused, never compromised.
+                    </p>
+                    <span class="sd-standard-badge">✓ 100% Single-Use</span>
+                </div>
+            </div>
+
+            <!-- Standard 2: Blood Screening -->
+            <div class="sd-standard-item sd-reveal">
+                <div class="sd-standard-image">
+                    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=400&auto=format&fit=crop&q=80" alt="Color-coded blood test tubes for screening">
+                </div>
+                <div class="sd-standard-content">
+                    <div class="sd-standard-number">02</div>
+                    <h3 class="sd-standard-title">Comprehensive Screening</h3>
+                    <p class="sd-standard-desc">
+                        Rigorous blood screening for <strong>HIV, Hepatitis B/C, Malaria</strong>, and other infectious pathogens using advanced testing technology.
+                    </p>
+                    <span class="sd-standard-badge">✓ Advanced Testing</span>
+                </div>
+            </div>
+
+            <!-- Standard 3: Certified Medical Professionals -->
+            <div class="sd-standard-item sd-reveal">
+                <div class="sd-standard-image">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&auto=format&fit=crop&q=80" alt="Confident male doctor in white coat">
+                </div>
+                <div class="sd-standard-content">
+                    <div class="sd-standard-number">03</div>
+                    <h3 class="sd-standard-title">Certified Medical Professionals</h3>
+                    <p class="sd-standard-desc">
+                        <strong>Certified & trained medical staff</strong> present throughout the entire donation process—from screening to post-donation care.
+                    </p>
+                    <span class="sd-standard-badge">✓ Expert Team</span>
+                </div>
+            </div>
+
+            <!-- Standard 4: Emergency Response Ready -->
+            <div class="sd-standard-item sd-reveal">
+                <div class="sd-standard-image">
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=400&auto=format&fit=crop&q=80" alt="Clean modern hospital reception area">
+                </div>
+                <div class="sd-standard-content">
+                    <div class="sd-standard-number">04</div>
+                    <h3 class="sd-standard-title">Emergency Response Ready</h3>
+                    <p class="sd-standard-desc">
+                        <strong>Emergency medical support available on-site</strong> with fully equipped facilities and trained personnel ready to respond instantly.
+                    </p>
+                    <span class="sd-standard-badge">✓ 24/7 Prepared</span>
+                </div>
+            </div>
+
+            <!-- Standard 5: Pristine Hygiene Standards -->
+            <div class="sd-standard-item sd-reveal">
+                <div class="sd-standard-image">
+                    <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=400&auto=format&fit=crop&q=80" alt="Bright clean hospital corridor with beds">
+                </div>
+                <div class="sd-standard-content">
+                    <div class="sd-standard-number">05</div>
+                    <h3 class="sd-standard-title">Pristine Hygiene Standards</h3>
+                    <p class="sd-standard-desc">
+                        <strong>Clean & hygienic environment</strong> maintained with hospital-grade sanitation protocols, regular disinfection, and strict cleanliness standards.
+                    </p>
+                    <span class="sd-standard-badge">✓ Hospital Grade Clean</span>
+                </div>
+            </div>
+
+            <!-- Standard 6: Continuous Monitoring -->
+            <div class="sd-standard-item sd-reveal">
+                <div class="sd-standard-image">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&auto=format&fit=crop&q=80" alt="Advanced laboratory testing equipment">
+                </div>
+                <div class="sd-standard-content">
+                    <div class="sd-standard-number">06</div>
+                    <h3 class="sd-standard-title">Continuous Donor Monitoring</h3>
+                    <p class="sd-standard-desc">
+                        <strong>Proper donor monitoring during and after donation</strong> for complete safety, including vital signs checks and post-donation observation period.
+                    </p>
+                    <span class="sd-standard-badge">✓ Full Supervision</span>
+                </div>
+            </div>
+
+            <!-- Standard 7: Temperature-Controlled Storage -->
+            <div class="sd-standard-item sd-reveal">
+                <div class="sd-standard-image">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&auto=format&fit=crop&q=80" alt="Blood bank refrigerator storage system">
+                </div>
+                <div class="sd-standard-content">
+                    <div class="sd-standard-number">07</div>
+                    <h3 class="sd-standard-title">Temperature-Controlled Storage</h3>
+                    <p class="sd-standard-desc">
+                        <strong>Safe blood storage system with precise temperature control</strong>, continuous monitoring, and backup power systems to maintain optimal conditions.
+                    </p>
+                    <span class="sd-standard-badge">✓ Optimal Conditions</span>
+                </div>
+            </div>
+
+            <!-- Standard 8: Government Certified -->
+            <div class="sd-standard-item sd-reveal">
+                <div class="sd-standard-image">
+                    <img src="https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=400&auto=format&fit=crop&q=80" alt="Professional blood bank certification equipment">
+                </div>
+                <div class="sd-standard-content">
+                    <div class="sd-standard-number">08</div>
+                    <h3 class="sd-standard-title">Government Certified Facilities</h3>
+                    <p class="sd-standard-desc">
+                        All partner blood banks are <strong>government approved and certified</strong> by national health authorities, meeting all regulatory requirements.
+                    </p>
+                    <span class="sd-standard-badge">✓ Fully Licensed</span>
+                </div>
+            </div>
+
+            <!-- Standard 9: State-of-the-Art Technology -->
+            <div class="sd-standard-item sd-reveal">
+                <div class="sd-standard-image">
+                    <img src="https://images.unsplash.com/photo-1583947581924-860bda6a26df?w=400&auto=format&fit=crop&q=80" alt="Modern blood analyzer machine technology">
+                </div>
+                <div class="sd-standard-content">
+                    <div class="sd-standard-number">09</div>
+                    <h3 class="sd-standard-title">State-of-the-Art Technology</h3>
+                    <p class="sd-standard-desc">
+                        Use of <strong>modern medical equipment and cutting-edge technology</strong> for blood collection, testing, processing, and storage operations.
+                    </p>
+                    <span class="sd-standard-badge">✓ Latest Equipment</span>
+                </div>
+            </div>
+
+            <!-- Standard 10: Digital Record Management -->
+            <div class="sd-standard-item sd-reveal">
+                <div class="sd-standard-image">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?fm=jpg&q=95&w=3840" alt="Digital healthcare record system">                </div>
+                <div class="sd-standard-content">
+                    <div class="sd-standard-number">10</div>
+                    <h3 class="sd-standard-title">Digital Record Management System</h3>
+                    <p class="sd-standard-desc">
+                        <strong>Proper record management system ensuring traceability</strong>, confidentiality, and complete documentation of every donation from collection to transfusion.
+                    </p>
+                    <span class="sd-standard-badge">✓ Fully Tracked</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== HOW WE MAKE AN IMPACT ==================== -->
+    <section class="sd-impact-section">
+        <div class="sd-impact-container">
+            <div class="sd-section-header sd-reveal">
+                <div class="sd-section-label" style="background: rgba(255,255,255,0.15); color: white;">Our Mission</div>
+                <h2 class="sd-section-title">How We Make A Life-Saving Impact</h2>
+                <p class="sd-section-subtitle">
+                    Every action we take is focused on one goal: connecting generous donors with patients who desperately need blood.
+                </p>
+            </div>
+
+            <div class="sd-impact-grid">
+                <div class="sd-impact-images sd-reveal">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&auto=format&fit=crop&q=80" alt="Group of diverse donors at community blood donation camp" class="sd-impact-img-large">
+                    
+                    <div class="sd-impact-img-collage">
+                        <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=400&auto=format&fit=crop&q=80" alt="Hands holding heart symbolizing care and compassion" class="sd-impact-img-small">
+                        <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=400&auto=format&fit=crop&q=80" alt="Patient recovering thanks to life-saving blood donation" class="sd-impact-img-small">
+                    </div>
+                </div>
+
+                <div class="sd-impact-list">
+                    <div class="sd-impact-item sd-reveal">
+                        <div class="sd-impact-number">01</div>
+                        <div class="sd-impact-content">
+                            <h3>We Connect Donors</h3>
+                            <p>Connecting willing, compassionate donors with hospitals and patients in urgent need through our smart platform.</p>
+                        </div>
+                    </div>
+
+                    <div class="sd-impact-item sd-reveal">
+                        <div class="sd-impact-number">02</div>
+                        <div class="sd-impact-content">
+                            <h3>We Ensure Maximum Safety</h3>
+                            <p>Maintaining the highest international safety standards for both donors and recipients at every step.</p>
+                        </div>
+                    </div>
+
+                    <div class="sd-impact-item sd-reveal">
+                        <div class="sd-impact-number">03</div>
+                        <div class="sd-impact-content">
+                            <h3>We Educate Communities</h3>
+                            <p>Raising awareness about the critical importance of blood donation through outreach programs.</p>
+                        </div>
+                    </div>
+
+                    <div class="sd-impact-item sd-reveal">
+                        <div class="sd-impact-number">04</div>
+                        <div class="sd-impact-content">
+                            <h3>We Support Hospitals</h3>
+                            <p>Partnering with hospitals nationwide to ensure they never face critical blood supply shortages.</p>
+                        </div>
+                    </div>
+
+                    <div class="sd-impact-item sd-reveal">
+                        <div class="sd-impact-number">05</div>
+                        <div class="sd-impact-content">
+                            <h3>We Save Lives Daily</h3>
+                            <p>Every single donation through our platform saves multiple lives—that's our ultimate reward.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== TESTIMONIALS / SOCIAL PROOF ==================== -->
+    <section class="sd-testimonial-section">
+        <div class="sd-testimonial-container">
+            <div class="sd-section-header sd-reveal">
+                <div class="sd-section-label">Success Stories</div>
+                <h2 class="sd-section-title">Real Stories From Real Heroes</h2>
+                <p class="sd-section-subtitle">
+                    Hear from our amazing donor community about their life-changing experiences.
+                </p>
+            </div>
+
+            <div class="sd-testimonial-grid">
+                <div class="sd-testimonial-card sd-reveal">
+                    <p class="sd-testimonial-text">
+                        "Donating blood through Smart Donor was incredibly easy and rewarding. Knowing that my donation helped save three lives gives me immense satisfaction. The staff was professional and caring throughout."
+                    </p>
+                    <div class="sd-testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=120&h=120&fit=crop&crop=faces&q=80" alt="Donor testimonial photo" class="sd-testimonial-avatar">
+                        <div class="sd-testimonial-info">
+                            <h4>Muhammad Asim</h4>
+                            <p>Regular Donor • 12 Donations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sd-testimonial-card sd-reveal">
+                    <p class="sd-testimonial-text">
+                        "As a hospital administrator, partnering with Smart Donor has transformed our blood supply management. We now have reliable access to safe blood whenever emergencies arise. Truly grateful!"
+                    </p>
+                    <div class="sd-testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&h=120&fit=crop&crop=faces&q=80" alt="Hospital administrator testimonial" class="sd-testimonial-avatar">
+                        <div class="sd-testimonial-info">
+                            <h4>Dr. Mehwish</h4>
+                            <p>City Hospital • Medical Director</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sd-testimonial-card sd-reveal">
+                    <p class="sd-testimonial-text">
+                        "I was nervous about my first donation, but the Smart Donor team made me feel completely comfortable. They explained everything, monitored me carefully, and I felt proud to be saving lives!"
+                    </p>
+                    <div class="sd-testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&h=120&fit=crop&crop=faces&q=80" alt="First-time donor testimonial" class="sd-testimonial-avatar">
+                        <div class="sd-testimonial-info">
+                            <h4>Hamna Asif</h4>
+                            <p>First-Time Donor • Lahore</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== BE A SMART DONOR TODAY ==================== -->
+    <section class="sd-mission-section">
+        <div class="sd-mission-container">
+            <div class="sd-section-header sd-reveal">
+                <div class="sd-section-label">Join Our Mission</div>
+                <h2 class="sd-section-title">Be A Smart Donor Today</h2>
+            </div>
+
+            <p class="sd-mission-subtitle sd-reveal">
+                Join thousands of heroes who are making a tangible difference. Your contribution matters more than you can imagine.
+            </p>
+
+            <div class="sd-cards-grid">
+                <div class="sd-mission-card sd-reveal">
+                    <div class="sd-card-icon">🤝</div>
+                    <h3>Individual Donors</h3>
+                    <p>
+                        Register as a donor and save up to 3 lives with each donation. It's quick, completely safe, and incredibly rewarding. Join our community of life-savers today!
+                    </p>
+                    <a href="{% url 'register' %}" class="sd-card-btn">Register Now →</a>
+                </div>
+
+                <div class="sd-mission-card sd-reveal">
+                    <div class="sd-card-icon">🏥</div>
+                    <h3>Hospital Partners</h3>
+                    <p>
+                        Partner with us to ensure your hospital never faces blood shortages again. Access our network of verified, pre-screened donors 24/7.
+                    </p>
+                    <a href="#" class="sd-card-btn">Partner With Us →</a>
+                </div>
+
+                <div class="sd-mission-card sd-reveal">
+                    <div class="sd-card-icon">🏢</div>
+                    <h3>Corporate Giving</h3>
+                    <p>
+                        Organize impactful blood donation drives at your workplace. Build team spirit, fulfill CSR goals, and save lives together!
+                    </p>
+                    <a href="#" class="sd-card-btn">Organize Drive →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== FINAL CTA SECTION ==================== -->
+    <section class="sd-cta-section">
+        <div class="sd-cta-container sd-reveal">
+            <h2 class="sd-cta-title">Ready To Save Lives?</h2>
+            <p class="sd-cta-text">
+                Your decision to donate today could be someone's tomorrow. Take the first step towards becoming a hero—register now and join the Smart Donor family of life-savers!
+            </p>
+            
+            <div class="sd-cta-buttons">
+                <a href="{% url 'register' %}" class="sd-cta-btn-primary">
+                    <span>🩸</span> Become A Donor Today
+                </a>
+                <a href="#" class="sd-cta-btn-secondary" onclick="openBlogModal(); return false;">
+                    <span>📝</span> Subscribe To Blog
+                </a>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- ==================== BLOG POPUP MODAL ==================== -->
+<div class="sd-blog-modal-overlay" id="blogModalOverlay">
+    <div class="sd-blog-modal">
+        <button class="sd-blog-modal-close" onclick="closeBlogModal()" aria-label="Close modal">&times;</button>
+        
+        <div class="sd-blog-modal-header">
+            <div class="sd-blog-modal-icon">📝</div>
+            <h3 class="sd-blog-modal-title">Subscribe To Our Blog</h3>
+            <p class="sd-blog-modal-subtitle">Stay updated with latest blood donation tips, success stories & health insights</p>
+        </div>
+        
+        <form class="sd-blog-modal-body" id="blogSubscriptionForm" onsubmit="handleBlogSubmit(event)">
+            <div class="sd-blog-form-group">
+                <label class="sd-blog-form-label" for="blogName">Full Name *</label>
+                <input type="text" id="blogName" class="sd-blog-form-input" placeholder="Enter your full name" required>
+            </div>
+            
+            <div class="sd-blog-form-group">
+                <label class="sd-blog-form-label" for="blogEmail">Email Address *</label>
+                <input type="email" id="blogEmail" class="sd-blog-form-input" placeholder="your.email@example.com" required>
+            </div>
+            
+            <div class="sd-blog-form-group">
+                <label class="sd-blog-form-label" for="blogCategory">Interested In</label>
+                <select id="blogCategory" class="sd-blog-form-select">
+                    <option value="">Select a category...</option>
+                    <option value="donation-tips">💉 Donation Tips & Guidelines</option>
+                    <option value="success-stories">❤️ Success Stories</option>
+                    <option value="health-wellness">🏥 Health & Wellness</option>
+                    <option value="hospital-news">🏥 Hospital Updates</option>
+                    <option value="events">📅 Upcoming Events</option>
+                    <option value="all">🌟 All Categories</option>
+                </select>
+            </div>
+            
+            <div class="sd-blog-form-group">
+                <label class="sd-blog-form-label" for="blogMessage">Message (Optional)</label>
+                <textarea id="blogMessage" class="sd-blog-form-textarea" placeholder="Share your thoughts or questions..."></textarea>
+            </div>
+            
+            <div class="sd-blog-form-checkbox">
+                <input type="checkbox" id="blogConsent" required>
+                <label for="blogConsent">
+                    I agree to receive email communications from Smart Donor and accept the <a href="#">Privacy Policy</a> *
+                </label>
+            </div>
+            
+            <button type="submit" class="sd-blog-submit-btn">
+                ✨ Subscribe Now
+            </button>
+        </form>
+        
+        <div class="sd-blog-modal-footer">
+            <p>We respect your privacy. Unsubscribe anytime. <a href="#">View Privacy Policy</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Blog Trigger Button -->
+<button class="sd-blog-trigger-btn" onclick="openBlogModal()" aria-label="Open blog subscription form" title="Subscribe to Blog">
+    📝
+</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Enhanced reveal animations with IntersectionObserver
+    const revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -80px 0px'
+    });
+
+    // Observe all reveal elements
+    document.querySelectorAll('.sd-reveal').forEach(function(el) {
+        revealObserver.observe(el);
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            
+            if (targetId === '#') return;
+
+            const target = document.querySelector(targetId);
+            if (target) {
+                const navHeight = document.querySelector('.site-nav') ? 
+                                  document.querySelector('.site-nav').offsetHeight : 80;
+                const targetPosition = target.offsetTop - navHeight - 30;
+
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Counter animation for stats
+    function animateCounter(element, target) {
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(function() {
+            current += increment;
+            if (current >= target) {
+                element.textContent = target.toLocaleString() + (element.dataset.suffix || '');
+                clearInterval(timer);
+            } else {
+                element.textContent = Math.floor(current).toLocaleString();
+            }
+        }, 30);
+    }
+
+    // Trigger counter animation when stats are visible
+    const statsObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                const statNumbers = entry.target.querySelectorAll('.sd-stat-number-new');
+                statNumbers.forEach(function(stat) {
+                    const text = stat.textContent;
+                    const number = parseFloat(text.replace(/[^0-9.]/g, ''));
+                    if (!isNaN(number)) {
+                        stat.dataset.suffix = text.replace(/[0-9.,\s]/g, '');
+                        animateCounter(stat, number);
+                    }
+                });
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    const dashboardStats = document.querySelector('.sd-stats-grid');
+    if (dashboardStats) {
+        statsObserver.observe(dashboardStats);
+    }
+
+    // Auto-open blog modal after 45 seconds (optional - can be adjusted or removed)
+    setTimeout(function() {
+        if (!sessionStorage.getItem('blogModalShown')) {
+            openBlogModal();
+            sessionStorage.setItem('blogModalShown', 'true');
+        }
+    }, 45000);
+
+    // Close modal when clicking outside
+    document.getElementById('blogModalOverlay').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeBlogModal();
+        }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeBlogModal();
+        }
+    });
+});
+
+// Blog Modal Functions
+function openBlogModal() {
+    const overlay = document.getElementById('blogModalOverlay');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeBlogModal() {
+    const overlay = document.getElementById('blogModalOverlay');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+function handleBlogSubmit(event) {
+    event.preventDefault();
+    
+    const formData = {
+        name: document.getElementById('blogName').value,
+        email: document.getElementById('blogEmail').value,
+        category: document.getElementById('blogCategory').value,
+        message: document.getElementById('blogMessage').value,
+        consent: document.getElementById('blogConsent').checked
+    };
+    
+    console.log('Blog Subscription Data:', formData);
+    
+    // Show success message (you can replace this with actual AJAX call)
+    alert('Thank you for subscribing! You\'ll receive our latest updates soon.');
+    
+    // Reset form and close modal
+    document.getElementById('blogSubscriptionForm').reset();
+    closeBlogModal();
+}
+</script>
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

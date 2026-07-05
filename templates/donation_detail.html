@@ -1,0 +1,424 @@
+{% extends 'donor_base.html' %}
+{% load static %}
+
+{% block title %}Donation Details | Smart Donor{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    .detail-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-card {
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(0,0,0,0.03);
+        overflow: hidden;
+    }
+
+    /* Card Header */
+    .detail-header {
+        background: linear-gradient(135deg, #c41e3a 0%, #9b1829 100%);
+        padding: 40px 30px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .detail-header::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image: radial-gradient(circle at 90% 10%, rgba(255,255,255,0.1) 0%, transparent 20%);
+        pointer-events: none;
+    }
+
+    .detail-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        position: relative;
+        z-index: 2;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .detail-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .detail-id-badge {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(5px);
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border: 1px solid rgba(255,255,255,0.3);
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .detail-sub-row {
+        display: flex;
+        gap: 30px;
+        color: rgba(255,255,255,0.9);
+        font-size: 0.95rem;
+        position: relative;
+        z-index: 2;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .detail-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Card Body */
+    .detail-body {
+        padding: 40px 30px;
+    }
+
+    .section-label {
+        font-family: 'Space Grotesk', sans-serif;
+        color: #94a3b8;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        margin-top: 30px;
+    }
+    
+    .section-label:first-child {
+        margin-top: 0;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+    }
+
+    .info-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .info-box:hover {
+        border-color: #c41e3a;
+        background: #fff;
+        box-shadow: 0 4px 15px rgba(196, 30, 58, 0.08);
+    }
+
+    .info-label {
+        font-size: 0.8rem;
+        color: #64748b;
+        font-weight: 600;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .info-value {
+        font-family: 'Inter', sans-serif;
+        font-size: 1.05rem;
+        color: #0f172a;
+        font-weight: 600;
+        word-break: break-word;
+    }
+
+    /* Specific Elements */
+    .blood-badge-lg {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #c41e3a, #a01830);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 10px rgba(196, 30, 58, 0.25);
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    .status-healthy {
+        background: #ecfdf5;
+        color: #059669;
+        border: 1px solid rgba(5, 150, 105, 0.1);
+    }
+
+    .status-unhealthy {
+        background: #fef2f2;
+        color: #dc2626;
+        border: 1px solid rgba(220, 38, 38, 0.1);
+    }
+
+    .medical-box {
+        background: #fffbeb;
+        border: 1px solid #fcd34d;
+        border-left: 4px solid #f59e0b;
+        padding: 16px;
+        border-radius: 8px;
+        color: #92400e;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+    
+    .medical-box.empty {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-left: 4px solid #d1d5db;
+        color: #6b7280;
+    }
+
+    /* Actions Footer */
+    .action-footer {
+        background: #f8fafc;
+        padding: 20px 30px;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-secondary {
+        background: white;
+        border: 2px solid #e2e8f0;
+        color: #475569;
+    }
+
+    .btn-secondary:hover {
+        border-color: #cbd5e1;
+        background: #f1f5f9;
+    }
+
+    .btn-primary {
+        background: #c41e3a;
+        border: none;
+        color: white;
+        box-shadow: 0 4px 6px rgba(196, 30, 58, 0.2);
+    }
+
+    .btn-primary:hover {
+        background: #a01830;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 12px rgba(196, 30, 58, 0.3);
+    }
+
+    /* SVG Icon styling */
+    .icon {
+        width: 18px;
+        height: 18px;
+        opacity: 0.7;
+    }
+    
+    .icon-sm {
+        width: 16px;
+        height: 16px;
+    }
+</style>
+
+<div class="detail-container">
+
+    <div class="detail-card">
+        
+        <!-- Header -->
+        <div class="detail-header">
+            <div class="detail-title-row">
+                <h1 class="detail-title">
+                    🩸 Donation Record
+                </h1>
+                
+            </div>
+            
+            <div class="detail-sub-row">
+                <div class="detail-meta-item">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    {{ donation.donated_at|date:"d M Y, h:i A" }}
+                </div>
+                <div class="detail-meta-item">
+                    <!-- Healthy Status in Header for quick view -->
+                    {% if donation.is_healthy %}
+                        <span class="status-badge status-healthy">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Healthy Donor
+                        </span>
+                    {% else %}
+                        <span class="status-badge status-unhealthy">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            Health Issues Reported
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="detail-body">
+            
+            <!-- Donor Information Section (Styled Correctly) -->
+            <div class="section-label">Donor Information</div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <div class="info-label">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Full Name
+                    </div>
+                    <div class="info-value">
+                        {{ donation.donor.user.get_full_name|default:donation.donor.user.username }}
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <div class="info-label">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        Email Address
+                    </div>
+                    <div class="info-value" style="font-size: 0.9rem;">
+                        {{ donation.donor.user.email|default:"N/A" }}
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <div class="info-label">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                        Phone Number
+                    </div>
+                    <div class="info-value">
+                        {{ donation.donor.phone|default:"N/A" }}
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 3.2a8 8 0 018 7c0 7.33-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Address
+                    </div>
+                    <div class="info-value" style="font-size: 0.9rem;">
+                        {{ donation.donor.address|default:"N/A" }}
+                    </div>
+                </div>
+                
+                 <div class="info-box">
+                    <div class="info-label">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        Donor Blood Group
+                    </div>
+                    <div class="info-value">
+                        {{ donation.donor.blood_group|default:"N/A" }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donation Stats Section -->
+            <div class="section-label">Donation Stats</div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <div class="info-label">Donated Blood Group</div>
+                    <div class="info-value">
+                        <span class="blood-badge-lg">{{ donation.blood_group }}</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        Hospital
+                    </div>
+                    <div class="info-value">
+                        {% if donation.hospital %}
+                            {{ donation.hospital.name|default:donation.hospital }}
+                        {% else %}
+                            <span style="color:#94a3b8; font-weight:400;">Not Specified</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Units Donated</div>
+                    <div class="info-value" style="color: #c41e3a;">{{ donation.units_donated }} Units</div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Height / Weight</div>
+                    <div class="info-value">{{ donation.height }} cm / {{ donation.weight }} kg</div>
+                </div>
+            </div>
+
+            <!-- Medical History Section -->
+            <div class="section-label">Medical History</div>
+            {% if donation.medical_history %}
+                <div class="medical-box">
+                    <strong>Reported Conditions:</strong><br>
+                    {{ donation.medical_history }}
+                </div>
+            {% else %}
+                <div class="medical-box empty">
+                    No medical history or conditions reported for this donation.
+                </div>
+            {% endif %}
+
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="action-footer">
+            <a href="{% url 'donation_history' %}" class="btn btn-secondary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Back to History
+            </a>
+            <a href="{% url 'donation_form' %}" class="btn btn-primary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                New Donation
+            </a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+
+{% block title %}Request Tracker | BloodConnect{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --gbf-primary: #6b1f4a;
+        --gbf-dark: #4a1533;
+        --gbf-light: #fdf2f8;
+        --fg: #1F2937;
+        --muted: #6B7280;
+        --bg-card: #FFFFFF;
+        --card-border: #E5E7EB;
+        --radius: 12px;
+    }
+
+    body:not(.no-navbar) { padding-top: 0 !important; }
+
+    .tracker-navbar {
+        position: fixed; top: 0; left: 0; right: 0;
+        height: 70px;
+        background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 0 1.5rem; z-index: 9999;
+        box-shadow: 0 4px 20px rgba(107, 31, 74, 0.25);
+    }
+
+    .tracker-container {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 24px;
+    }
+
+    .tracker-header {
+        text-align: center;
+        margin-bottom: 32px;
+    }
+
+    .tracker-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: var(--fg);
+    }
+
+    /* Status Progress Bar */
+    .status-progress {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin: 32px 0;
+        padding: 0 20px;
+    }
+
+    .status-progress::before {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 40px;
+        right: 40px;
+        height: 4px;
+        background: #E5E7EB;
+        z-index: 0;
+    }
+
+    .status-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+        flex: 1;
+    }
+
+    .status-circle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: white;
+        border: 3px solid #E5E7EB;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .status-step.completed .status-circle {
+        background: #059669;
+        border-color: #059669;
+        color: white;
+    }
+
+    .status-step.current .status-circle {
+        background: var(--gbf-primary);
+        border-color: var(--gbf-primary);
+        color: white;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(107, 31, 74, 0.4); }
+        50% { box-shadow: 0 0 0 10px rgba(107, 31, 74, 0); }
+    }
+
+    .status-label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+        text-align: center;
+    }
+
+    .status-step.completed .status-label,
+    .status-step.current .status-label {
+        color: var(--fg);
+        font-weight: 700;
+    }
+
+    /* Request Cards */
+    .request-list {
+        display: grid;
+        gap: 16px;
+    }
+
+    .request-card {
+        background: var(--bg-card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        padding: 24px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 24px;
+        align-items: center;
+        transition: all 0.25s ease;
+        cursor: pointer;
+    }
+
+    .request-card:hover {
+        border-color: var(--gbf-primary);
+        box-shadow: 0 4px 20px rgba(107, 31, 74, 0.15);
+        transform: translateX(5px);
+    }
+
+    .request-id {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--gbf-primary);
+        background: var(--gbf-light);
+        width: 70px;
+        height: 70px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .request-details h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 8px 0;
+        color: var(--fg);
+    }
+
+    .request-meta {
+        display: flex;
+        gap: 16px;
+        font-size: 0.88rem;
+        color: var(--muted);
+    }
+
+    .request-status-badge {
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .status-pending { background: #FFFBEB; color: #D97706; }
+    .status-cross-matching { background: #EFF6FF; color: #2563EB; }
+    .status-ready { background: #ECFDF5; color: #059669; }
+    .status-completed { background: #F3F4F6; color: #6B7280; }
+
+    @media (max-width: 768px) {
+        .request-card {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+        
+        .request-meta {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<nav class="tracker-navbar">
+    <a href="{% url 'hospital_dashboard' %}" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:white;font-weight:700;font-family:'Space Grotesk',sans-serif;">
+        ← Dashboard
+    </a>
+    <span style="color:white;font-weight:700;font-family:'Space Grotesk',sans-serif;">📊 Request Tracker</span>
+</nav>
+
+<div class="tracker-container">
+
+    <div class="tracker-header">
+        <h1 class="tracker-title">Blood Request Tracker</h1>
+        <p style="color:var(--muted);margin-top:8px;">Monitor your requests in real-time</p>
+    </div>
+
+    {% if selected_request %}
+    <!-- Single Request Detail View -->
+    <div style="background:white;border-radius:var(--radius);border:1px solid var(--card-border);padding:32px;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+        <h2 style="font-family:'Space Grotesk',sans-serif;color:var(--fg);margin-bottom:24px;">
+            Request #{{ selected_request.id }} - {{ selected_request.patient_name }}
+        </h2>
+
+        <!-- Status Progress -->
+        <div class="status-progress">
+            {% for step in status_flow %}
+            <div class="status-step {% if forloop.counter <= 1 %}completed{% elif forloop.counter == 2 %}current{% endif %}">
+                <div class="status-circle">{{ step.icon }}</div>
+                <div class="status-label">{{ step.label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="margin-top:32px;background:var(--gbf-light);padding:20px;border-radius:12px;">
+            <pre style="white-space:pre-wrap;font-family:monospace;font-size:0.9rem;color:var(--fg);margin:0;">{{ selected_request.description }}</pre>
+        </div>
+
+        <a href="{% url 'request_tracker' %}" style="display:inline-block;margin-top:24px;padding:12px 24px;background:var(--gbf-primary);color:white;text-decoration:none;border-radius:50px;font-weight:700;">← Back to All Requests</a>
+    </div>
+
+    {% else %}
+    <!-- All Requests List -->
+    <div class="request-list">
+        {% for req in requests %}
+        <a href="{% url 'request_detail' req.id %}" class="request-card" style="text-decoration:none;color:inherit;">
+            <div class="request-id">#{{ req.id }}</div>
+            <div class="request-details">
+                <h3>{{ req.patient_name }}</h3>
+                <div class="request-meta">
+                    <span>🩸 {{ req.blood_group }}</span>
+                    <span>📦 {{ req.units_needed }} units</span>
+                    <span>📅 {{ req.created_at|date:"M d, Y H:i" }}</span>
+                </div>
+            </div>
+            <div class="request-status-badge status-{{ req.status }}">
+                {{ req.status|capfirst }}
+            </div>
+        </a>
+        {% empty %}
+        <div style="text-align:center;padding:60px 20px;color:var(--muted);">
+            <div style="font-size:4rem;margin-bottom:16px;">📋</div>
+            <h3 style="font-family:'Space Grotesk',sans-serif;color:var(--fg);margin-bottom:8px;">No Requests Yet</h3>
+            <p>Create your first blood request to see it here.</p>
+            <a href="{% url 'create_blood_request' %}" style="display:inline-block;margin-top:16px;padding:12px 28px;background:var(--gbf-primary);color:white;text-decoration:none;border-radius:50px;font-weight:700;">Create Request</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

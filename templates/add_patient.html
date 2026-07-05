@@ -1,0 +1,887 @@
+{% extends 'hospital_base.html' %}
+
+{% block title %}Add Patient | Smart Donor Hospital Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ══════════════════════════════════════════════════════════════════ */
+    /* 🏥 ADD PATIENT FORM — CONNECTED TO HOSPITAL DASHBOARD            */
+    /* Color Theme: #c41e3a (Same as Hospital Dashboard)                */
+    /* ══════════════════════════════════════════════════════════════════ */
+
+    .patient-main-wrapper {
+        background: linear-gradient(135deg, #fef5f5 0%, #fce7f3 25%, #fff7ed 50%, #fef3c7 75%, #dcfce7 100%) !important;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+        padding-top: var(--nav-h, 72px);
+    }
+
+    .patient-form-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px 24px 4rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* HERO SECTION */
+    .patient-form-hero {
+        position: relative;
+        width: 100%;
+        height: 280px;
+        border-radius: 24px;
+        overflow: hidden;
+        margin-bottom: -50px;
+        box-shadow: 0 20px 60px rgba(196, 30, 58, 0.25);
+    }
+
+    .patient-form-hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1400&q=82');
+        background-size: cover;
+        background-position: center 35%;
+        transform: scale(1.05);
+        animation: heroKenBurns 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroKenBurns {
+        0% { transform: scale(1.05); }
+        100% { transform: scale(1.12); }
+    }
+
+    .patient-form-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(122, 18, 32, 0.92) 0%, rgba(196, 30, 58, 0.88) 35%, rgba(185, 28, 45, 0.85) 65%, rgba(155, 24, 41, 0.90) 100%);
+        z-index: 1;
+    }
+
+    .patient-form-hero-content {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .patient-form-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 50px;
+        padding: 8px 20px;
+        margin-bottom: 16px;
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .patient-form-hero-badge svg { 
+        width: 14px; 
+        height: 14px; 
+        stroke-width: 2.5; 
+        fill: none; 
+        stroke: currentColor; 
+    }
+
+    .patient-form-hero-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: white;
+        letter-spacing: -0.03em;
+        text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        margin: 0;
+    }
+
+    .patient-form-hero-sub {
+        font-size: 1rem;
+        color: rgba(255,255,255,0.85);
+        margin-top: 10px;
+        font-weight: 500;
+    }
+
+    /* MAIN FORM CARD */
+    .patient-form-card {
+        background: linear-gradient(145deg, #ffffff 0%, #fef7f9 50%, #fef5f5 100%);
+        border-radius: 24px;
+        border: 2px solid rgba(196, 30, 58, 0.15);
+        box-shadow: 0 30px 90px rgba(196, 30, 58, 0.15), 0 10px 40px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255,255,255,0.95) inset;
+        padding: 60px 44px 44px;
+        position: relative;
+        overflow: hidden;
+        animation: formSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes formSlideUp {
+        from { opacity: 0; transform: translateY(50px) scale(0.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .patient-form-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #c41e3a 0%, #9b1829 20%, #861421 40%, #7a1220 60%, #6b101c 80%, #5c0e17 100%);
+    }
+
+    /* SECTION HEADERS - DARK & BOLD */
+    .patient-section-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+        padding: 18px 22px;
+        background: linear-gradient(135deg, rgba(196, 30, 58, 0.08), rgba(185, 28, 45, 0.08));
+        backdrop-filter: blur(10px);
+        border-radius: 14px;
+        border: 2px solid rgba(196, 30, 58, 0.18);
+        transition: all 0.3s ease;
+    }
+
+    .patient-section-header:hover {
+        background: linear-gradient(135deg, rgba(196, 30, 58, 0.12), rgba(185, 28, 45, 0.12));
+        box-shadow: 0 6px 20px rgba(196,30,58,0.15);
+        transform: translateX(5px);
+    }
+
+    .patient-section-icon {
+        width: 48px; height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.4s ease;
+    }
+
+    .patient-section-icon svg { width: 24px; height: 24px; stroke-width: 2.5; fill: none; stroke: currentColor; }
+
+    .patient-section:nth-of-type(1) .patient-section-icon { 
+        background: linear-gradient(135deg, #fee2e2, #fecaca); color: #7f1d1d; 
+        box-shadow: 0 6px 20px rgba(127, 29, 29, 0.25);
+    }
+    .patient-section:nth-of-type(2) .patient-section-icon { 
+        background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #14532d; 
+        box-shadow: 0 6px 20px rgba(20, 83, 45, 0.25);
+    }
+    .patient-section:nth-of-type(3) .patient-section-icon { 
+        background: linear-gradient(135deg, #fef3c7, #fde68a); color: #78350f; 
+        box-shadow: 0 6px 20px rgba(120, 53, 15, 0.25);
+    }
+
+    .patient-section-title-group { flex: 1; }
+
+    .patient-section-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.35rem;
+        font-weight: 900;
+        color: #0f172a;
+        margin: 0;
+        letter-spacing: -0.01em;
+    }
+
+    .patient-section-subtitle {
+        font-size: 0.88rem;
+        color: #374151;
+        margin-top: 4px;
+        font-weight: 700;
+    }
+
+    /* FORM GRID LAYOUT */
+    .patient-fieldset-body {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-bottom: 36px;
+    }
+
+    .patient-field-full { grid-column: 1 / -1; }
+    .patient-field-half { grid-column: span 2; }
+
+    /* FORM FIELDS - DARK LABELS & TEXT */
+    .patient-field-group {
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .patient-field-group:hover {
+        transform: translateY(-2px);
+    }
+
+    .patient-field-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 800;
+        color: #111827;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 10px;
+    }
+
+    .patient-field-label svg { 
+        width: 16px; 
+        height: 16px; 
+        stroke: #c41e3a; 
+        stroke-width: 2.5; 
+        fill: none; 
+        flex-shrink: 0;
+    }
+
+    .patient-field-label .required-star {
+        color: #dc2626;
+        font-weight: 900;
+        font-size: 1.1rem;
+    }
+
+    .patient-field-label .optional-tag {
+        font-weight: 700;
+        font-size: 0.72rem;
+        text-transform: none;
+        letter-spacing: 0;
+        color: #4b5563;
+        background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-left: auto;
+        border: 2px solid rgba(156, 163, 175, 0.35);
+    }
+
+    .patient-field-group input[type="text"],
+    .patient-field-group input[type="email"],
+    .patient-field-group input[type="tel"],
+    .patient-field-group input[type="number"],
+    .patient-field-group input[type="date"],
+    .patient-field-group input[type="file"],
+    .patient-field-group select,
+    .patient-field-group textarea {
+        width: 100%;
+        padding: 15px 18px;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: #111827;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.99), rgba(254, 245, 245, 0.99));
+        border: 2px solid rgba(196, 30, 58, 0.2);
+        border-radius: 12px;
+        outline: none;
+        font-family: inherit;
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .patient-field-group input::placeholder,
+    .patient-field-group textarea::placeholder {
+        color: #4b5563 !important;
+        font-weight: 500 !important;
+        opacity: 1 !important;
+    }
+
+    .patient-field-group select option {
+        color: #111827;
+        font-weight: 600;
+        padding: 8px;
+    }
+
+    .patient-field-group input:hover,
+    .patient-field-group select:hover,
+    .patient-field-group textarea:hover {
+        border-color: rgba(196, 30, 58, 0.4);
+        box-shadow: 0 6px 20px rgba(196,30,58,0.12);
+    }
+
+    .patient-field-group input:focus,
+    .patient-field-group select:focus,
+    .patient-field-group textarea:focus {
+        border-color: #c41e3a;
+        box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.15), 0 10px 35px rgba(196, 30, 58, 0.15);
+        transform: translateY(-3px);
+    }
+
+    .patient-field-group select {
+        cursor: pointer;
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath fill='%23111827' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        padding-right: 42px;
+    }
+
+    .patient-field-group textarea {
+        min-height: 95px;
+        resize: vertical;
+        line-height: 1.65;
+    }
+
+    .patient-field-group input[type="file"] {
+        padding: 12px;
+        background: linear-gradient(135deg, #fef2f2, #fee2e2);
+        cursor: pointer;
+        color: #374151;
+        font-weight: 700;
+    }
+
+    .patient-field-hint {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        font-size: 0.82rem;
+        color: #374151;
+        font-weight: 600;
+    }
+
+    .patient-field-hint svg { 
+        width: 14px; 
+        height: 14px; 
+        stroke: #c41e3a; 
+        stroke-width: 2; 
+        fill: none; 
+    }
+
+    /* CHECKBOX STYLING */
+    .patient-check-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(254, 245, 245, 0.9));
+        border: 2px solid rgba(196, 30, 58, 0.18);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.35s ease;
+    }
+
+    .patient-check-item:hover {
+        border-color: #c41e3a;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.99), rgba(254, 242, 242, 0.99));
+        transform: translateX(6px);
+    }
+
+    .patient-check-item input[type="checkbox"] {
+        width: 24px; height: 24px;
+        accent-color: #c41e3a;
+        cursor: pointer;
+    }
+
+    .patient-check-item label {
+        cursor: pointer;
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: #111827;
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* SUBMIT BUTTON */
+    .patient-submit-wrapper {
+        margin-top: 48px;
+        padding-top: 36px;
+        border-top: 3px solid rgba(196, 30, 58, 0.18);
+    }
+
+    .patient-submit-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        width: 100%;
+        padding: 22px 44px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 900;
+        color: white;
+        background: linear-gradient(145deg, #991b1b 0%, #b91c1c 20%, #c41e3a 40%, #dc2626 60%, #ef4444 75%, #dc2626 100%);
+        background-size: 200% 200%;
+        border: 3px solid rgba(0, 0, 0, 0.15);
+        border-radius: 18px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 0 15px 45px rgba(196, 30, 58, 0.45), 0 5px 20px rgba(220, 38, 38, 0.3), inset 0 2px 0 rgba(255,255,255,0.3), inset 0 -2px 0 rgba(0,0,0,0.15);
+        animation: submitGradient 4s ease infinite;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    @keyframes submitGradient {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+
+    .patient-submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+        transition: left 0.7s ease;
+    }
+
+    .patient-submit-btn:hover::before { left: 100%; }
+
+    .patient-submit-btn:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 25px 65px rgba(196, 30, 58, 0.55), 0 12px 35px rgba(220, 38, 38, 0.4);
+    }
+
+    .patient-submit-btn svg { 
+        width: 28px; height: 28px; 
+        stroke: currentColor; stroke-width: 2.5; fill: none;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .patient-submit-note {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 0.92rem;
+        color: #7f1d1d;
+        font-weight: 700;
+        line-height: 1.65;
+    }
+
+    /* ERROR MESSAGES */
+    .patient-error-alert {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 22px;
+        background: linear-gradient(135deg, rgba(254, 202, 202, 0.98), rgba(254, 215, 215, 0.98));
+        border-left: 5px solid #dc2626;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        color: #7f1d1d;
+        font-weight: 800;
+        margin-bottom: 28px;
+        box-shadow: 0 4px 16px rgba(220, 38, 38, 0.18);
+    }
+
+    .patient-error-alert svg { 
+        width: 24px; 
+        height: 24px; 
+        flex-shrink: 0; 
+        stroke: currentColor; 
+        stroke-width: 2.5; 
+        fill: none; 
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+        .patient-fieldset-body { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    }
+
+    @media (max-width: 768px) {
+        .patient-main-wrapper { padding-top: 64px; }
+        .patient-form-container { padding: 16px 16px 3rem; }
+        .patient-form-hero { height: 240px; margin-bottom: -40px; border-radius: 20px; }
+        .patient-form-hero-title { font-size: 1.75rem; }
+        .patient-form-card { padding: 50px 24px 36px; border-radius: 20px; }
+        .patient-fieldset-body { grid-template-columns: 1fr 1fr; gap: 16px; }
+        .patient-fieldset-body .patient-field-full { grid-column: 1 / -1; }
+        .patient-fieldset-body .patient-field-half { grid-column: 1 / -1; }
+        .patient-submit-btn { padding: 18px 32px; font-size: 1.08rem; }
+        .patient-section-title { font-size: 1.2rem; }
+    }
+
+    @media (max-width: 480px) {
+        .patient-form-hero { height: 220px; margin-bottom: -35px; border-radius: 16px; }
+        .patient-form-hero-title { font-size: 1.45rem; }
+        .patient-form-card { padding: 42px 18px 28px; border-radius: 16px; }
+        .patient-fieldset-body { grid-template-columns: 1fr !important; }
+        .patient-fieldset-body .patient-field-half { grid-column: 1 / -1 !important; }
+        .patient-submit-btn { padding: 16px 28px; font-size: 0.98rem; border-radius: 14px; }
+        .patient-field-label { font-size: 0.84rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ✅ NAVBAR AUTOMATICALLY INHERITED FROM hospital_dashboard.html -->
+<!-- The navbar will show at the top with all dropdowns working -->
+
+<div class="patient-main-wrapper">
+<div class="patient-form-container">
+
+    <!-- HERO SECTION -->
+    <div class="patient-form-hero">
+        <div class="patient-form-hero-bg"></div>
+        <div class="patient-form-hero-overlay"></div>
+        <div class="patient-form-hero-content">
+            <div class="patient-form-hero-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                Medical Records System
+            </div>
+            <h1 class="patient-form-hero-title">📋 Add New Patient</h1>
+            <p class="patient-form-hero-sub">Input new patient carefully • Complete medical registration form</p>
+        </div>
+    </div>
+
+    <!-- MAIN FORM CARD -->
+    <div class="patient-form-card">
+        
+        {% if error %}
+        <div class="patient-error-alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- SECTION 1: PERSONAL INFORMATION -->
+            <fieldset class="patient-section">
+                <div class="patient-section-header">
+                    <div class="patient-section-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="patient-section-title-group">
+                        <h3 class="patient-section-title">➤ Personal Information</h3>
+                        <p class="patient-section-subtitle">Basic identification and contact details</p>
+                    </div>
+                </div>
+
+                <div class="patient-fieldset-body">
+                    <!-- Full Name -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Full Name
+                            <span class="required-star">*</span>
+                        </label>
+                        <input type="text" name="full_name" required placeholder="Enter patient's full name">
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Date of Birth
+                            <span class="required-star">*</span>
+                        </label>
+                        <input type="date" name="date_of_birth" required value="{{ today }}">
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                            Gender
+                            <span class="required-star">*</span>
+                        </label>
+                        <select name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                            Phone Number
+                            <span class="required-star">*</span>
+                        </label>
+                        <input type="tel" name="phone" required placeholder="+91 XXXXX XXXXX">
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            Email Address
+                            <span class="optional-tag">Optional</span>
+                        </label>
+                        <input type="email" name="email" placeholder="patient@email.com">
+                    </div>
+
+                    <!-- Residential Address -->
+                    <div class="patient-field-group patient-field-full">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Residential Address
+                            <span class="optional-tag">Optional</span>
+                        </label>
+                        <textarea name="address" rows="2" placeholder="Full residential address..."></textarea>
+                    </div>
+
+                    <!-- ID Card Number -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/></svg>
+                            ID Card Number
+                            <span class="required-star">*</span>
+                        </label>
+                        <input type="text" name="id_card_number" required placeholder="Aadhar / Passport / License No.">
+                    </div>
+
+                    <!-- ID Card Image -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            ID Card Image
+                            <span class="optional-tag">Optional</span>
+                        </label>
+                        <input type="file" name="id_card_image" accept="image/*">
+                        <div class="patient-field-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            Upload clear photo of ID card
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 2: GENERAL INFORMATION -->
+            <fieldset class="patient-section">
+                <div class="patient-section-header">
+                    <div class="patient-section-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                    </div>
+                    <div class="patient-section-title-group">
+                        <h3 class="patient-section-title">➤ General Information</h3>
+                        <p class="patient-section-subtitle">Vital signs and blood requirements</p>
+                    </div>
+                </div>
+
+                <div class="patient-fieldset-body">
+                    <!-- Blood Group -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                            Blood Group
+                            <span class="required-star">*</span>
+                        </label>
+                        <select name="blood_group" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option><option value="A-">A-</option>
+                            <option value="B+">B+</option><option value="B-">B-</option>
+                            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                            <option value="O+">O+</option><option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <!-- Height -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20"/><path d="M8 6h8"/><path d="M6 10h12"/><path d="M8 14h8"/><path d="M6 18h12"/></svg>
+                            Height
+                        </label>
+                        <input type="number" name="height_cm" step="0.01" placeholder="Height in cm (e.g., 175)">
+                    </div>
+
+                    <!-- Weight -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18"/><rect x="6" y="3" width="12" height="4" rx="1"/><circle cx="12" cy="15" r="4"/><path d="M12 11v-2"/></svg>
+                            Weight
+                        </label>
+                        <input type="number" name="weight_kg" step="0.1" placeholder="Weight in kg (e.g., 70)">
+                    </div>
+
+                    <!-- Blood Pressure -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            Blood Pressure
+                        </label>
+                        <input type="text" name="blood_pressure" placeholder="120/80 mmHg">
+                    </div>
+
+                    <!-- Pulse Rate -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            Pulse Rate
+                        </label>
+                        <input type="number" name="pulse" placeholder="Beats per minute (72)">
+                    </div>
+
+                    <!-- Temperature -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                            Temperature
+                        </label>
+                        <input type="number" name="temperature" step="0.1" placeholder="Temperature in °C (e.g., 98.6)">
+                    </div>
+
+                   
+            </fieldset>
+
+            <!-- SECTION 3: MEDICAL CONDITION -->
+            <fieldset class="patient-section">
+                <div class="patient-section-header">
+                    <div class="patient-section-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <div class="patient-section-title-group">
+                        <h3 class="patient-section-title">➤ Medical Condition</h3>
+                        <p class="patient-section-subtitle">Clinical details and diagnosis information</p>
+                    </div>
+                </div>
+
+                <div class="patient-fieldset-body">
+                    <!-- Emergency Case -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                            Emergency Case
+                        </label>
+                        <div class="patient-check-item">
+                            <input type="checkbox" name="is_casualty" id="is_casualty">
+                            <label for="is_casualty">Mark as Emergency / Casualty Case</label>
+                        </div>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/></svg>
+                            Department
+                            <span class="required-star">*</span>
+                        </label>
+                        <input type="text" name="department" required placeholder="e.g., Cardiology, Neurology, ICU">
+                    </div>
+
+                    <!-- Consultant Doctor -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Consultant Doctor
+                            <span class="required-star">*</span>
+                        </label>
+                        <input type="text" name="consultant_doctor" required placeholder="Dr. Full Name">
+                    </div>
+
+                    <!-- Patient Type -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg>
+                            Patient Type
+                        </label>
+                        <select name="patient_type">
+                            <option value="inpatient">Inpatient</option>
+                            <option value="outpatient">Outpatient</option>
+                            <option value="emergency">Emergency</option>
+                            <option value="day_care">Day Care</option>
+                        </select>
+                    </div>
+
+                    <!-- Admission Date -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Admission Date
+                            <span class="optional-tag">Optional</span>
+                        </label>
+                        <input type="date" name="admit_date" value="{{ today }}">
+                    </div>
+
+                    <!-- Wait Number -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+                            Wait Number
+                        </label>
+                        <input type="number" name="wait_number" placeholder="Queue number">
+                    </div>
+
+                    <!-- Bed Number -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12h18"/><path d="M3 18h18"/><path d="M3 6h18"/></svg>
+                            Bed Number
+                        </label>
+                        <input type="text" name="bed_number" placeholder="e.g., Ward A-101">
+                    </div>
+
+                    <!-- Test Reports -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            Test Reports
+                            <span class="optional-tag">Optional</span>
+                        </label>
+                        <input type="file" name="test_reports_image" accept="image/*">
+                        <div class="patient-field-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            Upload lab reports or scans
+                        </div>
+                    </div>
+
+                    <!-- Symptoms Title -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            Symptoms Title
+                        </label>
+                        <input type="text" name="symptoms_title" placeholder="Primary symptom or condition">
+                    </div>
+
+                    <!-- Symptoms Type -->
+                    <div class="patient-field-group">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            Symptoms Type
+                        </label>
+                        <select name="symptoms_type">
+                            <option value="">Select Type</option>
+                            <option value="acute">Acute</option>
+                            <option value="chronic">Chronic</option>
+                            <option value="trauma">Trauma</option>
+                            <option value="infectious">Infectious</option>
+                            <option value="degenerative">Degenerative</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Symptoms Description -->
+                    <div class="patient-field-group patient-field-full">
+                        <label class="patient-field-label">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            Symptoms Description
+                        </label>
+                        <textarea name="symptoms_description" rows="4" placeholder="Detailed description of symptoms, medical history, observations..."></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SUBMIT SECTION -->
+            <div class="patient-submit-wrapper">
+                <button type="submit" class="patient-submit-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    ➤ Register New Patient — Save Medical Record
+                </button>
+                <p class="patient-submit-note">
+                    🏥 All patient data will be securely stored in hospital database.<br>
+                    ✅ Ensure all mandatory fields (*) are filled accurately for proper treatment.
+                </p>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

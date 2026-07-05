@@ -1,0 +1,1744 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Smart Donor{% endblock %}
+
+{% block extra_css %}
+    <style>
+        /* ═════════ REGISTER PAGE - PROFESSIONAL ENHANCED ═════════ */
+        .site-main .container {
+            max-width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        .register-page {
+            min-height: calc(100vh - var(--nav-height));
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+        }
+
+        /* ═════════ LEFT PANEL - ENHANCED BRANDING ═════════ */
+        .register-brand-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 3rem;
+            overflow: hidden;
+            background: linear-gradient(160deg, #5a0f21 0%, var(--gbf-darker) 25%, var(--gbf-primary) 60%, #d4243f 100%);
+        }
+
+        .register-brand-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=900&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            opacity: 0.13;
+        }
+
+        /* Animated decorative elements */
+        .register-decor {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .register-decor-1 {
+            width: 300px; height: 300px;
+            top: -80px; left: -100px;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+            animation: floatDecor 12s ease-in-out infinite alternate;
+        }
+
+        .register-decor-2 {
+            width: 200px; height: 200px;
+            bottom: 10%; right: -60px;
+            background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+            animation: floatDecor 10s ease-in-out infinite alternate-reverse;
+        }
+
+        .register-decor-3 {
+            width: 120px; height: 120px;
+            top: 35%; left: 10%;
+            border: 2px solid rgba(255,255,255,0.08);
+            background: transparent;
+            animation: floatDecor 8s ease-in-out infinite alternate;
+        }
+
+        .register-decor-4 {
+            width: 80px; height: 80px;
+            top: 15%; right: 20%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: floatDecor 9s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floatDecor {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-20px) scale(1.05) rotate(5deg); }
+        }
+
+        /* Floating blood drops animation */
+        .blood-drop {
+            position: absolute;
+            width: 8px; height: 12px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: dropFall linear infinite;
+        }
+
+        .blood-drop:nth-child(5) { left: 20%; animation-duration: 8s; animation-delay: 0s; }
+        .blood-drop:nth-child(6) { left: 45%; animation-duration: 10s; animation-delay: 2s; }
+        .blood-drop:nth-child(7) { left: 70%; animation-duration: 7s; animation-delay: 4s; }
+        .blood-drop:nth-child(8) { left: 85%; animation-duration: 9s; animation-delay: 1s; }
+
+        @keyframes dropFall {
+            0% { top: -5%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 105%; opacity: 0; }
+        }
+
+        .register-brand-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 420px;
+        }
+
+        /* Role Badge - Enhanced */
+        .register-brand-role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(12px);
+            border: 2px solid;
+            margin-bottom: 2.2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+            animation: badgePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.2); }
+            50% { box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+        }
+
+        .register-brand-role-badge svg {
+            width: 18px; height: 18px;
+        }
+
+        .register-brand-role-badge.donor-badge {
+            color: #f59e0b;
+            background: rgba(217,119,6,0.18);
+            border-color: rgba(217,119,6,0.4);
+        }
+
+        .register-brand-role-badge.hospital-badge {
+            color: #38bdf8;
+            background: rgba(2,132,199,0.18);
+            border-color: rgba(2,132,199,0.4);
+        }
+
+        .register-brand-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.6rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .register-brand-tagline {
+            font-size: 1.08rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.7;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        /* Perks List - Enhanced with staggered animation */
+        .register-brand-perks {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        .register-brand-perks li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInLeft 0.5s ease forwards;
+            transition: all 0.3s ease;
+        }
+
+        .register-brand-perks li:hover {
+            transform: translateX(8px);
+            color: white;
+            padding-left: 0.5rem;
+        }
+
+        .register-brand-perks li:last-child { border-bottom: none; }
+        .register-brand-perks li:nth-child(1) { animation-delay: 0.2s; }
+        .register-brand-perks li:nth-child(2) { animation-delay: 0.35s; }
+        .register-brand-perks li:nth-child(3) { animation-delay: 0.5s; }
+        .register-brand-perks li:nth-child(4) { animation-delay: 0.65s; }
+
+        @keyframes slideInLeft {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .register-brand-perks li .perk-icon {
+            width: 38px; height: 38px;
+            border-radius: 11px;
+            background: rgba(255,255,255,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .register-brand-perks li:hover .perk-icon {
+            background: rgba(255,255,255,0.22);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .register-brand-perks li .perk-icon svg {
+            width: 18px; height: 18px;
+            stroke: white;
+            stroke-width: 2.5;
+        }
+
+        /* ═════════ RIGHT PANEL - FORM ═════════ */
+        .register-form-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 0;
+            background: var(--bg);
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Top gradient bar - animated */
+        .register-form-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 5px;
+            background: linear-gradient(90deg, 
+                var(--gbf-primary), 
+                var(--donor), 
+                var(--gbf-primary), 
+                var(--hospital), 
+                var(--gbf-primary)
+            );
+            background-size: 300% 100%;
+            animation: gradientMove 5s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .register-form-scroll {
+            padding: 3.5rem 4rem 4rem;
+            max-width: 540px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header - Enhanced */
+        .reg-header {
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .reg-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--fg);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            line-height: 1.15;
+        }
+
+        .reg-header p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .header-line {
+            display: block;
+            width: 50px; height: 4px;
+            border-radius: 3px;
+            margin-top: 1rem;
+            animation: lineExpand 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes lineExpand {
+            from { width: 0; opacity: 0; }
+            to { width: 50px; opacity: 1; }
+        }
+
+        .header-line.donor-line {
+            background: linear-gradient(90deg, var(--donor), #fbbf24);
+            box-shadow: 0 2px 10px rgba(217,119,6,0.3);
+        }
+
+        .header-line.hospital-line {
+            background: linear-gradient(90deg, var(--hospital), #38bdf8);
+            box-shadow: 0 2px 10px rgba(2,132,199,0.3);
+        }
+
+        /* Alert - Enhanced with icon animation */
+        .reg-alert {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1.1rem 1.3rem;
+            margin-bottom: 1.8rem;
+            background: linear-gradient(135deg, rgba(220,38,38,0.06), rgba(220,38,38,0.02));
+            border: 2px solid rgba(220,38,38,0.18);
+            border-left: 5px solid var(--danger);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--danger);
+            line-height: 1.6;
+            animation: alertShake 0.5s ease, fadeInUp 0.5s ease;
+            box-shadow: 0 4px 15px rgba(220,38,38,0.1);
+        }
+
+        .reg-alert svg {
+            width: 20px; height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            animation: alertIconBounce 1s ease infinite;
+        }
+
+        @keyframes alertShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(4px); }
+        }
+
+        @keyframes alertIconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* Section Divider - Enhanced */
+        .reg-section-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2.2rem 0 1.5rem;
+        }
+
+        .reg-section-divider::before,
+        .reg-section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+        }
+
+        .reg-section-divider span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.45rem 1.2rem;
+            border-radius: 50px;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .reg-section-divider span:hover {
+            transform: scale(1.05);
+        }
+
+        .reg-section-divider span.donor-section {
+            color: var(--donor);
+            background: linear-gradient(135deg, var(--donor-bg), rgba(217,119,6,0.12));
+            border: 1.5px solid var(--donor-border);
+            box-shadow: 0 2px 10px rgba(217,119,6,0.1);
+        }
+
+        .reg-section-divider span.hospital-section {
+            color: var(--hospital);
+            background: linear-gradient(135deg, var(--hospital-bg), rgba(2,132,199,0.12));
+            border: 1.5px solid var(--hospital-border);
+            box-shadow: 0 2px 10px rgba(2,132,199,0.1);
+        }
+
+        .reg-section-divider span svg {
+            width: 14px; height: 14px;
+        }
+
+        /* Form Fields - Enhanced */
+        .reg-field {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .reg-field label {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.78rem;
+            color: var(--gbf-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 0.5rem;
+        }
+
+        .reg-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            transition: transform 0.25s ease;
+        }
+
+        .reg-input-wrap .field-icon {
+            position: absolute;
+            left: 1rem;
+            width: 19px; height: 19px;
+            color: #c0b5b5;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .reg-input-wrap input,
+        .reg-input-wrap select,
+        .reg-input-wrap textarea {
+            width: 100%;
+            padding: 0.95rem 1.1rem 0.95rem 3rem;
+            border: 2.5px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            font-size: 0.98rem;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--fg);
+            background: var(--bg-card);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .reg-input-wrap select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+
+        /* Input hover effects */
+        .reg-input-wrap input:hover,
+        .reg-input-wrap select:hover,
+        .reg-input-wrap textarea:hover {
+            border-color: #d4caca;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        /* Input focus effects - enhanced */
+        .reg-input-wrap input:focus,
+        .reg-input-wrap select:focus,
+        .reg-input-wrap textarea:focus {
+            border-color: var(--gbf-primary);
+            box-shadow: 0 0 0 5px rgba(196, 30, 58, 0.08), 0 4px 12px rgba(196, 30, 58, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .reg-input-wrap input:focus ~ .field-icon,
+        .reg-input-wrap input:focus + .field-icon {
+            color: var(--gbf-primary);
+            transform: scale(1.15);
+        }
+
+        .reg-input-wrap input::placeholder,
+        .reg-input-wrap textarea::placeholder {
+            color: #c4b9b9;
+            transition: opacity 0.3s;
+        }
+
+        .reg-input-wrap input:focus::placeholder {
+            opacity: 0.6;
+        }
+
+        .reg-input-wrap textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        /* Field Error - Enhanced */
+        .reg-field-error {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.4rem;
+            margin-top: 0.45rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--danger);
+            line-height: 1.5;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .reg-field-error svg {
+            width: 14px; height: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Grid Layouts */
+        .reg-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .reg-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        /* ═════════ PASSWORD STRENGTH METER ═════════ */
+        .password-strength {
+            margin-top: 0.6rem;
+            display: none;
+        }
+
+        .password-strength.visible {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .strength-bars {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 0.4rem;
+        }
+
+        .strength-bar {
+            flex: 1;
+            height: 5px;
+            background: #e5e5e5;
+            border-radius: 3px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .strength-bar-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 3px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .strength-bar.fill-1 .strength-bar-fill { width: 25%; background: #ef4444; }
+        .strength-bar.fill-2 .strength-bar-fill { width: 50%; background: #f97316; }
+        .strength-bar.fill-3 .strength-bar-fill { width: 75%; background: #eab308; }
+        .strength-bar.fill-4 .strength-bar-fill { width: 100%; background: #22c55e; }
+
+        .strength-text {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .strength-text.weak { color: #ef4444; }
+        .strength-text.fair { color: #f97316; }
+        .strength-text.good { color: #eab308; }
+        .strength-text.strong { color: #22c55e; }
+
+        /* Submit Button - Enhanced with loading state */
+        .reg-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            box-shadow: 0 8px 28px rgba(196, 30, 58, 0.35), inset 0 1px 0 rgba(255,255,255,0.18);
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Button shine effect */
+        .reg-submit::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+            background-size: 250% 100%;
+            animation: btnShine 3s ease-in-out infinite;
+        }
+
+        @keyframes btnShine {
+            0% { background-position: 250% 0; }
+            100% { background-position: -250% 0; }
+        }
+
+        .reg-submit:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 38px rgba(196, 30, 58, 0.48);
+        }
+
+        .reg-submit:active:not(:disabled) {
+            transform: translateY(-1px) scale(0.99);
+        }
+
+        .reg-submit svg, .reg-submit span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .reg-submit svg {
+            width: 20px; height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .reg-submit:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* Loading State */
+        .reg-submit.loading {
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .reg-submit.loading .btn-text {
+            visibility: hidden;
+        }
+
+        .reg-submit.loading .btn-spinner {
+            display: flex;
+            position: absolute;
+        }
+
+        .btn-spinner {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer - Enhanced */
+        .reg-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--card-border);
+        }
+
+        .reg-footer p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin: 0 0 0.4rem;
+        }
+
+        .reg-footer a {
+            color: var(--gbf-primary);
+            font-weight: 800;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .reg-footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gbf-primary);
+            transition: width 0.3s ease;
+        }
+
+        .reg-footer a:hover {
+            color: var(--accent-hover);
+        }
+
+        .reg-footer a:hover::after {
+            width: 100%;
+        }
+
+        .reg-footer-terms {
+            font-size: 0.76rem;
+            color: #b5aead;
+            margin-top: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .reg-footer-terms a {
+            color: var(--gbf-primary);
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            top: 100px;
+            right: 2rem;
+            padding: 1.2rem 1.8rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 99999;
+            transform: translateX(120%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-left: 5px solid;
+            max-width: 400px;
+        }
+
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+
+        .toast-notification.success {
+            border-left-color: #22c55e;
+        }
+
+        .toast-notification.error {
+            border-left-color: #ef4444;
+        }
+
+        .toast-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .toast-success .toast-icon {
+            background: rgba(34,197,94,0.15);
+            color: #16a34a;
+        }
+
+        .toast-error .toast-icon {
+            background: rgba(239,68,68,0.15);
+            color: #dc2626;
+        }
+
+        .toast-content h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            margin: 0 0 0.2rem 0;
+            color: var(--fg);
+        }
+
+        .toast-content p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .toast-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+            padding: 0.3rem;
+            transition: color 0.2s;
+        }
+
+        .toast-close:hover {
+            color: var(--fg);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ═════════ RESPONSIVE ═════════ */
+        @media (max-width: 1024px) {
+            .register-page {
+                grid-template-columns: 1fr;
+            }
+            
+            .register-brand-panel { 
+                display: none; 
+            }
+            
+            .register-form-scroll {
+                padding: 3rem 2.5rem 3.5rem;
+                max-width: 520px;
+            }
+            
+            .reg-mobile-badge {
+                display: inline-flex !important;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .register-form-scroll {
+                padding: 2.5rem 1.8rem 3rem;
+            }
+            
+            .reg-row, .reg-row-3 {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            
+            .reg-header h1 { 
+                font-size: 1.8rem; 
+            }
+            
+            .reg-submit {
+                padding: 1rem;
+                font-size: 0.98rem;
+            }
+
+            .toast-notification {
+                left: 1rem;
+                right: 1rem;
+                max-width: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Toast Notification Container -->
+<div class="toast-notification" id="toast">
+    <div class="toast-icon">
+        <svg id="toastIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"></svg>
+    </div>
+    <div class="toast-content">
+        <h4 id="toastTitle">Success!</h4>
+        <p id="toastMessage">Your account has been created.</p>
+    </div>
+    <button class="toast-close" onclick="hideToast()" aria-label="Close notification">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+</div>
+
+<div class="register-page">
+
+    <!-- ═════════ LEFT PANEL ═════════ -->
+    <div class="register-brand-panel">
+        <div class="register-brand-bg"></div>
+        
+        <!-- Decorative Elements -->
+        <div class="register-decor register-decor-1"></div>
+        <div class="register-decor register-decor-2"></div>
+        <div class="register-decor register-decor-3"></div>
+        <div class="register-decor register-decor-4"></div>
+        
+        <!-- Blood Drops Animation -->
+        <div class="blood-drop"></div>
+        <div class="blood-drop"></div>
+        <div class="blood-drop"></div>
+        <div class="blood-drop"></div>
+
+        <div class="register-brand-content">
+
+            {% if role == 'donor' %}
+                <div class="register-brand-role-badge donor-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                    Donor Registration
+                </div>
+            {% elif role == 'hospital' %}
+                <div class="register-brand-role-badge hospital-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Hospital Registration
+                </div>
+            {% endif %}
+
+            <div class="register-brand-name">Smart Donor</div>
+            <p class="register-brand-tagline">
+                {% if role == 'donor' %}
+                    Join our network of heroes. Your donation can save up to three lives today.
+                {% elif role == 'hospital' %}
+                    Connect with verified donors in real-time. Streamline your blood supply chain.
+                {% else %}
+                    Create your account and start making a difference today.
+                {% endif %}
+            </p>
+
+            <ul class="register-brand-perks">
+                {% if role == 'donor' %}
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                        Free registration — no cost to join
+                    </li>
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg></span>
+                        Get matched with nearby blood requests instantly
+                    </li>
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                        Your data is secure & fully confidential
+                    </li>
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span>
+                        Earn recognition badges for your contributions
+                    </li>
+                {% elif role == 'hospital' %}
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                        Real-time donor availability dashboard
+                    </li>
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                        Verified and pre-screened donor profiles
+                    </li>
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
+                        Direct communication channel with donors
+                    </li>
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                        HIPAA-compliant secure data handling
+                    </li>
+                {% else %}
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg></span>
+                        Save up to 3 lives per donation
+                    </li>
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                        Verified hospital network worldwide
+                    </li>
+                    <li>
+                        <span class="perk-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                        Secure & confidential platform
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- ═════════ RIGHT PANEL ═════════ -->
+    <div class="register-form-panel">
+        <div class="register-form-scroll">
+
+            {% if role == 'donor' %}
+                <span class="register-brand-role-badge donor-badge reg-mobile-badge" style="display:none;margin-bottom:1.8rem;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                    Donor Registration
+                </span>
+            {% elif role == 'hospital' %}
+                <span class="register-brand-role-badge hospital-badge reg-mobile-badge" style="display:none;margin-bottom:1.8rem;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Hospital Registration
+                </span>
+            {% endif %}
+
+            <div class="reg-header">
+                <h1>
+                    {% if role == 'donor' %}Create Donor Account{% elif role == 'hospital' %}Register Hospital{% else %}Create Account{% endif %}
+                </h1>
+                <p>Fill in your details to get started on your life-saving journey</p>
+                <span class="header-line {% if role == 'donor' %}donor-line{% elif role == 'hospital' %}hospital-line{% endif %}"></span>
+            </div>
+
+            {% if error %}
+                <div class="reg-alert">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <span>{{ error }}</span>
+                </div>
+            {% endif %}
+
+            {% if user_form.non_field_errors %}
+                <div class="reg-alert">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                    <span>{% for err in user_form.non_field_errors %}{{ err }}{% endfor %}</span>
+                </div>
+            {% endif %}
+
+            <form method="post" autocomplete="off" id="registrationForm">
+                {% csrf_token %}
+                <input type="hidden" name="role" value="{{ role }}">
+
+                <!-- Username -->
+                <div class="reg-field">
+                    <label for="{{ user_form.username.id_for_label }}">Username</label>
+                    <div class="reg-input-wrap">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        {{ user_form.username }}
+                    </div>
+                    {% if user_form.username.errors %}
+                        <div class="reg-field-error">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            {{ user_form.username.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Email -->
+                <div class="reg-field">
+                    <label for="{{ user_form.email.id_for_label }}">Email Address</label>
+                    <div class="reg-input-wrap">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        {{ user_form.email }}
+                    </div>
+                    {% if user_form.email.errors %}
+                        <div class="reg-field-error">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            {{ user_form.email.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Password Row -->
+                <div class="reg-row">
+                    <div class="reg-field">
+                        <label for="{{ user_form.password1.id_for_label }}">Password</label>
+                        <div class="reg-input-wrap">
+                            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                            {{ user_form.password1 }}
+                        </div>
+                        
+                        <!-- Password Strength Meter -->
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bars">
+                                <div class="strength-bar" id="strBar1"><div class="strength-bar-fill"></div></div>
+                                <div class="strength-bar" id="strBar2"><div class="strength-bar-fill"></div></div>
+                                <div class="strength-bar" id="strBar3"><div class="strength-bar-fill"></div></div>
+                                <div class="strength-bar" id="strBar4"><div class="strength-bar-fill"></div></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Enter password</div>
+                        </div>
+
+                        {% if user_form.password1.errors %}
+                            <div class="reg-field-error">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                {{ user_form.password1.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="reg-field">
+                        <label for="{{ user_form.password2.id_for_label }}">Confirm Password</label>
+                        <div class="reg-input-wrap">
+                            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            {{ user_form.password2 }}
+                        </div>
+                        {% if user_form.password2.errors %}
+                            <div class="reg-field-error">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                {{ user_form.password2.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if role == 'donor' %}
+                    <!-- Donor Section Divider -->
+                    <div class="reg-section-divider">
+                        <span class="donor-section">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                            Donor Information
+                        </span>
+                    </div>
+
+                    <!-- Blood Group + City -->
+                    <div class="reg-row">
+                        <div class="reg-field">
+                            <label for="{{ donor_form.blood_group.id_for_label }}">Blood Group</label>
+                            <div class="reg-input-wrap">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                                {{ donor_form.blood_group }}
+                            </div>
+                            {% if donor_form.blood_group.errors %}
+                                <div class="reg-field-error">{{ donor_form.blood_group.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="reg-field">
+                            <label for="{{ donor_form.city.id_for_label }}">City</label>
+                            <div class="reg-input-wrap">
+                                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                {{ donor_form.city }}
+                            </div>
+                            {% if donor_form.city.errors %}
+                                <div class="reg-field-error">{{ donor_form.city.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="reg-field">
+                        <label for="{{ donor_form.phone.id_for_label }}">Phone Number</label>
+                        <div class="reg-input-wrap">
+                            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                            {{ donor_form.phone }}
+                        </div>
+                        {% if donor_form.phone.errors %}
+                            <div class="reg-field-error">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                {{ donor_form.phone.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Address -->
+                    <div class="reg-field">
+                        <label for="{{ donor_form.address.id_for_label }}">Address</label>
+                        <div class="reg-input-wrap">
+                            <svg class="field-icon" style="top:1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            {{ donor_form.address }}
+                        </div>
+                        {% if donor_form.address.errors %}
+                            <div class="reg-field-error">{{ donor_form.address.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                {% elif role == 'hospital' %}
+                    <!-- Hospital Section Divider -->
+                    <div class="reg-section-divider">
+                        <span class="hospital-section">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            Hospital Information
+                        </span>
+                    </div>
+
+                    <!-- Hospital Name -->
+                    <div class="reg-field">
+                        <label for="{{ hospital_form.hospital_name.id_for_label }}">Hospital Name</label>
+                        <div class="reg-input-wrap">
+                            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            {{ hospital_form.hospital_name }}
+                        </div>
+                        {% if hospital_form.hospital_name.errors %}
+                            <div class="reg-field-error">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                {{ hospital_form.hospital_name.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Department -->
+                    <div class="reg-field">
+                        <label for="{{ hospital_form.department_name.id_for_label }}">Department</label>
+                        <div class="reg-input-wrap">
+                            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                            {{ hospital_form.department_name }}
+                        </div>
+                        {% if hospital_form.department_name.errors %}
+                            <div class="reg-field-error">{{ hospital_form.department_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="reg-field">
+                        <label for="{{ hospital_form.phone.id_for_label }}">Phone Number</label>
+                        <div class="reg-input-wrap">
+                            <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                            {{ hospital_form.phone }}
+                        </div>
+                        {% if hospital_form.phone.errors %}
+                            <div class="reg-field-error">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                {{ hospital_form.phone.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Address -->
+                    <div class="reg-field">
+                        <label for="{{ hospital_form.address.id_for_label }}">Address</label>
+                        <div class="reg-input-wrap">
+                            <svg class="field-icon" style="top:1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            {{ hospital_form.address }}
+                        </div>
+                        {% if hospital_form.address.errors %}
+                            <div class="reg-field-error">{{ hospital_form.address.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                {% if role == 'donor' or role == 'hospital' %}
+                    <button type="submit" class="reg-submit" id="submitBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                        <span class="btn-text">Create Account</span>
+                        <div class="btn-spinner"></div>
+                    </button>
+                {% endif %}
+            </form>
+
+            <div class="reg-footer">
+                <p>Already have an account? <a href="{% url 'login' %}">Sign In Here</a></p>
+                <p class="reg-footer-terms">By registering, you agree to our <a data-modal="termsModal">Terms of Service</a> and acknowledge our <a data-modal="privacyModal">Privacy Policy</a>.</p>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ═════════ TERMS MODAL ═════════ -->
+<div class="sd-modal-overlay" id="termsModal">
+    <div class="sd-modal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+        <div class="sd-modal-header">
+            <div class="sd-modal-header-left">
+                <div class="sd-modal-header-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <h3 id="termsTitle">Terms of Service</h3>
+            </div>
+            <button class="sd-modal-close" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="sd-modal-body">
+            <h4>1. Acceptance of Terms</h4>
+            <p>By accessing and using Smart Donor, you accept and agree to be bound by these Terms of Service and all applicable laws and regulations.</p>
+            <h4>2. User Accounts</h4>
+            <p>You are responsible for maintaining the confidentiality of your account credentials and must provide accurate, current, and complete registration information.</p>
+            <h4>3. Donor Responsibilities</h4>
+            <p>Donors must provide truthful health information, follow donation guidelines, and not misrepresent their eligibility or health status.</p>
+            <h4>4. Hospital Responsibilities</h4>
+            <p>Hospitals must verify blood request information, follow medical regulations, maintain proper blood storage conditions, and ensure patient safety.</p>
+            <h4>5. Prohibited Activities</h4>
+            <p>Users may not sell blood or blood products, submit false information, harass other users, or attempt to compromise platform security.</p>
+            <h4>6. Limitation of Liability</h4>
+            <p>Smart Donor acts as an intermediary service and does not guarantee blood product availability, quality, or provide medical advice.</p>
+        </div>
+        <div class="sd-modal-effective">Last updated: January 2025</div>
+        <div class="sd-modal-footer">
+            <button class="sd-modal-btn secondary" data-close="termsModal">Decline</button>
+            <button class="sd-modal-btn primary" data-close="termsModal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                I Agree & Continue
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ═════════ PRIVACY MODAL ═════════ -->
+<div class="sd-modal-overlay" id="privacyModal">
+    <div class="sd-modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+        <div class="sd-modal-header">
+            <div class="sd-modal-header-left">
+                <div class="sd-modal-header-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3 id="privacyTitle">Privacy Policy</h3>
+            </div>
+            <button class="sd-modal-close" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="sd-modal-body">
+            <h4>1. Information We Collect</h4>
+            <p>We collect personal information (name, email, phone), medical information (blood type, health history), location data, and usage analytics.</p>
+            <h4>2. How We Use Your Information</h4>
+            <p>Your data is used for matching donors with requests, sending critical notifications, improving platform functionality, and complying with legal requirements.</p>
+            <h4>3. Data Protection</h4>
+            <p>We employ end-to-end encryption, secure cloud servers, role-based access controls, regular security audits, and automated backups.</p>
+            <h4>4. Data Sharing</h4>
+            <p>We never sell your personal data. Information is shared only to fulfill legitimate donation requests or when legally required by authorities.</p>
+            <h4>5. Your Rights</h4>
+            <p>You have the right to access, correct, delete your data, opt out of communications, export your data, and lodge complaints with regulatory bodies.</p>
+        </div>
+        <div class="sd-modal-effective">Last updated: January 2025</div>
+        <div class="sd-modal-footer">
+            <button class="sd-modal-btn secondary" data-close="privacyModal">Close</button>
+            <button class="sd-modal-btn primary" data-close="privacyModal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Understood
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+    <style>
+        /* Modal Styles */
+        .sd-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(26, 26, 46, 0.65);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        
+        .sd-modal-overlay.open { 
+            display: flex; 
+            opacity: 1; 
+        }
+        
+        .sd-modal {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 650px;
+            max-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 90px rgba(0,0,0,0.3), 0 0 0 1px var(--card-border);
+            transform: scale(0.9) translateY(25px);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+        
+        .sd-modal-overlay.open .sd-modal { 
+            transform: scale(1) translateY(0); 
+        }
+        
+        .sd-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.6rem 2rem;
+            border-bottom: 2.5px solid var(--card-border);
+            background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+            flex-shrink: 0;
+        }
+        
+        .sd-modal-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+        
+        .sd-modal-header-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .sd-modal-header-icon svg { 
+            width: 22px; height: 22px; 
+        }
+        
+        .sd-modal-header h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin: 0;
+        }
+        
+        .sd-modal-close {
+            width: 38px; height: 38px;
+            border-radius: 11px;
+            background: rgba(255,255,255,0.12);
+            border: 2px solid rgba(255,255,255,0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .sd-modal-close:hover {
+            background: rgba(255,255,255,0.25);
+            transform: rotate(90deg) scale(1.1);
+        }
+        
+        .sd-modal-close svg { 
+            width: 18px; height: 18px; 
+        }
+        
+        .sd-modal-body {
+            padding: 2.2rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+        
+        .sd-modal-body h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--gbf-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin: 1.6rem 0 0.7rem;
+        }
+        
+        .sd-modal-body h4:first-child { 
+            margin-top: 0; 
+        }
+        
+        .sd-modal-body p {
+            font-size: 0.94rem;
+            color: var(--fg-secondary);
+            line-height: 1.8;
+            margin: 0 0 1rem;
+        }
+        
+        .sd-modal-effective {
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-align: center;
+            padding: 0 2rem 1.2rem;
+            font-weight: 600;
+        }
+        
+        .sd-modal-footer {
+            padding: 1.3rem 2rem;
+            border-top: 2px solid var(--card-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.85rem;
+            flex-shrink: 0;
+            background: var(--gbf-cream);
+        }
+        
+        .sd-modal-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.7rem 1.6rem;
+            border-radius: 50px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.87rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            text-decoration: none;
+        }
+        
+        .sd-modal-btn.secondary {
+            background: var(--bg-card);
+            color: var(--fg-secondary);
+            border: 2.5px solid var(--card-border);
+        }
+        
+        .sd-modal-btn.secondary:hover { 
+            border-color: #ccc; 
+            background: var(--gbf-light); 
+            transform: translateY(-2px);
+        }
+        
+        .sd-modal-btn.primary {
+            background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+            color: white;
+            box-shadow: 0 5px 18px rgba(196,30,58,0.3);
+        }
+        
+        .sd-modal-btn.primary:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 25px rgba(196,30,58,0.4); 
+        }
+        
+        .sd-modal-btn svg { 
+            width: 16px; height: 16px; 
+        }
+
+        @media (max-width: 480px) {
+            .sd-modal-overlay { 
+                padding: 1rem; 
+            }
+            .sd-modal { 
+                max-height: 92vh; 
+            }
+            .sd-modal-header { 
+                padding: 1.3rem 1.5rem; 
+            }
+            .sd-modal-body { 
+                padding: 1.6rem; 
+            }
+            .sd-modal-footer { 
+                padding: 1rem 1.5rem; 
+                flex-direction: column; 
+            }
+            .sd-modal-btn { 
+                justify-content: center; 
+            }
+        }
+    </style>
+    
+    <script>
+        (function() {
+            // ═════════ MODAL FUNCTIONALITY ═════════
+            function openModal(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => {
+                    el.querySelector('.sd-modal-close').focus();
+                }, 150);
+            }
+            
+            function closeModal(id) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+            
+            // Modal triggers
+            document.querySelectorAll('[data-modal]').forEach(el => {
+                el.addEventListener('click', e => {
+                    e.preventDefault();
+                    openModal(el.getAttribute('data-modal'));
+                });
+            });
+            
+            document.querySelectorAll('[data-close]').forEach(el => {
+                el.addEventListener('click', () => closeModal(el.getAttribute('data-close')));
+            });
+            
+            document.querySelectorAll('.sd-modal-close').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const overlay = btn.closest('.sd-modal-overlay');
+                    if (overlay) closeModal(overlay.id);
+                });
+            });
+            
+            document.querySelectorAll('.sd-modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', e => {
+                    if (e.target === overlay) closeModal(overlay.id);
+                });
+            });
+            
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    const open = document.querySelector('.sd-modal-overlay.open');
+                    if (open) closeModal(open.id);
+                }
+            });
+
+            // ═════════ PASSWORD STRENGTH METER ═════════
+            const passwordInput = document.getElementById('{{ user_form.password1.id_for_label }}');
+            const strengthContainer = document.getElementById('passwordStrength');
+            const strengthText = document.getElementById('strengthText');
+            const bars = [
+                document.getElementById('strBar1'),
+                document.getElementById('strBar2'),
+                document.getElementById('strBar3'),
+                document.getElementById('strBar4')
+            ];
+
+            if (passwordInput && strengthContainer) {
+                passwordInput.addEventListener('input', function() {
+                    const password = this.value;
+                    
+                    if (password.length > 0) {
+                        strengthContainer.classList.add('visible');
+                        const strength = calculateStrength(password);
+                        updateStrengthUI(strength);
+                    } else {
+                        strengthContainer.classList.remove('visible');
+                    }
+                });
+            }
+
+            function calculateStrength(password) {
+                let score = 0;
+                
+                if (password.length >= 8) score++;
+                if (password.length >= 12) score++;
+                if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+                if (/\d/.test(password)) score++;
+                if (/[^a-zA-Z\d]/.test(password)) score++;
+                
+                if (score <= 1) return 1;      // Weak
+                if (score <= 2) return 2;      // Fair
+                if (score <= 3) return 3;      // Good
+                return 4;                       // Strong
+            }
+
+            function updateStrengthUI(strength) {
+                const labels = ['Weak', 'Fair', 'Good', 'Strong'];
+                const classes = ['weak', 'fair', 'good', 'strong'];
+                
+                bars.forEach((bar, index) => {
+                    bar.className = 'strength-bar';
+                    if (index < strength) {
+                        bar.classList.add(`fill-${strength}`);
+                    }
+                });
+                
+                strengthText.textContent = labels[strength - 1];
+                strengthText.className = `strength-text ${classes[strength - 1]}`;
+            }
+
+            // ═════════ FORM SUBMISSION WITH LOADING STATE ═════════
+            const form = document.getElementById('registrationForm');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (form && submitBtn) {
+                form.addEventListener('submit', function(e) {
+                    // Add loading state
+                    submitBtn.classList.add('loading');
+                    submitBtn.querySelector('.btn-text').textContent = 'Creating Account...';
+                    
+                    // Prevent double submission
+                    submitBtn.disabled = true;
+                });
+            }
+
+            // ═════════ TOAST NOTIFICATION SYSTEM ═════════
+            window.showToast = function(type, title, message) {
+                const toast = document.getElementById('toast');
+                const toastIconSvg = document.getElementById('toastIconSvg');
+                const toastTitle = document.getElementById('toastTitle');
+                const toastMessage = document.getElementById('toastMessage');
+
+                // Set content
+                toast.className = `toast-notification ${type}`;
+                toastTitle.textContent = title;
+                toastMessage.textContent = message;
+
+                // Set icon based on type
+                if (type === 'success') {
+                    toastIconSvg.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
+                } else {
+                    toastIconSvg.innerHTML = '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>';
+                }
+
+                // Show toast
+                toast.classList.add('show');
+
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    hideToast();
+                }, 5000);
+            };
+
+            window.hideToast = function() {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('show');
+            };
+
+            // ═════════ INPUT ANIMATION ENHANCEMENTS ═════════
+            document.querySelectorAll('.reg-input-wrap input, .reg-input-wrap select, .reg-input-wrap textarea').forEach(input => {
+                // Add focus animation
+                input.addEventListener('focus', function() {
+                    this.parentElement.style.transform = 'scale(1.02)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.style.transform = 'scale(1)';
+                });
+            });
+
+            // ═════════ REAL-TIME EMAIL VALIDATION FEEDBACK ═════════
+            const emailInput = document.getElementById('{{ user_form.email.id_for_label }}');
+            if (emailInput) {
+                emailInput.addEventListener('blur', function() {
+                    const email = this.value;
+                    if (email && !isValidEmail(email)) {
+                        this.style.borderColor = '#ef4444';
+                    } else if (email) {
+                        this.style.borderColor = '#22c55e';
+                        setTimeout(() => {
+                            this.style.borderColor = '';
+                        }, 2000);
+                    }
+                });
+            }
+
+            function isValidEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            // ═════════ PHONE NUMBER AUTO-FORMAT ═════════
+            const phoneInputs = document.querySelectorAll('input[name*="phone"]');
+            phoneInputs.forEach(input => {
+                input.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length > 10) value = value.slice(0, 10);
+                    e.target.value = value;
+                });
+            });
+
+        })();
+    </script>
+{% endblock %}

@@ -1,0 +1,1636 @@
+{% extends 'hospital_base.html' %}
+
+{% block title %}Create Blood Request | SmartDonor{% endblock %}
+
+{% block extra_css %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+
+    :root {
+        /* ✅ EXACT SAME COLORS AS YOUR APPOINTMENT PAGE */
+        --primary: #C8102E;
+        --primary-dark: #9B0D24;
+        --primary-darker: #7A0A1C;
+        --primary-light: #FDF2F3;
+        --primary-muted: rgba(200, 16, 46, 0.08);
+        --primary-gradient: linear-gradient(135deg, #C8102E 0%, #E91E63 100%);
+        
+        /* ✅ BEAUTIFUL PINK GRADIENT FOR FORM BACKGROUND */
+        --form-bg-start: #fff0f3;
+        --form-bg-mid1: #ffe4e9;
+        --form-bg-mid2: #ffd6dc;
+        --form-bg-mid3: #ffc8d4;
+        --form-bg-mid4: #ffbed6;
+        --form-bg-mid5: #ffb4cd;
+        --form-bg-end: #ec4899;
+        
+        --border: #E5E7EB;
+        --border-light: #F3F4F6;
+        --text-dark: #111827;
+        --text-body: #374151;
+        --text-muted: #6B7280;
+        --text-light: #9CA3AF;
+        
+        --bg-light: #F9FAFB;
+        --bg-white: #FFFFFF;
+        --bg-gradient: linear-gradient(135deg, #fdf2f4 0%, #fce7eb 25%, #f5eef0 50%, #eef5f9 75%, #f0f4f8 100%);
+        
+        --shadow-sm: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02);
+        --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.04);
+        --shadow-lg: 0 12px 30px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+        --shadow-xl: 0 20px 50px rgba(200, 16, 46, 0.15);
+        --shadow-form: 0 35px 110px rgba(196, 30, 58, 0.25), 0 15px 50px rgba(236, 72, 153, 0.2);
+        
+        --radius: 12px;
+        --radius-lg: 16px;
+        --radius-xl: 24px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        
+        --success: #059669;
+        --success-light: #ECFDF5;
+        --warning: #D97706;
+        --warning-light: #FFFBEB;
+        --info: #2563EB;
+        --info-light: #EFF6FF;
+        --danger: #DC2626;
+        --danger-light: #FEF2F2;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: var(--bg-gradient);
+        color: var(--text-body);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        min-height: 100vh;
+        position: relative;
+    }
+
+    /* Animated Background */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image: 
+            radial-gradient(circle at 20% 30%, rgba(196, 30, 58, 0.03) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.03) 0%, transparent 50%),
+            radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.02) 0%, transparent 40%);
+        pointer-events: none;
+        z-index: 0;
+        animation: bgPulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgPulse {
+        0% { opacity: 1; }
+        100% { opacity: 0.6; }
+    }
+
+    /* ═════════ MAIN WRAPPER ═════════ */
+    .request-main-wrapper {
+        min-height: 100vh;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* ═════════ HERO SECTION ═════════ */
+    .hero-section {
+        position: relative;
+        height: 380px;
+        overflow: hidden;
+        margin-bottom: -60px;
+        border-radius: 0 0 32px 32px;
+        box-shadow: 0 25px 80px rgba(200, 16, 46, 0.3);
+    }
+
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://images.unsplash.com/photo-1631217865264-cc37b002a2ef?w=1600&q=85');
+        background-size: cover;
+        background-position: center 45%;
+        transform: scale(1.05);
+        animation: heroKenBurns 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroKenBurns {
+        0% { transform: scale(1.05); }
+        100% { transform: scale(1.12); }
+    }
+
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            135deg,
+            rgba(196, 30, 58, 0.95) 0%,
+            rgba(155, 13, 36, 0.92) 35%,
+            rgba(122, 10, 28, 0.94) 65%,
+            rgba(180, 26, 90, 0.96) 100%
+        );
+    }
+
+    .hero-pattern {
+        position: absolute;
+        inset: 0;
+        background-image: 
+            radial-gradient(circle at 15% 25%, rgba(255,255,255,0.08) 0%, transparent 25%),
+            radial-gradient(circle at 85% 15%, rgba(255,200,210,0.06) 0%, transparent 20%),
+            radial-gradient(circle at 75% 75%, rgba(255,255,255,0.05) 0%, transparent 30%);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        margin: 0 auto;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 32px;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,0.18);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255,255,255,0.28);
+        border-radius: 50px;
+        padding: 10px 24px;
+        margin-bottom: 22px;
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        animation: badgeGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes badgeGlow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.2); }
+        50% { box-shadow: 0 0 24px 6px rgba(255,255,255,0.12); }
+    }
+
+    .hero-icon {
+        width: 88px;
+        height: 88px;
+        background: rgba(255,255,255,0.16);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 2px solid rgba(255,255,255,0.25);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 26px;
+        animation: heroFloat 3s ease-in-out infinite;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.25), inset 0 0 24px rgba(255,255,255,0.1);
+    }
+
+    @keyframes heroFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .hero-icon svg { width: 42px; height: 42px; color: white; stroke: currentColor; stroke-width: 2; fill: none; }
+
+    .hero-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: white;
+        letter-spacing: -0.03em;
+        text-shadow: 0 4px 32px rgba(0,0,0,0.35);
+        margin-bottom: 18px;
+        line-height: 1.15;
+    }
+
+    .hero-subtitle {
+        font-size: 1.15rem;
+        color: rgba(255,255,255,0.92);
+        font-weight: 500;
+        max-width: 650px;
+        line-height: 1.7;
+    }
+
+    /* ═════════ MAIN CONTAINER ═════════ */
+    .main-container {
+        max-width: 1150px;
+        margin: 0 auto 60px;
+        padding: 20px 28px 4rem;
+        position: relative;
+        z-index: 4;
+    }
+
+    /* Alert Boxes */
+    .alert-box {
+        padding: 20px 28px;
+        border-radius: var(--radius-xl);
+        margin-bottom: 28px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        animation: slideDown 0.5s ease;
+        border-left: 5px solid;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .alert-error {
+        background: linear-gradient(135deg, var(--danger-light) 0%, #FEE2E2 100%);
+        color: #991B1B;
+        border-color: var(--danger);
+        box-shadow: 0 4px 20px rgba(220, 38, 38, 0.12);
+    }
+
+    .alert-success {
+        background: linear-gradient(135deg, var(--success-light) 0%, #D1FAE5 100%);
+        color: #065F46;
+        border-color: var(--success);
+        box-shadow: 0 4px 20px rgba(5, 150, 105, 0.12);
+    }
+
+    .alert-warning {
+        background: linear-gradient(135deg, var(--warning-light) 0%, #FEF3C7 100%);
+        color: #92400E;
+        border-color: var(--warning);
+        box-shadow: 0 4px 20px rgba(217, 119, 6, 0.12);
+    }
+
+    .alert-box svg { 
+        width: 28px; 
+        height: 28px; 
+        flex-shrink: 0; 
+    }
+
+    /* Progress Steps */
+    .progress-container {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 250, 252, 0.9));
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 2px solid rgba(200, 16, 46, 0.15);
+        border-radius: 20px;
+        padding: 28px 32px;
+        margin-bottom: 36px;
+        box-shadow: 0 4px 20px rgba(200, 16, 46, 0.08);
+    }
+
+    .progress-steps {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .progress-line {
+        position: absolute;
+        top: 32px;
+        left: 60px;
+        right: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, var(--primary-light), var(--border));
+        border-radius: 2px;
+        z-index: 0;
+    }
+
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+        z-index: 1;
+        flex: 1;
+    }
+
+    .step-circle {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--bg-white);
+        border: 4px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900;
+        font-size: 1.4rem;
+        color: var(--text-muted);
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: var(--shadow-md);
+    }
+
+    .step.active .step-circle {
+        background: var(--primary-gradient);
+        border-color: var(--primary);
+        color: white;
+        box-shadow: 0 8px 28px rgba(200, 16, 46, 0.45);
+        transform: scale(1.1);
+    }
+
+    .step-label {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        text-align: center;
+        letter-spacing: 0.02em;
+    }
+
+    .step.active .step-label {
+        color: var(--primary);
+    }
+
+    /* ═════════ FORM CARD - PINK GRADIENT ═════════ */
+    .form-card {
+        background: linear-gradient(
+            145deg, 
+            var(--form-bg-start) 0%, 
+            var(--form-bg-mid1) 12%, 
+            var(--form-bg-mid2) 28%, 
+            var(--form-bg-mid3) 45%, 
+            var(--form-bg-mid4) 62%, 
+            var(--form-bg-mid5) 78%, 
+            var(--form-bg-end) 92%, 
+            #db2777 100%
+        );
+        border-radius: 28px;
+        border: 2px solid rgba(200, 16, 46, 0.2);
+        box-shadow: var(--shadow-form);
+        overflow: hidden;
+        position: relative;
+        animation: formSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes formSlideUp {
+        from { opacity: 0; transform: translateY(50px) scale(0.97); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Animated Top Bar */
+    .form-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, 
+            #c41e3a 0%, #dc2626 20%, #ef4444 40%, 
+            #f43f5e 60%, #ec4899 80%, #db2777 100%
+        );
+        background-size: 200% 100%;
+        animation: barShift 5s linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes barShift {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 200% 50%; }
+    }
+
+    /* Background Decoration */
+    .form-card::after {
+        content: '';
+        position: absolute;
+        top: -80px; right: -80px;
+        width: 300px; height: 300px;
+        background-image: url('https://images.unsplash.com/photo-1579154204601-01588f351e67?w=400&q=80');
+        background-size: cover;
+        border-radius: 50%;
+        opacity: 0.07;
+        pointer-events: none;
+        filter: blur(2px);
+        z-index: 0;
+    }
+
+    .form-body {
+        padding: 36px 40px 44px;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* ═════════ FORM SECTIONS ═════════ */
+    .form-section {
+        margin-bottom: 48px;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 26px;
+        padding: 20px 24px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 250, 252, 0.96));
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 18px;
+        border: 2px solid rgba(200, 16, 46, 0.15);
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 12px rgba(200, 16, 46, 0.06);
+    }
+
+    .section-header:hover {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 252, 253, 1));
+        box-shadow: 0 6px 24px rgba(200, 16, 46, 0.12);
+        border-color: rgba(200, 16, 46, 0.22);
+        transform: translateX(4px);
+    }
+
+    .section-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.4s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-header:hover .section-icon {
+        transform: rotate(-5deg) scale(1.08);
+    }
+
+    .section-icon svg { width: 28px; height: 28px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+
+    .form-section:nth-of-type(1) .section-icon {
+        background: linear-gradient(135deg, #fee2e2, #fecaca);
+        color: #991b1b;
+    }
+    .form-section:nth-of-type(2) .section-icon {
+        background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+        color: #065f46;
+    }
+    .form-section:nth-of-type(3) .section-icon {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        color: #92400e;
+    }
+    .form-section:nth-of-type(4) .section-icon {
+        background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        color: #1e40af;
+    }
+    .form-section:nth-of-type(5) .section-icon {
+        background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+        color: #be185d;
+    }
+
+    .section-title-group {
+        flex: 1;
+    }
+
+    .section-title-group h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.35rem;
+        font-weight: 900;
+        color: var(--text-dark);
+        margin: 0 0 4px 0;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+    }
+
+    .section-subtitle {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .section-badge {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 240, 245, 0.98));
+        color: var(--primary);
+        padding: 8px 18px;
+        border-radius: 24px;
+        font-size: 0.76rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        border: 2px solid rgba(156, 163, 175, 0.25);
+    }
+
+    /* ═════════ FORM FIELDS ═════════ */
+    .field-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-bottom: 22px;
+    }
+
+    .field-row.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .field-row.cols-1 {
+        grid-template-columns: 1fr;
+    }
+
+    .field-group {
+        position: relative;
+    }
+
+    .field-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 900;
+        color: #1F2937;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        margin-bottom: 10px;
+    }
+
+    .field-label svg {
+        width: 17px;
+        height: 17px;
+        opacity: 0.6;
+        stroke: currentColor;
+        stroke-width: 2.5;
+        fill: none;
+        transition: all 0.3s ease;
+    }
+
+    .field-group:hover .field-label svg {
+        opacity: 1;
+        color: var(--primary);
+    }
+
+    .field-label .required-star {
+        color: var(--primary);
+        font-weight: 900;
+        font-size: 1rem;
+    }
+
+    .field-label .optional {
+        font-weight: 700;
+        font-size: 0.7rem;
+        text-transform: none;
+        letter-spacing: 0;
+        color: #9CA3AF;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 240, 245, 0.98));
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-left: auto;
+        border: 2px solid rgba(156, 163, 175, 0.25);
+    }
+
+    .form-control, .form-select {
+        width: 100%;
+        padding: 17px 20px;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #111827;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.99), rgba(255, 253, 254, 0.99));
+        border: 2.5px solid rgba(200, 16, 46, 0.25);
+        border-radius: 14px;
+        outline: none;
+        font-family: inherit;
+        transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-control:hover, .form-select:hover {
+        border-color: rgba(200, 16, 46, 0.45);
+        background: rgba(255, 255, 255, 1);
+        box-shadow: 0 8px 28px rgba(200, 16, 46, 0.15);
+        transform: translateY(-2px);
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--primary);
+        background: rgba(255, 255, 255, 1);
+        box-shadow: 
+            0 0 0 5px rgba(200, 16, 46, 0.15), 
+            0 12px 40px rgba(200, 16, 46, 0.2),
+            0 4px 16px rgba(0,0,0,0.08);
+        transform: translateY(-3px);
+    }
+
+    .form-control::placeholder {
+        color: #9ca3af;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+
+    .form-select {
+        cursor: pointer;
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 18px center;
+        padding-right: 46px;
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    /* Lab Values Box */
+    .lab-values-box {
+        background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+        border: 2px solid #93C5FD;
+        border-radius: 14px;
+        padding: 18px 24px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+    }
+
+    .lab-values-box strong {
+        color: #1E40AF;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1rem;
+        font-weight: 900;
+    }
+
+    .lab-values-box svg {
+        width: 28px;
+        height: 28px;
+        color: #2563EB;
+        flex-shrink: 0;
+    }
+
+    /* Priority Cards */
+    .priority-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-top: 12px;
+    }
+
+    .priority-card {
+        border: 2.5px solid var(--border);
+        border-radius: 16px;
+        padding: 24px 18px;
+        cursor: pointer;
+        transition: all 0.35s ease;
+        text-align: center;
+        position: relative;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 250, 252, 0.95));
+        overflow: hidden;
+    }
+
+    .priority-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: transparent;
+        transition: all 0.3s ease;
+    }
+
+    .priority-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-5px);
+        box-shadow: 0 14px 32px rgba(0,0,0,0.1);
+    }
+
+    .priority-card[data-priority="emergency"]:hover::before { background: #dc2626; }
+    .priority-card[data-priority="urgent"]:hover::before { background: #f59e0b; }
+    .priority-card[data-priority="routine"]:hover::before { background: #2563eb; }
+    .priority-card[data-priority="standby"]:hover::before { background: #7c3aed; }
+
+    .priority-card input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .priority-card.selected {
+        border-color: var(--primary);
+        background: linear-gradient(135deg, var(--primary-light), #FFE4E6);
+        box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.15);
+    }
+
+    .priority-card.selected::before {
+        background: var(--primary);
+    }
+
+    .priority-icon {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .priority-label {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900;
+        font-size: 1.05rem;
+        color: var(--text-dark);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .priority-desc {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        line-height: 1.45;
+        font-weight: 600;
+    }
+
+    /* Component Cards */
+    .component-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-top: 12px;
+    }
+
+    .component-card {
+        border: 2.5px solid var(--border);
+        border-radius: 14px;
+        padding: 20px 14px;
+        cursor: pointer;
+        transition: all 0.35s ease;
+        text-align: center;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 250, 252, 0.95));
+        position: relative;
+        overflow: hidden;
+    }
+
+    .component-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: transparent;
+        transition: all 0.3s ease;
+    }
+
+    .component-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+        background: linear-gradient(135deg, var(--primary-light), #FFE4E6);
+    }
+
+    .component-card:hover::after {
+        background: var(--primary);
+    }
+
+    .component-card.selected {
+        border-color: var(--primary);
+        background: linear-gradient(135deg, var(--primary-light), #FFE4E6);
+        box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.15);
+    }
+
+    .component-card.selected::after {
+        background: var(--primary);
+    }
+
+    .component-card input[type="radio"] {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .component-emoji {
+        font-size: 2.4rem;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .component-name {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900;
+        font-size: 0.95rem;
+        color: var(--text-dark);
+        margin-top: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .component-abbr {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 800;
+    }
+
+    /* Consent Box */
+    .consent-box {
+        background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+        border: 2.5px solid #A7F3D0;
+        border-radius: 16px;
+        padding: 26px 30px;
+        margin-top: 24px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(5, 150, 105, 0.1);
+    }
+
+    .consent-box::before {
+        content: '✓';
+        position: absolute;
+        top: -12px;
+        right: -12px;
+        font-size: 100px;
+        color: #10B981;
+        opacity: 0.08;
+        font-weight: 900;
+    }
+
+    .consent-checkbox {
+        width: 26px;
+        height: 26px;
+        accent-color: #059669;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .consent-label {
+        font-weight: 800;
+        color: #065F46;
+        font-size: 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        line-height: 1.6;
+    }
+
+    .consent-label strong {
+        color: #047857;
+        font-weight: 900;
+    }
+
+    /* Submit Button */
+    .submit-section {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 240, 245, 0.55));
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 2px solid rgba(200, 16, 46, 0.2);
+        border-radius: 22px;
+        padding: 40px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        margin-top: 48px;
+        border-top: 3px solid rgba(200, 16, 46, 0.2);
+    }
+
+    .btn-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        width: 100%;
+        max-width: 600px;
+        padding: 24px 52px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.15rem;
+        font-weight: 900;
+        color: white;
+        background: linear-gradient(
+            135deg, 
+            #1e1e1e 0%, 
+            #2d2d2d 20%, 
+            #1f2937 40%, 
+            #111827 60%,
+            #000000 100%
+        );
+        border: none;
+        border-radius: 16px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        box-shadow: 
+            0 10px 35px rgba(0, 0, 0, 0.4),
+            0 4px 15px rgba(0, 0, 0, 0.2),
+            inset 0 2px 0 rgba(255,255,255,0.15),
+            inset 0 -2px 0 rgba(0,0,0,0.3);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-submit::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .btn-submit:hover::before { left: 100%; }
+
+    .btn-submit:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 
+            0 18px 50px rgba(0, 0, 0, 0.5),
+            0 8px 25px rgba(0, 0, 0, 0.3),
+            0 4px 12px rgba(0, 0, 0, 0.25);
+        background: linear-gradient(
+            135deg, 
+            #2d2d2d 0%, 
+            #374151 30%, 
+            #1f2937 60%,
+            #111827 100%
+        );
+    }
+
+    .btn-submit:active {
+        transform: translateY(-2px) scale(0.98);
+    }
+
+    .btn-submit svg {
+        width: 28px;
+        height: 28px;
+        stroke: currentColor;
+        stroke-width: 2.5;
+        fill: none;
+        filter: drop-shadow(0 2px 4px rgba(255,255,255,0.3));
+    }
+
+    .submit-note {
+        margin-top: 22px;
+        font-size: 0.92rem;
+        color: #6B7280;
+        font-weight: 700;
+        line-height: 1.7;
+    }
+
+    .submit-note strong {
+        color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .field-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .priority-grid, .component-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-section {
+            height: 320px;
+            border-radius: 0 0 24px 24px;
+        }
+        
+        .hero-title {
+            font-size: 2rem;
+        }
+        
+        .main-container {
+            padding: 16px 18px 3rem;
+        }
+        
+        .form-card {
+            border-radius: 22px;
+        }
+        
+        .form-body {
+            padding: 28px 28px 36px;
+        }
+        
+        .field-row {
+            grid-template-columns: 1fr !important;
+            gap: 16px;
+        }
+        
+        .progress-steps {
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .progress-line {
+            display: none;
+        }
+        
+        .section-header {
+            padding: 16px 18px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .section-badge {
+            align-self: flex-start;
+        }
+
+        .priority-grid, .component-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-section {
+            height: 280px;
+        }
+        
+        .hero-title {
+            font-size: 1.65rem;
+        }
+        
+        .hero-icon {
+            width: 72px;
+            height: 72px;
+        }
+        
+        .btn-submit {
+            padding: 20px 36px;
+            font-size: 1rem;
+        }
+        
+        .submit-section {
+            padding: 28px 20px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- MAIN WRAPPER -->
+<div class="request-main-wrapper">
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+    
+    <div class="hero-content">
+        <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/>
+            </svg>
+            Hospital Blood Request System
+        </div>
+        
+        <div class="hero-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                <path d="M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+        </div>
+        
+        <h1 class="hero-title">🩸 Request Blood Products</h1>
+        <p class="hero-subtitle">Submit a blood request for <strong>{{ hospital.hospital_name }}</strong>. Our system will instantly match you with compatible donors from our network.</p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-container">
+
+    {% if error %}
+    <div class="alert-box alert-error">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        {{ error }}
+    </div>
+    {% endif %}
+
+    {% if success %}
+    <div class="alert-box alert-success">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        {{ success }}
+    </div>
+    {% endif %}
+
+    {% if duplicate_warning %}
+    <div class="alert-box alert-warning">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        {{ duplicate_warning }}
+    </div>
+    {% endif %}
+
+    <!-- PROGRESS STEPS -->
+    <div class="progress-container">
+        <div class="progress-steps">
+            <div class="progress-line"></div>
+            
+            <div class="step active">
+                <div class="step-circle">1</div>
+                <div class="step-label">Patient Info</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-circle">2</div>
+                <div class="step-label">Blood Details</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-circle">3</div>
+                <div class="step-label">Urgency Level</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-circle">4</div>
+                <div class="step-label">Medical Info</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-circle">5</div>
+                <div class="step-label">Authorization</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM CARD WITH PINK GRADIENT BACKGROUND -->
+    <div class="form-card">
+
+        <form method="post" id="bloodRequestForm">
+            {% csrf_token %}
+
+            <div class="form-body">
+
+               
+                  <!-- ═══════ SECTION 1: PATIENT INFORMATION ═══════ -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="section-title-group">
+                            <h3>👤 Patient Information</h3>
+                            <p class="section-subtitle">Enter patient details and location</p>
+                        </div>
+                        <span class="section-badge">Required</span>
+                    </div>
+
+                    <!-- Row 1: Full Width Patient Name -->
+                    <div class="field-row cols-1">
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                Patient Full Name <span class="required-star">*</span>
+                            </label>
+                            <!-- ✅ UPDATED VALUE -->
+                            <input type="text" name="patient_name" class="form-control" placeholder="Enter patient's full legal name" value="{{ initial.patient_name|default:'' }}" required>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Ward, Room, DOB (3 COLUMNS) -->
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                Ward / Department <span class="required-star">*</span>
+                            </label>
+                            <!-- ✅ UPDATED VALUE -->
+                            <input type="text" name="location_ward" class="form-control" placeholder="e.g., ICU, General Surgery" value="{{ initial.location_ward|default:'' }}">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                                Room / Bed Number
+                            </label>
+                            <input type="text" name="location_room" class="form-control" placeholder="e.g., Room 305, Bed 2">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                Date of Birth
+                            </label>
+                            <!-- ✅ UPDATED VALUE -->
+                            <input type="date" name="date_of_birth" class="form-control" value="{{ initial.date_of_birth|default:'' }}">
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Gender, Weight (3 COLUMNS) -->
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                                Gender
+                            </label>
+                            <select name="gender" class="form-select">
+                                <option value="">Select Gender...</option>
+                                <!-- ✅ UPDATED SELECT LOGIC -->
+                                <option value="male" {% if initial.gender == 'male' %}selected{% endif %}>Male</option>
+                                <option value="female" {% if initial.gender == 'female' %}selected{% endif %}>Female</option>
+                                <option value="other" {% if initial.gender == 'other' %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18"/><rect x="6" y="3" width="12" height="4" rx="1"/><circle cx="12" cy="15" r="4"/><path d="M12 11v-2"/></svg>
+                                Weight (kg)
+                            </label>
+                            <!-- ✅ UPDATED VALUE -->
+                            <input type="number" name="weight_kg" class="form-control" placeholder="e.g., 70" min="1" max="300" value="{{ initial.weight_kg|default:'' }}">
+                        </div>
+
+                        <div class="field-group" style="display:flex;align-items:flex-end;">
+                            <div style="width:100%;">
+                                <label class="field-label">&nbsp;</label>
+                                <div style="padding:12px;background:linear-gradient(135deg,#fef3c7,#fde68a);border-radius:12px;text-align:center;font-weight:800;color:#92400e;font-size:0.85rem;">
+                                    ⚖️ Min 50kg required for donation
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ═══════ SECTION 2: BLOOD PRODUCT DETAILS ═══════ -->
+                              
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/>
+                            </svg>
+                        </div>
+                        <div class="section-title-group">
+                            <h3>🩸 Blood Product Specifications</h3>
+                            <p class="section-subtitle">Select blood group, component type & quantity needed</p>
+                        </div>
+                        <span class="section-badge">Critical</span>
+                    </div>
+
+                    <!-- Row: Blood Group, Quantity, Volume (3 COLUMNS) -->
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                                Blood Group <span class="required-star">*</span>
+                            </label>
+                            <!-- ✅ UPDATED SELECT LOGIC -->
+                            <select name="blood_group" class="form-select" required>
+                                <option value="">Select Group...</option>
+                                <option value="A+" {% if initial.blood_group == 'A+' %}selected{% endif %}>A+</option>
+                                <option value="A-" {% if initial.blood_group == 'A-' %}selected{% endif %}>A-</option>
+                                <option value="B+" {% if initial.blood_group == 'B+' %}selected{% endif %}>B+</option>
+                                <option value="B-" {% if initial.blood_group == 'B-' %}selected{% endif %}>B-</option>
+                                <option value="AB+" {% if initial.blood_group == 'AB+' %}selected{% endif %}>AB+</option>
+                                <option value="AB-" {% if initial.blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+                                <option value="O+" {% if initial.blood_group == 'O+' %}selected{% endif %}>O+</option>
+                                <option value="O-" {% if initial.blood_group == 'O-' %}selected{% endif %}>O-</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                Units Required <span class="required-star">*</span>
+                            </label>
+                            <input type="number" name="quantity_units" class="form-control" value="1" min="1" max="20" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18"/><rect x="6" y="3" width="12" height="4" rx="1"/><circle cx="12" cy="15" r="4"/><path d="M12 11v-2"/></svg>
+                                Volume (mL)
+                                <span class="optional">Optional</span>
+                            </label>
+                            <input type="text" name="quantity_ml" class="form-control" placeholder="e.g., 350 mL">
+                        </div>
+                    </div>
+
+                    <!-- Component Type Label -->
+                    <label class="field-label" style="margin-top:24px;display:flex;align-items:center;gap:8px;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/></svg>
+                        Blood Component Type <span class="required-star">*</span>
+                    </label>
+                    
+                    <!-- Component Grid -->
+                    <div class="component-grid">
+                        <label class="component-card">
+                            <input type="radio" name="component_type" value="RBC" required>
+                            <span class="component-emoji">🔴</span>
+                            <div class="component-name">Red Cells</div>
+                            <div class="component-abbr">RBC</div>
+                        </label>
+                        <label class="component-card">
+                            <input type="radio" name="component_type" value="Platelets">
+                            <span class="component-emoji">🟡</span>
+                            <div class="component-name">Platelets</div>
+                            <div class="component-abbr">PLT</div>
+                        </label>
+                        <label class="component-card">
+                            <input type="radio" name="component_type" value="FFP">
+                                <span class="component-emoji">🟠</span>
+                                <div class="component-name">Fresh Frozen Plasma</div>
+                                <div class="component-abbr">FFP</div>
+                            </label>
+                        <label class="component-card">
+                            <input type="radio" name="component_type" value="Cryo">
+                                <span class="component-emoji">⚪</span>
+                                <div class="component-name">Cryoprecipitate</div>
+                                <div class="component-abbr">Cryo</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ═══════ SECTION 3: URGENCY LEVEL ═══════ -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                            </svg>
+                        </div>
+                        <div class="section-title-group">
+                            <h3>⚡ Request Urgency Classification</h3>
+                            <p class="section-subtitle">How quickly do you need this blood product?</p>
+                        </div>
+                        <span class="section-badge">Important</span>
+                    </div>
+
+                    <div class="priority-grid">
+                        <label class="priority-card" data-priority="emergency">
+                            <input type="radio" name="priority" value="emergency">
+                            <span class="priority-icon">🚨</span>
+                            <div class="priority-label">STAT Emergency</div>
+                            <div class="priority-desc">Immediate<br>Life-saving</div>
+                        </label>
+                        <label class="priority-card selected" data-priority="urgent">
+                            <input type="radio" name="priority" value="urgent" checked>
+                            <span class="priority-icon">⚡</span>
+                            <div class="priority-label">Urgent</div>
+                            <div class="priority-desc">1-2 Hours<br>Prioritized</div>
+                        </label>
+                        <label class="priority-card" data-priority="routine">
+                            <input type="radio" name="priority" value="routine">
+                            <span class="priority-icon">📋</span>
+                            <div class="priority-label">Scheduled</div>
+                            <div class="priority-desc">Planned<br>Surgery/Procedure</div>
+                        </label>
+                        <label class="priority-card" data-priority="standby">
+                            <input type="radio" name="priority" value="standby">
+                            <span class="priority-icon">⏳</span>
+                            <div class="priority-label">Standby</div>
+                            <div class="priority-desc">Type & Screen<br>No units held</div>
+                        </label>
+                    </div>
+                </div>
+
+
+                <!-- ═══════ SECTION 4: MEDICAL INFORMATION ═══════ -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <div class="section-title-group">
+                            <h3>🏥 Clinical Diagnosis & Parameters</h3>
+                            <p class="section-subtitle">Patient's medical condition and lab test results</p>
+                        </div>
+                        <span class="section-badge">Medical</span>
+                    </div>
+
+                    <!-- Diagnosis - Full Width -->
+                    <div class="field-row cols-1">
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>
+                                Primary Diagnosis <span class="required-star">*</span>
+                            </label>
+                            <textarea name="diagnosis" class="form-control" placeholder="Clinical indication for transfusion (e.g., Acute GI hemorrhage, Major trauma, Pre-operative anemia, Oncology procedure...)" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Lab Values Box -->
+                    <div class="lab-values-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4"/></svg>
+                        <strong>🔬 Laboratory Test Results (Recommended)</strong>
+                    </div>
+
+                    <!-- Lab Values Row (3 COLUMNS) -->
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18"/><rect x="6" y="3" width="12" height="4" rx="1"/><circle cx="12" cy="15" r="4"/><path d="M12 11v-2"/></svg>
+                                Hemoglobin (g/dL)
+                            </label>
+                            <input type="text" name="hemoglobin" class="form-control" placeholder="e.g., 7.2">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18"/><rect x="6" y="3" width="12" height="4" rx="1"/><circle cx="12" cy="15" r="4"/><path d="M12 11v-2"/></svg>
+                                Platelet Count
+                            </label>
+                            <input type="text" name="platelet_count" class="form-control" placeholder="e.g., 45 ×10⁹/L">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                                INR Ratio
+                            </label>
+                            <input type="text" name="inr_level" class="form-control" placeholder="e.g., 1.8">
+                        </div>
+                    </div>
+
+                    <!-- Transfusion History -->
+                    <div class="field-row cols-2">
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                                Recent Transfusion History
+                            </label>
+                            <select name="transfusion_history" class="form-select">
+                                <option value="no">No recent blood transfusion</option>
+                                <option value="yes">Patient received blood products recently</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ═══════ SECTION 5: AUTHORIZATION & COMPLIANCE ═══════ -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                            </svg>
+                        </div>
+                        <div class="section-title-group">
+                            <h3>✍️ Physician Authorization & Compliance</h3>
+                            <p class="section-subtitle">Attending doctor details and consent verification</p>
+                        </div>
+                        <span class="section-badge">Required</span>
+                    </div>
+
+                    <!-- Clinician Details (3 COLUMNS) -->
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                Attending Physician <span class="required-star">*</span>
+                            </label>
+                            <input type="text" name="clinician_name" class="form-control" placeholder="Dr. Full Name" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                                Contact Number <span class="required-star">*</span>
+                            </label>
+                            <input type="text" name="clinician_contact" class="form-control" placeholder="Pager or Mobile #" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                Sample Collection
+                            </label>
+                            <input type="datetime-local" name="sample_collection_time" class="form-control" value="{{ now }}">
+                        </div>
+                    </div>
+
+                    <!-- Consent Checkbox -->
+                    <div class="consent-box">
+                        <label class="consent-label">
+                            <input type="checkbox" 
+                                   name="informed_consent" 
+                                   value="yes" 
+                                   id="id_informed_consent"
+                                   class="consent-checkbox" 
+                                   required>
+                            <span>✅ I verify that <strong>Informed Consent</strong> has been obtained from the patient or legally authorized representative and is documented in the medical record.</span>
+                        </label>
+                    </div>
+
+                    <!-- Additional Notes -->
+                    <div class="field-row cols-1" style="margin-top:24px;">
+                        <div class="field-group">
+                            <label class="field-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                Special Instructions
+                                <span class="optional">Optional</span>
+                            </label>
+                            <textarea name="additional_notes" class="form-control" placeholder="Special requirements: Irradiated products? CMV-negative? Crossmatch requirements? Allergies? Other notes..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- PROFESSIONAL SUBMIT BUTTON -->
+                <div class="submit-section">
+                    <button type="submit" class="btn-submit">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                        Submit Blood Request to Donor Network
+                    </button>
+                    <p class="submit-note">
+                        This request will be immediately broadcast to our donor network. <strong>Response time varies by urgency level.</strong><br>
+                        For STAT emergencies, please also call the blood bank directly.
+                    </p>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+</div>
+
+</div><!-- END MAIN WRAPPER -->
+
+<script>
+(function() {
+    // Priority Card Selection
+    document.querySelectorAll('.priority-card').forEach(card => {
+        card.addEventListener('click', function() {
+            document.querySelectorAll('.priority-card').forEach(c => c.classList.remove('selected'));
+            this.classList.add('selected');
+            this.querySelector('input').checked = true;
+        });
+    });
+
+    // Component Card Selection
+    document.querySelectorAll('.component-card').forEach(card => {
+        card.addEventListener('click', function() {
+            document.querySelectorAll('.component-card').forEach(c => c.classList.remove('selected'));
+            this.classList.add('selected');
+            this.querySelector('input').checked = true;
+        });
+    });
+
+    // Input focus effects - Enhanced visibility
+    document.querySelectorAll('.form-control, .form-select').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'translateY(-3px)';
+            this.parentElement.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'translateY(0)';
+        });
+    });
+
+    // Animate elements on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe form sections
+    document.querySelectorAll('.form-section').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+})();
+</script>
+
+{% endblock %}

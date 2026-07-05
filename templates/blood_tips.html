@@ -1,0 +1,447 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Donation Tips | BloodConnect{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root {
+        --primary: #c41e3a;
+        --primary-light: #fff0f3;
+        --primary-dark: #8b1225;
+        --text-dark: #1f2937;
+        --text-gray: #4b5563;
+        --white: #ffffff;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --info: #3b82f6;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --radius: 16px;
+    }
+
+    .tips-wrapper {
+        font-family: 'Poppins', sans-serif;
+        color: var(--text-dark);
+        width: 100%;
+        padding-bottom: 4rem;
+    }
+
+    /* --- Header --- */
+    .tips-header {
+        text-align: center;
+        padding: 4rem 5% 2rem;
+        background: linear-gradient(135deg, #fff0f3 0%, #ffffff 100%);
+        margin-bottom: 3rem;
+    }
+
+    .tips-header h1 {
+        font-size: 2.8rem;
+        color: var(--primary-dark);
+        margin-bottom: 1rem;
+    }
+
+    .tips-header p {
+        color: var(--text-gray);
+        max-width: 600px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+    }
+
+    /* --- Timeline Layout --- */
+    .timeline-container {
+        position: relative;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 5%;
+    }
+
+    /* Vertical Line */
+    .timeline-container::after {
+        content: '';
+        position: absolute;
+        width: 4px;
+        background-color: #e5e7eb;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -2px;
+        border-radius: 2px;
+        z-index: 0;
+    }
+
+    .phase-column {
+        padding: 10px 40px;
+        position: relative;
+        background-color: inherit;
+        width: 50%;
+        box-sizing: border-box;
+        z-index: 1;
+    }
+
+    .phase-left { left: 0; }
+    .phase-right { left: 50%; }
+
+    /* Dots on the timeline */
+    .phase-column::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        right: -10px;
+        background-color: var(--white);
+        border: 4px solid var(--primary);
+        top: 25px;
+        border-radius: 50%;
+        z-index: 1;
+    }
+
+    .phase-right::after { left: -10px; }
+
+    /* Cards */
+    .phase-card {
+        padding: 2rem;
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        position: relative;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .phase-card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-5px);
+    }
+
+    .phase-badge {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        color: white;
+    }
+
+    .badge-before { background: var(--info); }
+    .badge-day { background: var(--warning); }
+    .badge-after { background: var(--success); }
+
+    .tip-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .tip-list li {
+        margin-bottom: 1rem;
+        padding-left: 2rem;
+        position: relative;
+        color: var(--text-gray);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .tip-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--primary);
+        font-weight: 800;
+    }
+
+    /* --- Myth Busting Accordion --- */
+    .myth-section {
+        max-width: 900px;
+        margin: 4rem auto 0;
+        padding: 0 5%;
+    }
+
+    .myth-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .myth-header h2 {
+        color: var(--primary);
+        font-size: 2rem;
+    }
+
+    .accordion {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+    }
+
+    .accordion-item {
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    .accordion-item:last-child { border-bottom: none; }
+
+    .accordion-header {
+        width: 100%;
+        padding: 1.5rem;
+        background: white;
+        border: none;
+        text-align: left;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s;
+    }
+
+    .accordion-header:hover {
+        background: #fafafa;
+    }
+
+    .accordion-header span {
+        font-size: 1.5rem;
+        color: var(--primary);
+        transition: transform 0.3s;
+    }
+
+    .accordion-header.active span {
+        transform: rotate(45deg);
+    }
+
+    .accordion-header.active {
+        color: var(--primary);
+    }
+
+    .accordion-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+        background: var(--primary-light);
+    }
+
+    .accordion-content {
+        padding: 1.5rem;
+        color: var(--text-dark);
+        border-left: 4px solid var(--primary);
+        margin: 0 1.5rem 1.5rem;
+    }
+
+    /* Animations */
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 768px) {
+        .timeline-container::after { left: 31px; }
+        .phase-column { width: 100%; padding-left: 70px; padding-right: 25px; }
+        .phase-left::after, .phase-right::after { left: 21px; }
+        .phase-right { left: 0%; }
+    }
+</style>
+
+<div class="tips-wrapper">
+    
+    <!-- Header -->
+    <div class="tips-header fade-in-up">
+        <h1>Donation Preparation Guide</h1>
+        <p>Follow these steps to ensure a safe, smooth, and successful donation experience.</p>
+    </div>
+
+    <!-- Timeline / Phases -->
+    <div class="timeline-container">
+        
+        <!-- Phase 1: Preparation -->
+        <div class="phase-column phase-left fade-in-up">
+            <div class="phase-card">
+                <span class="phase-badge badge-before">Weeks & Days Before</span>
+                <h3>Prepare Your Body</h3>
+                <ul class="tip-list">
+                    <li><strong>Hydrate Well:</strong> Drink plenty of water the night and morning before you donate. This makes finding your veins easier.</li>
+                    <li><strong>Iron Up:</strong> Eat iron-rich foods for 2 weeks before. Spinach, whole grains, eggs, and red beef are excellent choices.</li>
+                    <li><strong>No Fatty Foods:</strong> Avoid fatty foods (like fries or burgers) for 24 hours before donation, as it can affect blood testing.</li>
+                    <li><strong>Medication Check:</strong> Bring a list of any medications you are currently taking.</li>
+                    <li><strong>Sleep Well:</strong> Get a good night's sleep before your appointment.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Phase 2: The Day Of -->
+        <div class="phase-column phase-right fade-in-up" style="transition-delay: 0.2s;">
+            <div class="phase-card">
+                <span class="phase-badge badge-day">On Donation Day</span>
+                <h3>Right Before & During</h3>
+                <ul class="tip-list">
+                    <li><strong>Eat Breakfast:</strong> Have a healthy meal to keep your blood sugar up. Do not donate on an empty stomach.</li>
+                    <li><strong>Wear Right:</strong> Wear a short-sleeved shirt or a shirt with sleeves that can be rolled up easily.</li>
+                    <li><strong>Bring ID:</strong> Don't forget your donor card, driver's license, or two other forms of identification.</li>
+                    <li><strong>No Alcohol or Smoking:</strong> You will not be eligible if you consumed alcohol 48 hours prior. Avoid smoking 3 hours before donation.</li>
+                    <li><strong>Stay Warm:</strong> Ask for a blanket if your hands or feet start to feel cold during the process.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Phase 3: Recovery -->
+        <div class="phase-column phase-left fade-in-up" style="transition-delay: 0.4s;">
+            <div class="phase-card">
+                <span class="phase-badge badge-after">After Donation</span>
+                <h3>Recovery & Care</h3>
+                <ul class="tip-list">
+                    <li><strong>Refuel:</strong> Have a snack immediately after donating. Rest for a few minutes enjoying your snack before leaving.</li>
+                    <li><strong>Protein Power:</strong> Eat a meal high in protein later (beef, chicken, legumes) to help your body replace blood cells.</li>
+                    <li><strong>Keep Hydrating:</strong> Continue to drink extra fluids for the next 24-48 hours.</li>
+                    <li><strong>Take it Easy:</strong> Avoid heavy lifting and strenuous exercise for the rest of the day.</li>
+                    <li><strong>Bandage Care:</strong> Keep the bandage on for at least 4-5 hours to prevent bruising.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Myth Busting Section -->
+    <div class="myth-section fade-in-up" style="transition-delay: 0.6s;">
+        <div class="myth-header">
+            <h2>Nervous? Read This!</h2>
+            <p>We've answered the most common fears donors have.</p>
+        </div>
+
+        <div class="accordion">
+            
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Will I feel tired or drained?
+                    <span>+</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        You will <strong>not</strong> feel drained if you continue to drink fluids and have a good meal afterward. Most donors feel great knowing they saved lives!
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Will I be bedridden for the rest of the day?
+                    <span>+</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        Not at all. You can resume all your normal activities, though you are asked to refrain from heavy lifting or intense gym workouts for the rest of the day just as a precaution.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Will I be in danger of having low blood?
+                    <span>+</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        No. If a doctor verifies you are eligible to donate, it means you have surplus blood. The body replenishes the fluid lost within 24 hours.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Will the needle/syringe hurt a lot?
+                    <span>+</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        You might feel a brief pinch (like a bee sting) when the needle is inserted, but the actual donation process is painless. Most people are surprised by how quick and easy it is.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Does one feel dizzy after this?
+                    <span>+</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        You will not faint or feel uncomfortable if you have eaten well and stayed hydrated. We also monitor you closely for 15 minutes after you are done to ensure you are perfectly fine.
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Oh my god! Will I get AIDS?
+                    <span>+</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        <strong>Absolutely not.</strong> Sterile, disposable syringes are used only once for every donor and then destroyed. All measures are strictly taken to keep you germ-free and safe.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Scroll Animations (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // 2. Accordion Logic
+        const accordions = document.querySelectorAll('.accordion-header');
+
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                // Toggle active class on button
+                this.classList.toggle('active');
+
+                // Toggle panel visibility
+                const panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+
+                // Optional: Close others
+                accordions.forEach(otherAcc => {
+                    if (otherAcc !== this && otherAcc.classList.contains('active')) {
+                        otherAcc.classList.remove('active');
+                        otherAcc.nextElementSibling.style.maxHeight = null;
+                    }
+                });
+            });
+        });
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,488 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Hospitals - Admin Panel{% endblock %}
+
+{% block content %}
+
+<div style="display: flex; min-height: 80vh; gap: 20px;">
+    
+    <!-- ==================== SIDEBAR NAVIGATION ==================== -->
+    <aside style="width: 280px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 15px; padding: 25px; color: white; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3); height: fit-content; position: sticky; top: 20px;">
+        
+        <!-- Logo / Brand -->
+        <div style="text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+            <div style="font-size: 50px; margin-bottom: 10px;">🩸</div>
+            <h2 style="margin: 0; font-size: 18px; font-weight: bold;">Blood Bank</h2>
+            <p style="margin: 5px 0 0 0; font-size: 12px; opacity: 0.8;">Management System</p>
+        </div>
+
+        <!-- Admin Info -->
+        <div style="background: rgba(255,255,255,0.15); padding: 15px; border-radius: 10px; margin-bottom: 25px; text-align: center;">
+            <div style="font-size: 32px; margin-bottom: 8px;">👨‍💼</div>
+            <strong style="display: block; font-size: 14px;">{{ request.user.username }}</strong>
+            <small style="opacity: 0.8;">Administrator</small>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                
+                <li style="margin-bottom: 12px;">
+                    <a href="{% url 'admin_dashboard' %}" 
+                       style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: rgba(255,255,255,0.1); border-radius: 10px; text-decoration: none; color: white; font-weight: 500; font-size: 14px; transition: all 0.3s; border-left: 3px solid transparent;"
+                       onmouseover="this.style.background='rgba(255,255,255,0.25)'"
+                       onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+                        <span style="font-size: 20px;">📊</span>
+                        <span>Dashboard Overview</span>
+                    </a>
+                </li>
+
+                <!-- THIS PAGE - Active State -->
+                <li style="margin-bottom: 12px;">
+                    <a href="{% url 'manage_hospitals' %}" 
+                       style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: rgba(255,255,255,0.25); border-radius: 10px; text-decoration: none; color: white; font-weight: 700; font-size: 14px; border-left: 3px solid #ffc107; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                        <span style="font-size: 20px;">🏥</span>
+                        <span>Manage Hospitals</span>
+                        <span style="margin-left: auto; background: #ffc107; color: #333; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold;">{{ hospitals|length }}</span>
+                    </a>
+                </li>
+
+                <li style="margin-bottom: 12px;">
+                    <a href="{% url 'manage_donors' %}" 
+                       style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: rgba(255,255,255,0.1); border-radius: 10px; text-decoration: none; color: white; font-weight: 500; font-size: 14px; transition: all 0.3s; border-left: 3px solid transparent;"
+                       onmouseover="this.style.background='rgba(255,255,255,0.25)'; this.style.borderLeftColor='#28a745'"
+                       onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.borderLeftColor='transparent'">
+                        <span style="font-size: 20px;">🩸</span>
+                        <span>Manage Donors</span>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <!-- Back to Dashboard -->
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+            <a href="{% url 'admin_dashboard' %}" 
+               style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; background: rgba(255,255,255,0.15); border-radius: 10px; text-decoration: none; color: white; font-weight: 600; font-size: 13px; transition: all 0.3s;"
+               onmouseover="this.style.background='rgba(255,255,255,0.25)'"
+               onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+                <span>←</span>
+                <span>Back to Dashboard</span>
+            </a>
+            
+            <a href="{% url 'logout' %}" 
+               style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; background: rgba(220,53,69,0.8); border-radius: 10px; text-decoration: none; color: white; font-weight: 600; font-size: 13px; margin-top: 10px; transition: all 0.3s;"
+               onmouseover="this.style.background='#dc3545'"
+               onmouseout="this.style.background='rgba(220,53,69,0.8)'">
+                <span>🚪</span>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- ==================== MAIN CONTENT: HOSPITAL MANAGEMENT ==================== -->
+    <main style="flex: 1; min-width: 0;">
+        
+        <!-- Page Header -->
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="margin: 0; font-size: 28px;">🏥 Manage Hospitals</h1>
+                    <p style="margin: 8px 0 0 0; opacity: 0.9; font-size: 14px;">
+                        View, verify, edit, and manage all registered hospitals
+                    </p>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 48px;">🏥</div>
+                    <div style="font-size: 13px; opacity: 0.8;">Total: {{ hospitals|length }} hospitals</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Summary Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px;">
+            <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 32px; font-weight: bold;">{{ verified_count }}</div>
+                <div style="font-size: 13px; opacity: 0.9; margin-top: 5px;">✅ Verified Hospitals</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%); color: #333; padding: 20px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 32px; font-weight: bold;">{{ pending_count }}</div>
+                <div style="font-size: 13px; opacity: 0.9; margin-top: 5px;">⏳ Pending Verification</div>
+            </div>
+            <div style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%); color: white; padding: 20px; border-radius: 12px; text-align: center;">
+                <div style="font-size: 32px; font-weight: bold;">{{ hospitals|length }}</div>
+                <div style="font-size: 13px; opacity: 0.9; margin-top: 5px;">📊 Total Registered</div>
+            </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div style="background: white; padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+            
+            <span style="font-weight: 600; color: #333; font-size: 14px;">🔍 Filter:</span>
+            
+            <select onchange="filterTable('hospital', this.value)" style="padding: 10px 15px; border: 2px solid #667eea; border-radius: 8px; font-size: 13px; cursor: pointer; min-width: 180px;">
+                <option value="all">All Hospitals ({{ hospitals|length }})</option>
+                <option value="verified">✅ Verified Only ({{ verified_count }})</option>
+                <option value="pending">⏳ Pending ({{ pending_count }})</option>
+            </select>
+
+            <input type="text" id="searchHospitals" placeholder="🔍 Search by name, email..." 
+                   onkeyup="searchTable('hospital', this.value)"
+                   style="flex: 1; min-width: 200px; padding: 10px 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 13px;"
+                   onfocus="this.style.borderColor='#667eea'" 
+                   onblur="this.style.borderColor='#e0e0e0'">
+
+            <button onclick="window.print()" style="padding: 10px 20px; background: #6c757d; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;">
+                🖨️ Export
+            </button>
+
+        </div>
+
+        <!-- HOSPITALS TABLE -->
+        <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #667eea;">
+                <h2 style="margin: 0; color: #333; font-size: 20px;">📋 Hospital Records</h2>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #666; cursor: pointer;">
+                        <input type="checkbox" id="selectAll" onchange="toggleSelectAll()" style="cursor: pointer;">
+                        Select All
+                    </label>
+                    <button onclick="bulkVerify()" id="bulkVerifyBtn" disabled style="padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 6px; cursor: not-allowed; font-size: 12px; font-weight: 600; opacity: 0.5;">
+                        ✅ Verify Selected
+                    </button>
+                    <button onclick="bulkUnverify()" id="bulkUnverifyBtn" disabled style="padding: 8px 16px; background: #dc3545; color: white; border: none; border-radius: 6px; cursor: not-allowed; font-size: 12px; font-weight: 600; opacity: 0.5;">
+                        ❌ Unverify Selected
+                    </button>
+                </div>
+            </div>
+
+            {% if hospitals %}
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 14px;" id="hospitals-table">
+                    <thead>
+                        <tr style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <th style="padding: 15px; text-align: center; width: 40px; border-radius: 8px 0 0 0;">
+                                <input type="checkbox" id="headerCheckbox" onchange="toggleSelectAll()">
+                            </th>
+                            <th style="padding: 15px; text-align: left;">ID</th>
+                            <th style="padding: 15px; text-align: left;">Hospital Name</th>
+                            <th style="padding: 15px; text-align: left;">Email</th>
+                            <th style="padding: 15px; text-align: left;">Phone</th>
+                            <th style="padding: 15px; text-align: left;">Address</th>
+                            <th style="padding: 15px; text-align: center;">✅ Status</th>
+                            <th style="padding: 15px; text-align: left;">Joined Date</th>
+                            <th style="padding: 15px; text-align: center; border-radius: 0 8px 0 0;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for hospital in hospitals %}
+                        <tr class="hospital-row" data-status="{% if hospital.is_verified %}verified{% else %}pending{% endif %}" 
+                            data-search="{{ hospital.hospital_name|lower }} {{ hospital.email|lower }} {{ hospital.phone|lower }}"
+                            style="border-bottom: 1px solid #eee; transition: background 0.2s;" 
+                            onmouseover="this.style.background='#f8f9ff'" 
+                            onmouseout="this.style.background='white'">
+                            
+                            <td style="padding: 15px; text-align: center;">
+                                <input type="checkbox" class="row-checkbox" data-id="{{ hospital.id }}" onchange="updateBulkButtons()">
+                            </td>
+                            <td style="padding: 15px; font-weight: 600; color: #667eea;">{{ hospital.id }}</td>
+                            <td style="padding: 15px;">
+                                <strong>{{ hospital.hospital_name }}</strong><br>
+                                <small style="color: #888;">User: @{{ hospital.user.username }}</small>
+                            </td>
+                            <td style="padding: 15px;">
+                                <a href="mailto:{{ hospital.email }}" style="color: #667eea; text-decoration: none;">{{ hospital.email|default:"N/A" }}</a>
+                            </td>
+                            <td style="padding: 15px;">{{ hospital.phone|default:"N/A" }}</td>
+                            <td style="padding: 15px; max-width: 200px;">{{ hospital.address|default:"N/A"|truncatewords:8 }}</td>
+                            
+                            <!-- VERIFICATION STATUS BADGE -->
+                            <td style="padding: 15px; text-align: center;">
+                                {% if hospital.is_verified %}
+                                    <span style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 8px 18px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-flex; align-items: center; gap: 5px;">
+                                        ✅ Verified
+                                    </span>
+                                {% else %}
+                                    <span style="background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%); color: #333; padding: 8px 18px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-flex; align-items: center; gap: 5px;">
+                                        ⏳ Pending
+                                    </span>
+                                {% endif %}
+                            </td>
+                            
+                            <td style="padding: 15px; font-size: 13px;">{{ hospital.created_at|date:"M d, Y"|default:"N/A" }}</td>
+                            
+                            <!-- ACTION BUTTONS -->
+                            <td style="padding: 15px; text-align: center;">
+                                <div style="display: flex; gap: 5px; justify-content: center; flex-wrap: wrap;">
+                                    
+                                    {% if hospital.is_verified %}
+                                        <button onclick="toggleVerification({{ hospital.id }}, false, 'hospital')" 
+                                                style="padding: 7px 14px; background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; transition: all 0.3s;"
+                                                title="Revoke Verification"
+                                                onmouseover="this.style.transform='scale(1.05)'"
+                                                onmouseout="this.style.transform='scale(1)'">
+                                            ❌ Unverify
+                                        </button>
+                                    {% else %}
+                                        <button onclick="toggleVerification({{ hospital.id }}, true, 'hospital')" 
+                                                style="padding: 7px 14px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; transition: all 0.3s;"
+                                                title="Approve Hospital"
+                                                onmouseover="this.style.transform='scale(1.05)'"
+                                                onmouseout="this.style.transform='scale(1)'">
+                                            ✅ Verify
+                                        </button>
+                                    {% endif %}
+                                    
+                                    <button onclick="viewDetails({{ hospital.id }}, 'hospital')" 
+                                            style="padding: 7px 14px; background: #17a2b8; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 11px; transition: all 0.3s;"
+                                            title="View Full Details"
+                                            onmouseover="this.style.transform='scale(1.05)'"
+                                            onmouseout="this.style.transform='scale(1)'">
+                                        👁️ View
+                                    </button>
+                                    
+                                    <button onclick="editItem({{ hospital.id }}, 'hospital')" 
+                                            style="padding: 7px 14px; background: #ffc107; color: #333; border: none; border-radius: 6px; cursor: pointer; font-size: 11px; transition: all 0.3s;"
+                                            title="Edit Information"
+                                            onmouseover="this.style.transform='scale(1.05)'"
+                                            onmouseout="this.style.transform='scale(1)'">
+                                        ✏️ Edit
+                                    </button>
+                                    
+                                    <button onclick="deleteItem({{ hospital.id }}, 'hospital', '{{ hospital.hospital_name }}')" 
+                                            style="padding: 7px 14px; background: #dc3545; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 11px; transition: all 0.3s;"
+                                            title="Delete Permanently"
+                                            onmouseover="this.style.transform='scale(1.05)'"
+                                            onmouseout="this.style.transform='scale(1)'">
+                                        🗑️ Delete
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" style="padding: 60px 20px; text-align: center; color: #888;">
+                                <div style="font-size: 64px; margin-bottom: 20px;">🏥</div>
+                                <h3>No Hospitals Found</h3>
+                                <p>Hospitals will appear here once they register on the platform.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+        </div>
+
+        <!-- Pagination Info -->
+        <div style="background: white; padding: 15px 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #666;">
+            <span>Showing <strong>{{ hospitals|length }}</strong> of <strong>{{ hospitals|length }}</strong> hospitals</span>
+            <span>Page 1 of 1</span>
+        </div>
+
+    </main>
+</div>
+
+<style>
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+main {
+    animation: fadeIn 0.5s ease-in;
+}
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+tbody tr:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+@media (max-width: 992px) {
+    div[style*="display: flex"] {
+        flex-direction: column !important;
+    }
+    aside {
+        width: 100% !important;
+        position: static !important;
+    }
+}
+@media (max-width: 768px) {
+    table {
+        font-size: 12px !important;
+    }
+    th, td {
+        padding: 10px !important;
+    }
+}
+</style>
+
+<script>
+// ==================== TOGGLE VERIFICATION ====================
+function toggleVerification(id, verify, type) {
+    var action = verify ? 'VERIFY' : 'UNVERIFY';
+    var typeName = type === 'hospital' ? 'Hospital' : 'Donor';
+    var confirmMsg = verify 
+        ? `✅ Are you sure you want to VERIFY this ${typeName}?\n\nThis will allow them full platform access.`
+        : `❌ Are you sure you want to UNVERIFY this ${typeName}?\n\nThis will revoke their access immediately.`;
+    
+    if(confirm(confirmMsg)) {
+        var btn = event.target;
+        var originalText = btn.innerHTML;
+        btn.innerHTML = '⏳...';
+        btn.disabled = true;
+        
+        var endpoint = type === 'hospital' ? '/admin/toggle-hospital-verification/' : '/admin/toggle-donor-verification/';
+        var dataKey = type === 'hospital' ? 'hospital_id' : 'donor_id';
+        
+        var postData = {};
+        postData[dataKey] = id;
+        postData['is_verified'] = verify;
+        
+        fetch(endpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify(postData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if(data.success) {
+                alert(data.message);
+                location.reload();
+            } else {
+                alert('Error: ' + data.error);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Network error. Please try again.');
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        });
+    }
+}
+
+// ==================== BULK OPERATIONS ====================
+function toggleSelectAll() {
+    var checkboxes = document.querySelectorAll('.row-checkbox');
+    var headerCheckbox = document.getElementById('headerCheckbox') || document.getElementById('selectAll');
+    checkboxes.forEach(function(cb) {
+        cb.checked = headerCheckbox.checked;
+    });
+    updateBulkButtons();
+}
+
+function updateBulkButtons() {
+    var checkedBoxes = document.querySelectorAll('.row-checkbox:checked');
+    var bulkVerifyBtn = document.getElementById('bulkVerifyBtn');
+    var bulkUnverifyBtn = document.getElementById('bulkUnverifyBtn');
+    
+    if (checkedBoxes.length > 0) {
+        bulkVerifyBtn.disabled = false;
+        bulkVerifyBtn.style.cursor = 'pointer';
+        bulkVerifyBtn.style.opacity = '1';
+        bulkUnverifyBtn.disabled = false;
+        bulkUnverifyBtn.style.cursor = 'pointer';
+        bulkUnverifyBtn.style.opacity = '1';
+    } else {
+        bulkVerifyBtn.disabled = true;
+        bulkVerifyBtn.style.cursor = 'not-allowed';
+        bulkVerifyBtn.style.opacity = '0.5';
+        bulkUnverifyBtn.disabled = true;
+        bulkUnverifyBtn.style.cursor = 'not-allowed';
+        bulkUnverifyBtn.style.opacity = '0.5';
+    }
+}
+
+function bulkVerify() {
+    var ids = getSelectedIds();
+    if(ids.length === 0) return;
+    if(confirm(`✅ Verify ${ids.length} selected hospitals?`)) {
+        alert(`${ids.length} hospitals would be verified.\nIDs: ${ids.join(', ')}`);
+        // Implement bulk verification logic
+    }
+}
+
+function bulkUnverify() {
+    var ids = getSelectedIds();
+    if(ids.length === 0) return;
+    if(confirm(`❌ Unverify ${ids.length} selected hospitals?`)) {
+        alert(`${ids.length} hospitals would be unverified.`);
+        // Implement bulk unverification logic
+    }
+}
+
+function getSelectedIds() {
+    var checkboxes = document.querySelectorAll('.row-checkbox:checked');
+    return Array.from(checkboxes).map(cb => cb.getAttribute('data-id'));
+}
+
+// ==================== FILTER & SEARCH ====================
+function filterTable(type, status) {
+    var rows = document.querySelectorAll('.' + type + '-row');
+    rows.forEach(function(row) {
+        if(status === 'all') {
+            row.style.display = '';
+        } else {
+            var rowStatus = row.getAttribute('data-status');
+            row.style.display = (rowStatus === status) ? '' : 'none';
+        }
+    });
+}
+
+function searchTable(type, query) {
+    query = query.toLowerCase();
+    var rows = document.querySelectorAll('.' + type + '-row');
+    rows.forEach(function(row) {
+        var searchText = row.getAttribute('data-search');
+        row.style.display = searchText.includes(query) ? '' : 'none';
+    });
+}
+
+// ==================== OTHER ACTIONS ====================
+function viewDetails(id, type) {
+    alert(`👁️ Viewing ${type} ID: ${id}\n\nFull details modal would open here.`);
+}
+
+function editItem(id, type) {
+    alert(`✏️ Editing ${type} ID: ${id}\n\nEdit form would open here.`);
+}
+
+function deleteItem(id, type, name) {
+    if(confirm(`🗑️ Are you sure you want to DELETE "${name}"?\n\nThis action CANNOT be undone!`)) {
+        alert(`${type} "${name}" (ID: ${id}) would be deleted permanently.`);
+    }
+}
+
+// ==================== CSRF HELPER ====================
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+
+{% endblock %}

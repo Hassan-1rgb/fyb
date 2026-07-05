@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Portal | Smart Donor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Smart Donor Theme Colors */
+            --gbf-primary: #c41e3a;
+            --gbf-dark: #9b1829;
+            --gbf-darker: #7a1220;
+            --gbf-light: #fef5f5;
+            --gbf-cream: #fef7f9;
+            
+            /* Original Variables */
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #dc2626;
+            --accent-dark: #b91c1c;
+            --vibrant-red: #D32F2F;
+            --deep-red-transparent: rgba(139, 0, 0, 0.75);
+            --deep-red-overlay: rgba(165, 42, 42, 0.65);
+            --success: #059669;
+            --warning: #d97706;
+            --info: #2563eb;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --bg-primary: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --border-color: #e2e8f0;
+            --nav-height: 80px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 30px rgba(196, 30, 58, 0.12), 0 2px 6px rgba(26,26,46,0.04);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+            
+            /* Radius */
+            --radius: 14px;
+            --radius-sm: 10px;
+            --radius-xs: 7px;
+            
+            /* Premium Background Gradients */
+            --bg-gradient-main: linear-gradient(135deg, #fef2f2 0%, #ffffff 50%, #fafafa 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient-main);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(211,47,47,0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139,0,0,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, rgba(16,185,129,0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ═════════ NAVIGATION - SMART DONOR THEME ═════════ */
+        .navbar,
+        .site-nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--nav-height);
+            background: linear-gradient(135deg, #c41e3a, #9b1829);
+            backdrop-filter: blur(20px);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 99999;
+            box-shadow: 0 4px 20px rgba(196, 30, 58, 0.25);
+            transition: box-shadow 0.3s;
+        }
+
+        .site-nav.scrolled {
+            box-shadow: 0 8px 35px rgba(196, 30, 58, 0.38);
+        }
+
+        /* ═════════ SMART DONOR GIVING TREE LOGO - TRANSPARENT BACKGROUND ═════════ */
+        .nav-brand {
+            display: flex; align-items: center; gap: 0.85rem;
+            cursor: default;
+            pointer-events: none;
+            flex-shrink: 0;
+            position: relative;
+        }
+        
+        .nav-brand-logo {
+            width: 150px; 
+            height: 150px;
+            border-radius: 0;
+            background: transparent !important;
+            background-color: transparent !important;
+            background-image: none !important;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.3s ease;
+            overflow: visible;
+            border: none !important;
+            outline: none !important;
+            position: relative;
+            padding: 0 !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+        }
+        
+        .nav-brand-logo img {
+            width: 140px; 
+            height: 140px;
+            object-fit: contain;
+            object-position: center;
+            transition: transform 0.3s ease;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: none !important;
+            outline: none !important;
+            /* Force complete transparency for PNG with alpha channel */
+            background: transparent !important;
+            background-color: transparent !important;
+            background-image: none !important;
+            mix-blend-mode: normal !important;
+            filter: none !important;
+            opacity: 1 !important;
+            display: block !important;
+        }
+        
+        /* Override ANY inherited backgrounds - comprehensive fix */
+        .nav-brand-logo,
+        .nav-brand-logo::before,
+        .nav-brand-logo::after,
+        .nav-brand-logo *,
+        .nav-brand-logo *::before,
+        .nav-brand-logo *::after,
+        .nav-brand-logo img {
+            background: none !important;
+            background-color: transparent !important;
+            background-image: none !important;
+            box-shadow: none !important;
+        }
+        
+        .nav-brand-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 900; 
+            font-size: 1.45rem; 
+            letter-spacing: -0.025em;
+            color: white;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+            display: flex;
+            align-items: baseline;
+            gap: 0.08em;
+        }
+        
+        .nav-brand-text .brand-smart {
+            color: white;
+            font-weight: 900;
+        }
+        
+        .nav-brand-text .brand-donor {
+            color: rgba(255,255,255,0.94);
+            font-weight: 800;
+        }
+
+        .nav-menu { display: flex; align-items: center; gap: 6px; list-style: none; }
+
+        .nav-item { position: relative; }
+
+        .nav-link {
+            display: flex; align-items: center; gap: 0.4rem;
+            padding: 0.6rem 1.1rem; 
+            font-size: 0.94rem; font-weight: 700;
+            color: rgba(255,255,255,0.96);
+            text-decoration: none;
+            border-radius: var(--radius-xs);
+            transition: all 0.25s;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+        }
+
+        .nav-link:hover { 
+            color: white;
+            background: rgba(255,255,255,0.18); 
+            transform: translateY(-2px);
+        }
+        .nav-link.active { 
+            color: white;
+            background: rgba(255,255,255,0.22);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15); 
+        }
+        .nav-link svg { width: 16px; height: 16px; opacity: 0.8; }
+        .dropdown-arrow { font-size: 0.65rem; opacity: 0.7; }
+
+        /* Dropdown */
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 12px); left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            min-width: 260px;
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 0;
+            box-shadow: var(--shadow-lg);
+            border: 1.5px solid #f1e8e8;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+            pointer-events: none;
+        }
+
+        .dropdown-menu.show {
+            opacity: 1; visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .dropdown-menu::before {
+            content: '';
+            position: absolute; top: -8px; left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 16px; height: 16px;
+            background: #ffffff;
+            border-left: 1.5px solid #f1e8e8;
+            border-top: 1.5px solid #f1e8e8;
+        }
+
+        .dropdown-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 0.7rem 1.3rem;
+            color: #4a4a5e;
+            text-decoration: none;
+            font-weight: 650; font-size: 0.9rem;
+            border-radius: var(--radius-xs);
+            transition: all 0.25s;
+        }
+
+        .dropdown-item:hover {
+            background: #fef5f5;
+            color: #c41e3a;
+            transform: translateX(4px);
+        }
+        .dropdown-item svg { width: 19px; height: 19px; stroke-width: 2; flex-shrink: 0; }
+
+        /* Profile dropdown - Smart Donor Style */
+        .nav-profile-wrap { position: relative; margin-left: 16px; cursor: pointer; }
+        .nav-profile-btn {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.45rem 0.8rem; border-radius: 50px;
+            border: 2px solid rgba(255,255,255,0.38);
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            cursor: pointer; transition: all 0.25s;
+            color: white;
+        }
+        .nav-profile-btn:hover {
+            border-color: rgba(255,255,255,0.65);
+            background: rgba(255,255,255,0.2);
+        }
+        .nav-profile-btn svg { width: 19px; height: 19px; color: white; }
+        .avatar {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.5);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        .nav-profile-btn:hover .avatar { transform: scale(1.05); }
+
+        .profile-dropdown {
+            right: 0 !important; left: auto !important;
+            transform: translateY(-10px) !important;
+            width: 290px; 
+            background: #ffffff;
+            border: 1.5px solid #f1e8e8; 
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg); 
+            padding: 0; 
+            overflow: hidden;
+        }
+        .profile-dropdown.show { 
+            opacity: 1; visibility: visible; 
+            transform: translateY(0) !important; 
+            pointer-events: auto; 
+        }
+        .profile-dropdown::before { display: none; }
+
+        .profile-header {
+            background: linear-gradient(135deg, #c41e3a, #9b1829);
+            padding: 1.3rem 1.3rem 1rem; 
+            display: flex; align-items: center; gap: 0.9rem;
+            border-bottom: 2.5px solid #fef5f5;
+            border-radius: var(--radius) var(--radius) 0 0;
+            position: relative; overflow: hidden;
+        }
+        .profile-header::before {
+            content: ''; position: absolute; top: -50%; right: -30%;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+        }
+        .profile-avatar-lg {
+            width: 48px; height: 48px; border-radius: 50%;
+            background: rgba(255,255,255,0.24); backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 900; font-size: 1.1rem; color: #fff; 
+            flex-shrink: 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+            position: relative; z-index: 1;
+        }
+        .profile-name { 
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 900; 
+            font-size: 1.02rem; 
+            color: white; 
+            line-height: 1.2;
+            position: relative; z-index: 1; 
+        }
+        .profile-email { 
+            font-size: 0.78rem; 
+            color: rgba(255,255,255,0.84); 
+            position: relative; z-index: 1; 
+            text-transform: capitalize; 
+            font-weight: 600; 
+            letter-spacing: 0.04em;
+        }
+
+        .profile-info-list { padding: 0.7rem 0; background: #ffffff; }
+        .profile-info-item {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            padding: 0.7rem 1.3rem; gap: 0.7rem;
+            font-size: 0.9rem; 
+            color: #4a4a5e;
+            border-left: 3px solid transparent; 
+            transition: all 0.25s;
+        }
+        .profile-info-item:hover { 
+            background: #fef5f5; 
+            border-left-color: #c41e3a; 
+            color: #c41e3a; 
+        }
+        .dropdown-label { font-size: 0.82rem; color: #5a5a6e; flex-shrink: 0; font-weight: 700; }
+        .dropdown-value {
+            font-size: 0.9rem; font-weight: 650; color: #4a4a5e;
+            text-align: right; word-break: break-word;
+        }
+        .info-icon {
+            display: none;
+        }
+
+        .dropdown-footer { border-top: 1.5px solid #f1e8e8; padding: 0.7rem; }
+        .logout-btn {
+            display: flex; align-items: center; gap: 0.55rem;
+            padding: 0.7rem 1.3rem; 
+            border-radius: var(--radius-xs);
+            font-size: 0.9rem; font-weight: 700;
+            color: rgba(220,38,38,0.8); 
+            text-decoration: none; 
+            transition: all 0.25s;
+            width: 100%;
+            margin: 0;
+        }
+        .logout-btn:hover { 
+            color: #dc2626; 
+            background: rgba(220,38,38,0.05); 
+        }
+        .logout-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+        /* Mobile nav */
+        .nav-hamburger {
+            display: none; 
+            background: none;
+            border: 2.5px solid rgba(255,255,255,0.38);
+            border-radius: var(--radius-xs); 
+            padding: 0.5rem;
+            cursor: pointer; 
+            color: white; 
+            transition: all 0.25s; 
+            flex-shrink: 0;
+        }
+        .nav-hamburger:hover { 
+            color: white; 
+            border-color: rgba(255,255,255,0.65); 
+            background: rgba(255,255,255,0.12); 
+        }
+        .nav-hamburger svg { width: 22px; height: 22px; }
+
+        /* ═════════ MAIN CONTENT ═════════ */
+        .main-wrapper { 
+            margin-top: var(--nav-height); 
+            min-height: 100vh; 
+            background: transparent;
+            position: relative;
+        }
+
+        /* ═════════ HERO SECTION ═════════ */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 560px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .hero-bg-image {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://qc4n.bigmodel.cn/imagek9rk_searched_original.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1809243425&Signature=2vrK2lcLygANsUuYgsHei4wXqro=');
+            background-size: cover;
+            background-position: center 40%;
+            filter: saturate(1.1) brightness(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                var(--deep-red-transparent) 0%,
+                var(--deep-red-overlay) 40%,
+                rgba(139, 0, 0, 0.7) 70%,
+                rgba(165, 42, 42, 0.75) 100%
+            );
+            mix-blend-mode: multiply;
+        }
+
+        .hero-gradient-layer {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.3) 0%,
+                rgba(0, 0, 0, 0.1) 50%,
+                rgba(0, 0, 0, 0.4) 100%
+            );
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(211, 47, 47, 0.25), transparent 70%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -15%;
+            left: -5%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(211, 47, 47, 0.18), transparent 70%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            padding: 4rem 4.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50px;
+            padding: 12px 24px;
+            margin-bottom: 2rem;
+            color: white;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            width: fit-content;
+            animation: fadeInDown 0.8s ease-out;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .hero-badge svg { 
+            width: 18px; 
+            height: 18px;
+            color: var(--vibrant-red);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-title .highlight {
+            color: var(--vibrant-red);
+            text-shadow: 0 4px 24px rgba(211, 47, 47, 0.6);
+            display: inline-block;
+            position: relative;
+        }
+
+        .hero-title .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--vibrant-red);
+            border-radius: 2px;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.92);
+            max-width: 650px;
+            line-height: 1.7;
+            margin: 0 0 3rem 0;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+        }
+
+        .hero-stats-row {
+            display: flex;
+            gap: 0;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(24px);
+            border-radius: 20px;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: fit-content;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .hero-stat-item {
+            text-align: center;
+            padding: 22px 48px;
+            position: relative;
+            min-width: 160px;
+        }
+
+        .hero-stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .hero-stat-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+        }
+
+        .hero-stat-label {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+        }
+
+        /* ═════════ DASHBOARD CONTAINER ═════════ */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 56px 32px 6rem;
+            position: relative;
+        }
+
+        /* Status Section */
+        .status-section {
+            margin-bottom: 48px;
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-35px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .status-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+            border-radius: 22px;
+            padding: 36px 40px;
+            border: 2px solid rgba(226,232,240,0.8);
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+
+        .status-card::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 350px; height: 350px;
+            background: radial-gradient(circle at top right, currentColor, transparent 70%);
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .status-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 38px rgba(0,0,0,0.1), 0 18px 46px rgba(0,0,0,0.06);
+            border-color: transparent;
+        }
+
+        .status-card.verified {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-color: rgba(16,185,129,0.3);
+        }
+        .status-card.verified::after { color: #10b981; }
+
+        .status-card.pending {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-color: rgba(245,158,11,0.3);
+        }
+        .status-card.pending::after { color: #f59e0b; }
+
+        .status-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 6px; height: 100%;
+        }
+
+        .status-card.verified::before { background: linear-gradient(180deg, #10b981, #059669); }
+        .status-card.pending::before { background: linear-gradient(180deg, #f59e0b, #d97706); }
+
+        .status-icon-large {
+            width: 76px; height: 76px;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            position: relative; z-index: 1;
+        }
+
+        .status-card.verified .status-icon-large {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 10px 28px rgba(16,185,129,0.4);
+        }
+
+        .status-card.pending .status-icon-large {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 10px 28px rgba(245,158,11,0.4);
+        }
+
+        .status-icon-large svg {
+            width: 38px; height: 38px; color: white; stroke-width: 2.5; fill: none;
+        }
+
+        .status-content { flex: 1; position: relative; z-index: 1; }
+        .status-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem; font-weight: 700;
+            margin-bottom: 10px; color: var(--text-primary);
+        }
+        .status-card.verified .status-title { color: #065f46; }
+        .status-card.pending .status-title { color: #92400e; }
+
+        .status-description {
+            font-size: 0.97rem; line-height: 1.65; color: var(--text-secondary);
+            max-width: 680px;
+        }
+
+        .status-badge-inline {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 24px; border-radius: 50px;
+            font-weight: 700; font-size: 0.88rem;
+            margin-left: auto; flex-shrink: 0;
+            position: relative; z-index: 1;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+        }
+
+        .status-card.verified .status-badge-inline { background: white; color: #059669; }
+        .status-card.pending .status-badge-inline { background: white; color: #d97706; }
+
+        /* Statistics Grid */
+        .stats-grid-section { margin-bottom: 56px; }
+
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1rem; font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 32px;
+            display: flex; align-items: center; gap: 16px;
+        }
+
+        .section-heading::after {
+            content: ''; flex: 1; height: 3px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+            border-radius: 2px;
+        }
+
+        .stats-grid-modern {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px;
+        }
+
+        .stat-card-premium {
+            background: linear-gradient(145deg, #ffffff 0%, #fafbff 50%, #f8fafc 100%);
+            border-radius: 22px;
+            padding: 34px 28px;
+            border: 1px solid rgba(226,232,240,0.8);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06), 0 8px 28px rgba(0,0,0,0.04);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            animation: fadeInScale 0.6s ease-out both;
+        }
+
+        .stat-card-premium:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card-premium:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card-premium:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card-premium:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95) translateY(18px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .stat-card-premium::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 5px;
+        }
+
+        .stat-card-premium:nth-child(1)::before { background: linear-gradient(90deg, var(--vibrant-red), #ef4444); }
+        .stat-card-premium:nth-child(2)::before { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+        .stat-card-premium:nth-child(3)::before { background: linear-gradient(90deg, #059669, #10b981); }
+        .stat-card-premium:nth-child(4)::before { background: linear-gradient(90deg, #d97706, #f59e0b); }
+
+        .stat-card-premium::after {
+            content: '';
+            position: absolute;
+            bottom: -50%; right: -50%;
+            width: 220px; height: 220px;
+            background: radial-gradient(circle, currentColor, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .stat-card-premium:nth-child(1)::after { color: var(--vibrant-red); }
+        .stat-card-premium:nth-child(2)::after { color: #2563eb; }
+        .stat-card-premium:nth-child(3)::after { color: #059669; }
+        .stat-card-premium:nth-child(4)::after { color: #d97706; }
+
+        .stat-card-premium:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 48px rgba(0,0,0,0.13), 0 26px 56px rgba(0,0,0,0.08);
+            border-color: transparent;
+        }
+
+        .stat-card-premium:hover::after { opacity: 0.1; }
+
+        .stat-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .stat-icon-circle {
+            width: 62px; height: 62px; border-radius: 17px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+        }
+
+        .stat-icon-circle::before {
+            content: ''; position: absolute; inset: 0;
+            border-radius: 17px; opacity: 0.15; background: currentColor;
+        }
+
+        .stat-card-premium:nth-child(1) .stat-icon-circle { background: linear-gradient(135deg, #fef2f2, #fee2e2); color: var(--vibrant-red); }
+        .stat-card-premium:nth-child(2) .stat-icon-circle { background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #2563eb; }
+        .stat-card-premium:nth-child(3) .stat-icon-circle { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; }
+        .stat-card-premium:nth-child(4) .stat-icon-circle { background: linear-gradient(135deg, #fffbeb, #fef3c7); color: #d97706; }
+
+        .stat-icon-circle svg { width: 29px; height: 29px; stroke-width: 2; position: relative; z-index: 1; }
+
+        .stat-trend {
+            display: flex; align-items: center; gap: 4px;
+            padding: 7px 14px; border-radius: 50px;
+            font-size: 0.79rem; font-weight: 700;
+        }
+
+        .stat-trend.up { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; }
+        .stat-trend.down { background: linear-gradient(135deg, #fef2f2, #fee2e2); color: var(--vibrant-red); }
+
+        .stat-value-large {
+            font-family: 'Inter', sans-serif;
+            font-size: 3.2rem; font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1; margin-bottom: 10px;
+            letter-spacing: -0.03em;
+        }
+
+        .stat-label-modern {
+            font-size: 0.89rem; color: var(--text-muted);
+            font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.07em; line-height: 1.4;
+        }
+
+        .stat-footer-note {
+            margin-top: 18px; padding-top: 18px;
+            border-top: 1px solid rgba(226,232,240,0.6);
+            font-size: 0.84rem; color: var(--text-muted);
+            display: flex; align-items: center; gap: 9px;
+        }
+
+        .stat-footer-note svg { width: 17px; height: 17px; stroke-width: 2; opacity: 0.6; }
+
+        /* Action Cards */
+        .actions-section { margin-bottom: 56px; }
+
+        .actions-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+        }
+
+        .action-card {
+            background: linear-gradient(145deg, #ffffff 0%, #fafbff 100%);
+            border-radius: 26px;
+            border: 1px solid rgba(226,232,240,0.8);
+            overflow: none; text-decoration: none; display: block;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06), 0 8px 28px rgba(0,0,0,0.04);
+            transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+            animation: fadeInScale 0.7s ease-out both;
+        }
+
+        .action-card:nth-child(1) { animation-delay: 0.3s; }
+        .action-card:nth-child(2) { animation-delay: 0.4s; }
+        .action-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .action-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.2), 0 34px 68px rgba(0,0,0,0.12);
+            border-color: transparent;
+        }
+
+        .action-image {
+            height: 240px; position: relative; overflow: none;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border-radius: 26px 26px 0 0;
+        }
+
+        .action-image img {
+            width: 100%; height: 100%; object-fit: cover; object-position: center;
+            border-radius: 26px 26px 0 0;
+            transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        .action-card:hover .action-image img { transform: scale(1.07); }
+
+        .image-gradient {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 72%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.38) 55%, transparent 100%);
+            border-radius: 0 0 0 0;
+        }
+
+        .image-badge {
+            position: absolute; bottom: -30px; left: 30px;
+            width: 66px; height: 66px; border-radius: 19px;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 3; box-shadow: 0 12px 34px rgba(0,0,0,0.38);
+            border: 4px solid white; transition: transform 0.3s ease;
+        }
+
+        .action-card:hover .image-badge { transform: scale(1.1) rotate(-5deg); }
+
+        .action-card:nth-child(1) .image-badge { background: linear-gradient(135deg, var(--vibrant-red), var(--accent-dark)); color: white; }
+        .action-card:nth-child(2) .image-badge { background: linear-gradient(135deg, var(--vibrant-red), #991b1b); color: white; }
+        .action-card:nth-child(3) .image-badge { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; }
+
+        .image-badge svg { width: 31px; height: 31px; stroke-width: 2.5; fill: none; }
+
+        .action-body { 
+            padding: 44px 30px 36px; 
+            background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+            border-radius: 0 0 26px 26px;
+        }
+        .action-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 14px; line-height: 1.3;
+        }
+        .action-desc {
+            font-size: 0.94rem; color: var(--text-muted);
+            line-height: 1.7; margin-bottom: 26px;
+        }
+
+        .action-btn {
+            display: inline-flex; align-items: center; gap: 11px;
+            padding: 15px 30px; border-radius: 13px;
+            font-weight: 700; font-size: 0.91rem;
+            transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.05em;
+        }
+
+        .action-card:nth-child(1) .action-btn { background: linear-gradient(135deg, var(--vibrant-red), var(--accent-dark)); color: white; }
+        .action-card:nth-child(2) .action-btn { background: linear-gradient(135deg, var(--vibrant-red), #991b1b); color: white; }
+        .action-card:nth-child(3) .action-btn { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; }
+
+        .action-btn:hover { transform: translateX(7px); box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+        .action-btn svg { width: 19px; height: 19px; transition: transform 0.3s ease; }
+        .action-btn:hover svg { transform: translateX(4px); }
+
+        /* Impact Banner */
+        .impact-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            border-radius: 26px; padding: 58px 48px; margin-bottom: 56px;
+            position: relative; overflow: hidden;
+            box-shadow: 0 22px 56px rgba(15,23,42,0.35);
+        }
+
+        .impact-banner::before {
+            content: ''; position: absolute; top: -100px; right: -100px;
+            width: 550px; height: 550px;
+            background: radial-gradient(circle, rgba(211,47,47,0.2), transparent 70%);
+        }
+
+        .impact-banner::after {
+            content: ''; position: absolute; bottom: -90px; left: -90px;
+            width: 450px; height: 450px;
+            background: radial-gradient(circle, rgba(59,130,246,0.16), transparent 70%);
+        }
+
+        .impact-header {
+            text-align: center; margin-bottom: 46px; position: relative; z-index: 1;
+        }
+
+        .impact-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem; font-weight: 800; color: white;
+            margin-bottom: 14px;
+        }
+
+        .impact-subtitle {
+            font-size: 1.13rem; color: rgba(255,255,255,0.72); max-width: 680px; margin: 0 auto;
+        }
+
+        .impact-stats-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
+            position: relative; z-index: 1;
+        }
+
+        .impact-stat-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 20px; padding: 32px 26px; text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .impact-stat-card:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.1));
+            transform: translateY(-7px);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.35);
+        }
+
+        .impact-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 3rem; font-weight: 800; color: white;
+            line-height: 1; margin-bottom: 10px;
+        }
+
+        .impact-label {
+            font-size: 0.89rem; color: rgba(255,255,255,0.64);
+            font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em;
+        }
+
+        /* Blood Type Guide */
+        .info-section { margin-bottom: 56px; }
+
+        .blood-type-guide {
+            background: linear-gradient(145deg, #ffffff 0%, #fafbff 100%);
+            border-radius: 26px;
+            border: 1px solid rgba(226,232,240,0.8);
+            overflow: none; 
+            box-shadow: 0 4px 22px rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.04);
+        }
+
+        .guide-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 32px 36px; border-bottom: 1px solid rgba(226,232,240,0.6);
+            display: flex; align-items: center; gap: 20px;
+        }
+
+        .guide-icon {
+            width: 58px; height: 58px; border-radius: 16px;
+            background: linear-gradient(135deg, var(--vibrant-red), var(--accent-dark));
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 24px rgba(211,47,47,0.35);
+        }
+
+        .guide-icon svg { width: 29px; height: 29px; color: white; stroke-width: 2.5; fill: none; }
+
+        .guide-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem; font-weight: 700; color: var(--text-primary);
+        }
+
+        .blood-types-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+        }
+
+        .blood-type-card {
+            padding: 32px 24px; text-align: center;
+            border-right: 1px solid rgba(226,232,240,0.6);
+            border-bottom: 1px solid rgba(226,232,240,0.6);
+            transition: all 0.3s ease;
+            position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+        }
+
+        .blood-type-card:last-child { border-right: none; }
+        .blood-type-card:nth-last-child(-n+4) { border-bottom: none; }
+
+        .blood-type-card:hover {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            transform: scale(1.03);
+            box-shadow: inset 0 0 0 2px rgba(211,47,47,0.2);
+        }
+
+        .type-symbol {
+            width: 72px; height: 72px; margin: 0 auto 18px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.7rem; font-weight: 800;
+            color: white; box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+        }
+
+        .blood-type-card:nth-child(1) .type-symbol { background: linear-gradient(135deg, var(--vibrant-red), var(--accent-dark)); }
+        .blood-type-card:nth-child(2) .type-symbol { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .blood-type-card:nth-child(3) .type-symbol { background: linear-gradient(135deg, #059669, #047857); }
+        .blood-type-card:nth-child(4) .type-symbol { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+        .blood-type-card:nth-child(5) .type-symbol { background: linear-gradient(135deg, #ea580c, #c2410c); }
+        .blood-type-card:nth-child(6) .type-symbol { background: linear-gradient(135deg, #0891b2, #0e7490); }
+        .blood-type-card:nth-child(7) .type-symbol { background: linear-gradient(135deg, #be185d, #9d174d); }
+        .blood-type-card:nth-child(8) .type-symbol { background: linear-gradient(135deg, #475569, #334155); }
+
+        .type-name {
+            font-weight: 700; font-size: 1.15rem; color: var(--text-primary); margin-bottom: 7px;
+        }
+
+        .type-rarity {
+            font-size: 0.84rem; color: var(--text-muted); font-weight: 600;
+        }
+
+        .type-demand {
+            display: inline-block; margin-top: 12px;
+            padding: 6px 16px; border-radius: 50px;
+            font-size: 0.77rem; font-weight: 700; text-transform: uppercase;
+        }
+
+        .demand-high { background: linear-gradient(135deg, #fef2f2, #fee2e2); color: var(--vibrant-red); }
+        .demand-medium { background: linear-gradient(135deg, #fffbeb, #fef3c7); color: #d97706; }
+        .demand-universal { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; }
+
+        /* Process Section */
+        .process-section {
+            background: linear-gradient(145deg, #ffffff 0%, #fafbff 100%);
+            border-radius: 26px;
+            border: 1px solid rgba(226,232,240,0.8);
+            overflow: none; 
+            box-shadow: 0 4px 22px rgba(0,0,0,0.06), 0 8px 32px rgba(0,0,0,0.04);
+            margin-bottom: 56px;
+        }
+
+        .process-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 32px 36px; border-bottom: 1px solid rgba(226,232,240,0.6);
+            display: flex; align-items: center; gap: 20px;
+        }
+
+        .process-icon {
+            width: 58px; height: 58px; border-radius: 16px;
+            background: linear-gradient(135deg, var(--info), #1d4ed8);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 24px rgba(37,99,235,0.35);
+        }
+
+        .process-icon svg { width: 29px; height: 29px; color: white; stroke-width: 2.5; fill: none; }
+
+        .process-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem; font-weight: 700; color: var(--text-primary);
+        }
+
+        .steps-timeline {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+            padding: 44px 36px; position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+        }
+
+        .step-item {
+            text-align: center; padding: 0 22px; position: relative;
+        }
+
+        .step-item:not(:last-child)::after {
+            content: ''; position: absolute; top: 38px; right: -22px;
+            width: 44px; height: 3px; background: linear-gradient(90deg, var(--border-color), rgba(226,232,240,0.4));
+        }
+
+        .step-number {
+            width: 76px; height: 76px; margin: 0 auto 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white; font-weight: 800; font-size: 1.6rem;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 28px rgba(15,23,42,0.35);
+            position: relative; z-index: 1;
+        }
+
+        .step-title-text {
+            font-weight: 700; font-size: 1.08rem; color: var(--text-primary); margin-bottom: 12px;
+        }
+
+        .step-desc-text {
+            font-size: 0.89rem; color: var(--text-muted); line-height: 1.65;
+        }
+
+        /* Eligibility Cards */
+        .eligibility-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 56px;
+        }
+
+        .eligibility-card {
+            background: linear-gradient(145deg, #ffffff 0%, #fafbff 100%);
+            border-radius: 22px;
+            border: 1px solid rgba(226,232,240,0.8);
+            padding: 34px 30px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06), 0 8px 28px rgba(0,0,0,0.04);
+            transition: all 0.35s ease;
+        }
+
+        .eligibility-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 44px rgba(0,0,0,0.11), 0 22px 52px rgba(0,0,0,0.07);
+            border-color: transparent;
+        }
+
+        .eligibility-icon {
+            width: 68px; height: 68px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .eligibility-card:nth-child(1) .eligibility-icon {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #2563eb;
+        }
+        .eligibility-card:nth-child(2) .eligibility-icon {
+            background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #db2777;
+        }
+        .eligibility-card:nth-child(3) .eligibility-icon {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #059669;
+        }
+
+        .eligibility-icon svg { width: 32px; height: 32px; stroke-width: 2; }
+
+        .eligibility-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem; font-weight: 700;
+            color: var(--text-primary); margin-bottom: 14px;
+        }
+
+        .eligibility-list {
+            list-style: none; padding: 0;
+        }
+
+        .eligibility-list li {
+            padding: 11px 0;
+            font-size: 0.93rem; color: var(--text-secondary);
+            display: flex; align-items: flex-start; gap: 11px;
+            border-bottom: 1px solid rgba(226,232,240,0.5);
+        }
+
+        .eligibility-list li:last-child { border-bottom: none; }
+
+        .eligibility-list li svg {
+            width: 19px; height: 19px; stroke-width: 3; flex-shrink: 0;
+            margin-top: 2px; color: var(--success);
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: linear-gradient(135deg, var(--vibrant-red) 0%, var(--accent-dark) 100%);
+            border-radius: 26px; padding: 60px 48px;
+            text-align: center; position: relative; overflow: hidden;
+            box-shadow: 0 22px 56px rgba(211,47,47,0.35);
+            margin-bottom: 56px;
+        }
+
+        .quote-section::before {
+            content: '"'; position: absolute; top: -35px; left: 55px;
+            font-size: 280px; font-family: 'Playfair Display', serif;
+            color: rgba(255,255,255,0.08); line-height: 1;
+        }
+
+        .quote-section::after {
+            content: ''; position: absolute; bottom: -55%; right: -22%;
+            width: 450px; height: 450px;
+            background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%);
+        }
+
+        .quote-text-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.95rem; font-weight: 700; color: white;
+            line-height: 1.5; margin: 0 0 18px 0; position: relative; z-index: 1;
+        }
+
+        .quote-author {
+            font-size: 0.97rem; color: rgba(255,255,255,0.75);
+            font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+            position: relative; z-index: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .stats-grid-modern { grid-template-columns: repeat(2, 1fr); }
+            .impact-stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .blood-types-grid { grid-template-columns: repeat(4, 1fr); }
+            .steps-timeline { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+            .step-item:not(:last-child)::after { display: none; }
+        }
+
+        @media (max-width: 1024px) {
+            .actions-grid { grid-template-columns: 1fr; }
+            .eligibility-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 3rem; }
+        }
+
+        /* Smart Donor Navbar Mobile Styles */
+        @media (max-width: 768px) {
+            :root { --nav-height: auto; }
+            .site-nav { 
+                height: auto; 
+                min-height: 72px; 
+                flex-wrap: wrap; 
+                padding: 14px 18px; 
+                gap: 10px; 
+            }
+            .nav-menu { 
+                width: 100%; 
+                justify-content: flex-start; 
+                overflow-x: auto; 
+                padding-bottom: 6px; 
+            }
+            .nav-menu::-webkit-scrollbar { display: none; }
+            
+            .nav-brand-logo { width: 80px; height: 80px; }
+            .nav-brand-logo img { width: 78px; height: 78px; }
+            .nav-brand-text { font-size: 1.28rem; }
+            
+            .nav-hamburger {
+                display: flex; 
+            }
+            
+            .hero-section { height: auto; min-height: 520px; }
+            .hero-content { padding: 3.5rem 2rem; }
+            .hero-title { font-size: 2.3rem; }
+            .hero-stats-row { flex-wrap: wrap; }
+            .hero-stat-item { padding: 18px 36px; }
+            
+            .stats-grid-modern { grid-template-columns: 1fr 1fr; gap: 18px; }
+            .impact-stats-grid { grid-template-columns: 1fr 1fr; }
+            .blood-types-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-timeline { grid-template-columns: 1fr; padding: 32px 24px; }
+            
+            .status-card { flex-direction: column; text-align: center; padding: 28px; }
+            .status-badge-inline { margin: 18px auto 0; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid-modern { grid-template-columns: 1fr; }
+            .impact-stats-grid { grid-template-columns: 1fr; }
+            .blood-types-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 1.85rem; }
+            .hero-stat-number { font-size: 1.8rem; }
+            .stat-value-large { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR - SMART DONOR THEME -->
+<nav class="navbar site-nav" id="siteNav">
+    <!-- SMART DONOR GIVING TREE LOGO - TRANSPARENT BACKGROUND -->
+    <div class="nav-brand">
+        <div class="nav-brand-logo">
+            <img src="https://z-cdn-media.chatglm.cn/files/1e657a9b-d83b-4cb4-b797-ecf3986a7bac.png?auth_key=1877275059-b6b7bc018c164013a16932838510050e-0-ee8e3d2bbf95af73871a6fa9bc95766b" alt="Smart Donor - Giving Tree Logo" title="Smart Donor - Save Lives">
+        </div>
+        <span class="nav-brand-text">
+            <span class="brand-smart">Smart</span><span class="brand-donor">Donor</span>
+        </span>
+    </div>
+
+    <ul class="nav-menu" id="navLinks">
+        <li class="nav-item">
+            <a href="{% url 'hospital_dashboard' %}" class="nav-link active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                Home
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="toggleDropdown(event, this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Requests
+                <span class="dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="{% url 'hospital_blood_request_history' %}#completed-section" class="dropdown-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                    All Requests
+                </a></li>
+            </ul>
+        </li>
+
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="toggleDropdown(event, this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Patient
+                <span class="dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+               <li>
+    <a href="{% url 'add_patient' %}" class="dropdown-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+            <circle cx="8.5" cy="7" r="4"/>
+            <line x1="20" y1="8" x2="20" y2="14"/>
+            <line x1="23" y1="11" x2="17" y2="11"/>
+        </svg>
+
+        Add Patient
+    </a>
+</li>
+                <li><a href="{% url 'hospital_patient_list' %}" class="dropdown-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Patient Records
+                </a></li>
+            </ul>
+        </li>
+
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="toggleDropdown(event, this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Appointments
+                <span class="dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="{% url 'hospital_appointment_history' %}" class="dropdown-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    All Appointments
+                </a></li>
+            </ul>
+        </li>
+
+        <li class="nav-item nav-profile-wrap" onclick="toggleDropdown(event, this)">
+            <button class="nav-profile-btn">
+                <img src="https://ui-avatars.com/api/?name={{ hospital.hospital_name|urlencode }}&background=D32F2F&color=fff&size=128&bold=true"
+                     alt="{{ hospital.hospital_name }}" class="avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profile
+            </button>
+            <ul class="dropdown-menu profile-dropdown">
+                <div class="profile-header">
+                    <div class="profile-avatar-lg">{{ hospital.hospital_name|make_list|first|upper }}</div>
+                    <div>
+                        <div class="profile-name">{{ hospital.hospital_name }}</div>
+                        <div class="profile-email">Hospital Partner</div>
+                    </div>
+                </div>
+                <div class="profile-info-list">
+                    <div class="profile-info-item">
+                        <span class="dropdown-label">Username</span>
+                        <span class="dropdown-value">{{ hospital.hospital_name }}</span>
+                    </div>
+                    <div class="profile-info-item">
+                        <span class="dropdown-label">Email</span>
+                        <span class="dropdown-value">{{ hospital.email|default:"—" }}</span>
+                    </div>
+                    <div class="profile-info-item">
+                        <span class="dropdown-label">Phone</span>
+                        <span class="dropdown-value">{{ hospital.phone|default:"—" }}</span>
+                    </div>
+                    <div class="profile-info-item">
+                        <span class="dropdown-label">Status</span>
+                        <span class="dropdown-value">{% if hospital.is_verified %}✓ Verified{% else %}○ Pending{% endif %}</span>
+                    </div>
+                </div>
+                <div class="dropdown-footer">
+                    <a href="{% url 'logout' %}" class="logout-btn" onclick="event.stopPropagation();">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Logout
+                    </a>
+                </div>
+            </ul>
+        </li>
+
+        <!-- Mobile Hamburger Menu -->
+        <button class="nav-hamburger" id="navToggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+    </ul>
+</nav>
+
+<!-- MAIN WRAPPER -->
+<div class="main-wrapper">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <!-- Hospital Image (VISIBLE THROUGH TRANSPARENT OVERLAY!) -->
+        <div class="hero-bg-image"></div>
+        
+        <!-- Transparent Deep Red Overlay - You can see the image! -->
+        <div class="hero-overlay"></div>
+        
+        <!-- Dark gradient layer for depth -->
+        <div class="hero-gradient-layer"></div>
+        
+        <!-- Hero Content - Premium Positioning & Styling -->
+        <div class="hero-content">
+            
+            <!-- Professional Badge -->
+            <div class="hero-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                Hospital Command Center
+            </div>
+            
+            <!-- VIBRANT CRIMSON TITLE -->
+            <h1 class="hero-title">
+                Welcome, <span class="highlight">{{ hospital.hospital_name }}</span> 🏥
+            </h1>
+            
+            <!-- Refined Subtitle -->
+            <p class="hero-subtitle">
+                Manage blood requests with precision, track donations in real-time, and save lives through our world-class healthcare platform.
+            </p>
+            
+            <!-- Premium Stats Row -->
+            <div class="hero-stats-row">
+                <div class="hero-stat-item">
+                    <div class="hero-stat-number">{{ pending_count|default:"0" }}</div>
+                    <div class="hero-stat-label">Pending</div>
+                </div>
+                <div class="hero-stat-item">
+                    <div class="hero-stat-number">{{ accepted_count|default:"0" }}</div>
+                    <div class="hero-stat-label">Accepted</div>
+                </div>
+                <div class="hero-stat-item">
+                    <div class="hero-stat-number">{{ completed_count|default:"0" }}</div>
+                    <div class="hero-stat-label">Completed</div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- DASHBOARD CONTENT -->
+    <div class="dashboard-container">
+
+        {% if messages %}
+        <div class="messages-container" style="margin-bottom: 32px;">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}" style="padding: 18px 28px; border-radius: 14px; margin-bottom: 14px; font-weight: 600; font-size: 0.94rem; display: flex; align-items: center; gap: 14px; border-left: 5px solid; background: linear-gradient(135deg, #ffffff, #fafbff);">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Verification Status Card -->
+        <div class="status-section">
+            {% if hospital.is_verified %}
+            <div class="status-card verified">
+                <div class="status-icon-large">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div class="status-content">
+                    <h2 class="status-title">✓ Verified Healthcare Partner</h2>
+                    <p class="status-description">Your institution is fully accredited and trusted by our extensive donor network across Europe. You have access to all premium features including emergency protocols, priority matching, and advanced analytics.</p>
+                </div>
+                <div class="status-badge-inline">
+                    ✓ Accredited
+                </div>
+            </div>
+            {% else %}
+            <div class="status-card pending">
+                <div class="status-icon-large">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <div class="status-content">
+                    <h2 class="status-title">○ Verification Underway</h2>
+                    <p class="status-description">Your application is currently being reviewed by our medical compliance team. This process typically takes 2-3 business days. Once approved, you'll unlock full platform capabilities.</p>
+                </div>
+                <div class="status-badge-inline">
+                    ○ In Review
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Statistics Grid -->
+        <div class="stats-grid-section">
+            <h2 class="section-heading">Performance Dashboard</h2>
+            <div class="stats-grid-modern">
+                
+                <div class="stat-card-premium">
+                    <div class="stat-header">
+                        <div class="stat-icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div class="stat-trend up">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="12" height="12"><polyline points="18 15 12 9 6 15"/></svg>
+                            Active
+                        </div>
+                    </div>
+                    <div class="stat-value-large">{{ pending_count|default:"0" }}</div>
+                    <div class="stat-label-modern">Pending Requests</div>
+                    <div class="stat-footer-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12"/></svg>
+                        Awaiting donor response
+                    </div>
+                </div>
+
+                <div class="stat-card-premium">
+                    <div class="stat-header">
+                        <div class="stat-icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                        </div>
+                        <div class="stat-trend up">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="12" height="12"><polyline points="18 15 12 9 6 15"/></svg>
+                            Matched
+                        </div>
+                    </div>
+                    <div class="stat-value-large">{{ accepted_count|default:"0" }}</div>
+                    <div class="stat-label-modern">Accepted by Donors</div>
+                    <div class="stat-footer-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Successfully paired
+                    </div>
+                </div>
+
+                <div class="stat-card-premium">
+                    <div class="stat-header">
+                        <div class="stat-icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="stat-trend up">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="12" height="12"><polyline points="18 15 12 9 6 15"/></svg>
+                            Success
+                        </div>
+                    </div>
+                    <div class="stat-value-large">{{ completed_count|default:"0" }}</div>
+                    <div class="stat-label-modern">Completed Transfusions</div>
+                    <div class="stat-footer-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+                        Lives saved through your efforts
+                    </div>
+                </div>
+
+                <div class="stat-card-premium">
+                    <div class="stat-header">
+                        <div class="stat-icon-circle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                        </div>
+                        <div class="stat-trend up">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="12" height="12"><polyline points="18 15 12 9 6 15"/></svg>
+                            Total
+                        </div>
+                    </div>
+                    <div class="stat-value-large">{{ donation_history|length }}</div>
+                    <div class="stat-label-modern">Total Donations Received</div>
+                    <div class="stat-footer-note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                        Units of life-saving blood
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Quick Action Cards -->
+        <div class="actions-section">
+            <h2 class="section-heading">Quick Actions</h2>
+            <div class="actions-grid">
+                
+                <a href="{% url 'create_blood_request' %}" class="action-card">
+                    <div class="action-image">
+                        <img src="https://qc4n.bigmodel.cn/imageEzTX_searched_original.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1809243299&Signature=zA8xKw9%2F05d4MOE%2FOwX%2FiPHb77k%3D"
+                             alt="Professional Medical Team" loading="lazy">
+                        <div class="image-gradient"></div>
+                        <div class="image-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </div>
+                    </div>
+                    <div class="action-body">
+                        <h3 class="action-title">Create Blood Request</h3>
+                        <p class="action-desc">Submit a new blood request with comprehensive patient details, blood group specifications, and urgency classification for instant donor matching.</p>
+                        <div class="action-btn">
+                            Create New Request
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="{% url 'create_blood_request' %}" class="action-card">
+                    <div class="action-image">
+                        <img src="https://qc4n.bigmodel.cn/imageLbkb_searched_original.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1809243381&Signature=hjeAu%2BO3RJgBHIUC%2Fx6cUl45v04%3D"
+                             alt="Advanced ICU Critical Care" loading="lazy">
+                        <div class="image-gradient"></div>
+                        <div class="image-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                        </div>
+                    </div>
+                    <div class="action-body">
+                        <h3 class="action-title">🚨 Emergency Protocol</h3>
+                        <p class="action-desc">Activate emergency blood release protocol for critical life-threatening situations requiring immediate intervention and expedited donor response.</p>
+                        <div class="action-btn">
+                            Activate Emergency Mode
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="{% url 'hospital_blood_request_history' %}" class="action-card">
+                    <div class="action-image">
+                        <img src="https://qc4n.bigmodel.cn/imagep110_searched_original.png?UCloudPublicKey=TOKEN_3f4277c6-f8d6-41a9-968b-dbfa0994d483&Expires=1809243331&Signature=nJwqAf4bvXXW0SLUfSLVoXLJ9a8%3D"
+                             alt="Modern Blood Donation Center" loading="lazy">
+                        <div class="image-gradient"></div>
+                        <div class="image-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                        </div>
+                    </div>
+                    <div class="action-body">
+                        <h3 class="action-title">Request Management</h3>
+                        <p class="action-desc">Monitor all active blood requests in real-time dashboard, track donor responses, manage completions, and optimize your blood supply chain operations.</p>
+                        <div class="action-btn">
+                            View All Requests
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Impact Statistics Banner -->
+        <div class="impact-banner">
+            <div class="impact-header">
+                <h2 class="impact-title">The Power of Blood Donation</h2>
+                <p class="impact-subtitle">Based on data from leading European blood services (NHS UK, EFS France, DKMS Germany)</p>
+            </div>
+            <div class="impact-stats-grid">
+                <div class="impact-stat-card">
+                    <div class="impact-number">3</div>
+                    <div class="impact-label">Lives Saved Per Donation</div>
+                </div>
+                <div class="impact-stat-card">
+                    <div class="impact-number">5,000+</div>
+                    <div class="impact-label">Daily Donations Needed </div>
+                </div>
+                <div class="impact-stat-card">
+                    <div class="impact-number">143K</div>
+                    <div class="impact-label">New Donors Needed Yearly</div>
+                </div>
+                <div class="impact-stat-card">
+                    <div class="impact-number">365</div>
+                    <div class="impact-label">Days of Service Annually</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blood Type Compatibility Guide -->
+        <div class="info-section">
+            <h2 class="section-heading">Blood Type Compatibility Guide</h2>
+            <div class="blood-type-guide">
+                <div class="guide-header">
+                    <div class="guide-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>
+                    </div>
+                    <h3 class="guide-title">Understanding Blood Groups & Demand Levels</h3>
+                </div>
+                <div class="blood-types-grid">
+                    
+                    <div class="blood-type-card">
+                        <div class="type-symbol">A+</div>
+                        <div class="type-name">A Positive</div>
+                        <div class="type-rarity">Common (~35%)</div>
+                        <div class="type-demand demand-high">High Demand</div>
+                    </div>
+
+                    <div class="blood-type-card">
+                        <div class="type-symbol">A-</div>
+                        <div class="type-name">A Negative</div>
+                        <div class="type-rarity">Rare (~9%)</div>
+                        <div class="type-demand demand-high">Critical Need</div>
+                    </div>
+
+                    <div class="blood-type-card">
+                        <div class="type-symbol">B+</div>
+                        <div class="type-name">B Positive</div>
+                        <div class="type-rarity">Moderate (~8%)</div>
+                        <div class="type-demand demand-medium">Medium Demand</div>
+                    </div>
+
+                    <div class="blood-type-card">
+                        <div class="type-symbol">B-</div>
+                        <div class="type-name">B Negative</div>
+                        <div class="type-rarity">Very Rare (~2%)</div>
+                        <div class="type-demand demand-high">Urgent Need</div>
+                    </div>
+
+                    <div class="blood-type-card">
+                        <div class="type-symbol">AB+</div>
+                        <div class="type-name">AB Positive</div>
+                        <div class="type-rarity">Rare (~4%)</div>
+                        <div class="type-demand demand-universal">Universal Recipient</div>
+                    </div>
+
+                    <div class="blood-type-card">
+                        <div class="type-symbol">AB-</div>
+                        <div class="type-name">AB Negative</div>
+                        <div class="type-rarity">Extremely Rare (~1%)</div>
+                        <div class="type-demand demand-high">Rare & Precious</div>
+                    </div>
+
+                    <div class="blood-type-card">
+                        <div class="type-symbol">O+</div>
+                        <div class="type-name">O Positive</div>
+                        <div class="type-rarity">Most Common (~37%)</div>
+                        <div class="type-demand demand-high">Highest Demand</div>
+                    </div>
+
+                    <div class="blood-type-card">
+                        <div class="type-symbol">O-</div>
+                        <div class="type-name">O Negative</div>
+                        <div class="type-rarity">Rare (~7%)</div>
+                        <div class="type-demand demand-universal">Universal Donor ⭐</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Process Workflow -->
+        <div class="process-section">
+            <div class="process-header">
+                <div class="process-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </div>
+                <h3 class="process-title">How Our Blood Request System Works</h3>
+            </div>
+            <div class="steps-timeline">
+                
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-title-text">Create Request</div>
+                    <div class="step-desc-text">Submit detailed patient information including blood type, urgency level, units required, and clinical diagnosis for precise matching.</div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-title-text">AI-Powered Matching</div>
+                    <div class="step-desc-text">Our intelligent system instantly matches compatible donors based on blood group, location availability, and donation history within seconds.</div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-title-text">Donor Confirmation</div>
+                    <div class="step-desc-text">Matched donors receive notifications and confirm their availability. You get real-time updates on acceptance status and estimated arrival time.</div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-title-text">Life-Saving Completion</div>
+                    <div class="step-desc-text">Donor arrives at your facility, completes safe donation procedure, and you mark the request complete. A life is saved through your coordination!</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Eligibility Requirements -->
+        <div class="info-section">
+            <h2 class="section-heading">Donor Eligibility Standards</h2>
+            <div class="eligibility-grid">
+                
+                <div class="eligibility-card">
+                    <div class="eligibility-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <h3 class="eligibility-title">Basic Requirements</h3>
+                    <ul class="eligibility-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Age between 18-70 years (EU standard)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Minimum weight of 50kg (110 lbs)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Good general health condition
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Valid identification document
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="eligibility-card">
+                    <div class="eligibility-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <h3 class="eligibility-title">Health Screening</h3>
+                    <ul class="eligibility-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Hemoglobin level check (≥12.5g/dL women, ≥13.5g/dL men)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Blood pressure within normal range
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            No infectious diseases or recent infections
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Medical history questionnaire review
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="eligibility-card">
+                    <div class="eligibility-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="eligibility-title">Temporary Deferrals</h3>
+                    <ul class="eligibility-list">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Recent tattoos/piercings (2-month wait)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Recent surgeries or dental procedures
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Travel to certain regions (varies by country)
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                            Pregnancy or recent childbirth (6 months)
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Quote Section -->
+        <div class="quote-section">
+            <p class="quote-text-main">"Every fulfilled blood request represents a second chance at life — a gift that cannot be manufactured, only generously given."</p>
+            <p class="quote-author">— SmartDonor Foundation | Inspired by European Blood Services</p>
+        </div>
+
+    </div><!-- END DASHBOARD -->
+
+</div><!-- END MAIN WRAPPER -->
+
+<!-- JavaScript -->
+<script>
+(function() {
+    // Navbar scroll effect
+    const nav = document.getElementById('siteNav');
+    if (nav) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 8) { 
+                nav.classList.add('scrolled'); 
+            } else { 
+                nav.classList.remove('scrolled'); 
+            }
+        }, { passive: true });
+    }
+
+    // Dropdown Toggle
+    window.toggleDropdown = function(event, element) {
+        event.preventDefault(); event.stopPropagation();
+        const parent = element.closest('.nav-item');
+        const menu = parent.querySelector('.dropdown-menu');
+        if (!menu) return;
+        
+        document.querySelectorAll('.dropdown-menu.show').forEach(m => { if (m !== menu) m.classList.remove('show'); });
+        menu.classList.toggle('show');
+    };
+
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.nav-item')) {
+            document.querySelectorAll('.dropdown-menu.show').forEach(m => m.classList.remove('show'));
+        }
+    });
+
+    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+        menu.addEventListener('click', e => e.stopPropagation());
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', e => {
+            const targetId = anchor.getAttribute('href');
+            if (targetId && targetId !== '#') {
+                e.preventDefault();
+                const target = document.querySelector(targetId);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Parallax effect on hero
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const heroBg = document.querySelector('.hero-bg-image');
+        if (heroBg && scrolled < 700) {
+            heroBg.style.transform = `translateY(${scrolled * 0.4}px)`;
+        }
+    });
+})();
+</script>
+
+</body>
+</html>

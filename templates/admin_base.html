@@ -1,0 +1,804 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Portal | Smart Donor{% endblock %}</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    {% block extra_css %}{% endblock %}
+    
+    <style>
+        /* ══════════════════════════════════════════════════════════════════ */
+        /* 🎨 GLOBAL RESET & SMART DONOR THEME VARIABLES                      */
+        /* ══════════════════════════════════════════════════════════════════ */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Smart Donor Theme Colors */
+            --gbf-primary: #c41e3a;
+            --gbf-dark: #9b1829;
+            --gbf-darker: #7a1220;
+            --gbf-light: #fef5f5;
+            --gbf-cream: #fef7f9;
+            
+            /* Original Variables */
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #dc2626;
+            --accent-dark: #b91c1c;
+            --vibrant-red: #D32F2F;
+            --deep-red-transparent: rgba(139, 0, 0, 0.75);
+            --success: #059669;
+            --warning: #d97706;
+            --info: #2563eb;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --bg-primary: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --border-color: #e2e8f0;
+            --nav-height: 80px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 30px rgba(196, 30, 58, 0.12), 0 2px 6px rgba(26,26,46,0.04);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1);
+            
+            /* Radius */
+            --radius: 14px;
+            --radius-sm: 10px;
+            --radius-xs: 7px;
+            
+            /* Premium Background Gradients */
+            --bg-gradient-main: linear-gradient(135deg, #fef2f2 0%, #ffffff 50%, #fafafa 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient-main);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(211,47,47,0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139,0,0,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, rgba(16,185,129,0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ═════════ NAVIGATION - SMART DONOR THEME ═════════ */
+        .navbar,
+        .site-nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--nav-height);
+            background: linear-gradient(135deg, #c41e3a, #9b1829);
+            backdrop-filter: blur(20px);
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 99999;
+            box-shadow: 0 4px 20px rgba(196, 30, 58, 0.25);
+            transition: box-shadow 0.3s;
+        }
+
+        .site-nav.scrolled {
+            box-shadow: 0 8px 35px rgba(196, 30, 58, 0.38);
+        }
+
+        /* ═════════ SMART DONOR GIVING TREE LOGO ═════════ */
+        .nav-brand { 
+            display: flex; align-items: center; gap: 0.85rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+        
+        .nav-brand-logo {
+            width: 150px; 
+            height: 150px;
+            border-radius: 0;
+            background: transparent !important;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.3s ease;
+            overflow: visible;
+            border: none !important;
+            outline: none !important;
+            position: relative;
+            padding: 0 !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+        }
+        
+        .nav-brand-logo img {
+            width: 140px; 
+            height: 140px;
+            object-fit: contain;
+            object-position: center;
+            transition: transform 0.3s ease;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: none !important;
+            outline: none !important;
+            background: transparent !important;
+            mix-blend-mode: normal !important;
+            filter: none !important;
+            opacity: 1 !important;
+            display: block !important;
+        }
+
+        /* Force transparency fix */
+        .nav-brand-logo, .nav-brand-logo::before, .nav-brand-logo::after, 
+        .nav-brand-logo *, .nav-brand-logo *::before, .nav-brand-logo *::after,
+        .nav-brand-logo img {
+            background: none !important;
+            background-color: transparent !important;
+            background-image: none !important;
+            box-shadow: none !important;
+        }
+        
+        .nav-brand-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 900; 
+            font-size: 1.45rem; 
+            letter-spacing: -0.025em;
+            color: white;
+            line-height: 1.1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+            display: flex;
+            align-items: baseline;
+            gap: 0.08em;
+        }
+        
+        .nav-brand-text .brand-smart { color: white; font-weight: 900; }
+        .nav-brand-text .brand-donor { color: rgba(255,255,255,0.94); font-weight: 800; }
+
+        .nav-menu { display: flex; align-items: center; gap: 6px; list-style: none; }
+
+        .nav-item { position: relative; }
+
+        .nav-link {
+            display: flex; align-items: center; gap: 0.4rem;
+            padding: 0.6rem 1.1rem; 
+            font-size: 0.94rem; font-weight: 700;
+            color: rgba(255,255,255,0.96);
+            text-decoration: none;
+            border-radius: var(--radius-xs);
+            transition: all 0.25s;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+        }
+
+        .nav-link:hover { 
+            color: white;
+            background: rgba(255,255,255,0.18); 
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.active { 
+            color: white;
+            background: rgba(255,255,255,0.22);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15); 
+        }
+        
+        .nav-link svg { width: 16px; height: 16px; opacity: 0.8; }
+        .dropdown-arrow { font-size: 0.65rem; opacity: 0.7; }
+
+        /* Badge Styles */
+        .nav-badge {
+            background: rgba(255,255,255,0.25); 
+            padding: 3px 10px; 
+            border-radius: 12px; 
+            font-size: 11px; 
+            font-weight: 800;
+            margin-left: 6px;
+        }
+        
+        .nav-badge.urgent {
+            background: #ffeb3b; /* Yellow for visibility on red */
+            color: #b91c1c;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-link.pulsing {
+            animation: pulseBadge 2s infinite;
+        }
+
+        @keyframes pulseBadge {
+            0% { box-shadow: 0 0 0 0 rgba(255, 235, 59, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(255, 235, 59, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 235, 59, 0); }
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 12px); left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            min-width: 260px;
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 0;
+            box-shadow: var(--shadow-lg);
+            border: 1.5px solid #f1e8e8;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+            pointer-events: none;
+        }
+
+        .dropdown-menu.show {
+            opacity: 1; visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .dropdown-menu::before {
+            content: '';
+            position: absolute; top: -8px; left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 16px; height: 16px;
+            background: #ffffff;
+            border-left: 1.5px solid #f1e8e8;
+            border-top: 1.5px solid #f1e8e8;
+        }
+
+        .dropdown-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 0.7rem 1.3rem;
+            color: #4a4a5e;
+            text-decoration: none;
+            font-weight: 650; font-size: 0.9rem;
+            border-radius: var(--radius-xs);
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background: #fef5f5;
+            color: #c41e3a;
+            transform: translateX(4px);
+        }
+        .dropdown-item svg { width: 19px; height: 19px; stroke-width: 2; flex-shrink: 0; }
+
+        /* Profile dropdown - Smart Donor Style */
+        .nav-profile-wrap { position: relative; margin-left: 16px; cursor: pointer; }
+        .nav-profile-btn {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.45rem 0.8rem; border-radius: 50px;
+            border: 2px solid rgba(255,255,255,0.38);
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            cursor: pointer; transition: all 0.25s;
+            color: white;
+        }
+        .nav-profile-btn:hover {
+            border-color: rgba(255,255,255,0.65);
+            background: rgba(255,255,255,0.2);
+        }
+        .nav-profile-btn svg { width: 19px; height: 19px; color: white; }
+        .avatar {
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.5);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        .nav-profile-btn:hover .avatar { transform: scale(1.05); }
+
+        .profile-dropdown {
+            right: 0 !important; left: auto !important;
+            transform: translateY(-10px) !important;
+            width: 290px; 
+            background: #ffffff;
+            border: 1.5px solid #f1e8e8; 
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg); 
+            padding: 0; 
+            overflow: hidden;
+        }
+        .profile-dropdown.show { 
+            opacity: 1; visibility: visible; 
+            transform: translateY(0) !important; 
+            pointer-events: auto; 
+        }
+        .profile-dropdown::before { display: none; }
+
+        .profile-header {
+            background: linear-gradient(135deg, #c41e3a, #9b1829);
+            padding: 1.3rem 1.3rem 1rem; 
+            display: flex; align-items: center; gap: 0.9rem;
+            border-bottom: 2.5px solid #fef5f5;
+            border-radius: var(--radius) var(--radius) 0 0;
+            position: relative; overflow: hidden;
+        }
+        .profile-header::before {
+            content: ''; position: absolute; top: -50%; right: -30%;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15), transparent);
+        }
+        .profile-avatar-lg {
+            width: 48px; height: 48px; border-radius: 50%;
+            background: rgba(255,255,255,0.24); backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 900; font-size: 1.1rem; color: #fff; 
+            flex-shrink: 0;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+            position: relative; z-index: 1;
+        }
+        .profile-name { 
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 900; 
+            font-size: 1.02rem; 
+            color: white; 
+            line-height: 1.2;
+            position: relative; z-index: 1; 
+        }
+        .profile-email { 
+            font-size: 0.78rem; 
+            color: rgba(255,255,255,0.84); 
+            position: relative; z-index: 1; 
+            text-transform: capitalize; 
+            font-weight: 600; 
+            letter-spacing: 0.04em;
+        }
+
+        .profile-info-list { padding: 0.7rem 0; background: #ffffff; }
+        .profile-info-item {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            padding: 0.7rem 1.3rem; gap: 0.7rem;
+            font-size: 0.9rem; 
+            color: #4a4a5e;
+            border-left: 3px solid transparent; 
+            transition: all 0.25s;
+        }
+        .profile-info-item:hover { 
+            background: #fef5f5; 
+            border-left-color: #c41e3a; 
+            color: #c41e3a; 
+        }
+        .dropdown-label { font-size: 0.82rem; color: #5a5a6e; flex-shrink: 0; font-weight: 700; }
+        .dropdown-value {
+            font-size: 0.9rem; font-weight: 650; color: #4a4a5e;
+            text-align: right; word-break: break-word;
+        }
+        .info-icon { display: none; }
+
+        .dropdown-footer { border-top: 1.5px solid #f1e8e8; padding: 0.7rem; }
+        .logout-btn {
+            display: flex; align-items: center; gap: 0.55rem;
+            padding: 0.7rem 1.3rem; 
+            border-radius: var(--radius-xs);
+            font-size: 0.9rem; font-weight: 700;
+            color: rgba(220,38,38,0.8); 
+            text-decoration: none; 
+            transition: all 0.25s;
+            width: 100%;
+            margin: 0;
+        }
+        .logout-btn:hover { 
+            color: #dc2626; 
+            background: rgba(220,38,38,0.05); 
+        }
+        .logout-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+        /* Mobile nav */
+        .nav-hamburger {
+            display: none; 
+            background: none;
+            border: 2.5px solid rgba(255,255,255,0.38);
+            border-radius: var(--radius-xs); 
+            padding: 0.5rem;
+            cursor: pointer; 
+            color: white; 
+            transition: all 0.25s; 
+            flex-shrink: 0;
+        }
+        .nav-hamburger:hover { 
+            color: white; 
+            border-color: rgba(255,255,255,0.65); 
+            background: rgba(255,255,255,0.12); 
+        }
+        .nav-hamburger svg { width: 22px; height: 22px; }
+
+        /* ═════════ MAIN CONTENT WRAPPER ═════════ */
+        .main-wrapper { 
+            margin-top: var(--nav-height); 
+            min-height: 100vh; 
+            background: transparent;
+            position: relative;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ═════════ MODALS (Themed) ═════════ */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 100000;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        
+        .modal-card {
+            background: white;
+            width: 90%; max-width: 500px;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid #fee2e2;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-card { transform: translateY(0); }
+        
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .modal-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800; font-size: 1.5rem; color: var(--gbf-primary);
+        }
+        .close-modal { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #94a3b8; }
+        .close-modal:hover { color: var(--gbf-primary); }
+
+        /* Form Elements */
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
+        .form-control {
+            width: 100%; padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0; border-radius: var(--radius-xs);
+            font-family: 'Inter', sans-serif; font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .form-control:focus { outline: none; border-color: var(--gbf-primary); box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.1); }
+        
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 0.75rem 1.5rem; border-radius: var(--radius-xs);
+            font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+            border: none; cursor: pointer; transition: all 0.2s;
+            width: 100%;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #c41e3a, #9b1829);
+            color: white;
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(196, 30, 58, 0.4); }
+
+
+        /* ═════════ RESPONSIVE DESIGN FOR NAVBAR ═════════ */
+        @media (max-width: 768px) {
+            :root { --nav-height: auto; }
+            .site-nav { 
+                height: auto; 
+                min-height: 72px; 
+                flex-wrap: wrap; 
+                padding: 14px 18px; 
+                gap: 10px; 
+            }
+            .nav-menu { 
+                width: 100%; 
+                justify-content: flex-start; 
+                overflow-x: auto; 
+                padding-bottom: 6px; 
+                display: none; /* Hide on mobile initially */
+            }
+            .nav-menu.active { display: flex; }
+            
+            .nav-brand-logo { width: 80px; height: 80px; }
+            .nav-brand-logo img { width: 78px; height: 78px; }
+            .nav-brand-text { font-size: 1.28rem; }
+            
+            .nav-hamburger { display: flex; }
+            .dropdown-menu {
+                position: static;
+                transform: none;
+                box-shadow: none;
+                border: none;
+                padding-left: 1rem;
+                display: none;
+            }
+            .dropdown-menu.show { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═════════ NAVBAR - SMART DONOR THEME (ADMIN VERSION) ═════════ -->
+<nav class="navbar site-nav" id="siteNav">
+    <a href="{% url 'admin_dashboard' %}" class="nav-brand">
+        <!-- Giving Tree Logo -->
+        <div class="nav-brand-logo">
+            <img src="https://z-cdn-media.chatglm.cn/files/1e657a9b-d83b-4cb4-b797-ecf3986a7bac.png?auth_key=1877275059-b6b7bc018c164013a16932838510050e-0-ee8e3d2bbf95af73871a6fa9bc95766b" alt="Smart Donor - Giving Tree Logo" title="Smart Donor - Save Lives">
+        </div>
+        <span class="nav-brand-text">
+            <span class="brand-smart">Smart</span><span class="brand-donor">Donor</span>
+        </span>
+    </a>
+
+    <ul class="nav-menu" id="navLinks">
+
+        <!-- HOSPITALS DROPDOWN -->
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="toggleDropdown(event, this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Hospitals
+                <span class="dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="{% url 'manage_hospitals' %}" class="dropdown-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                    Manage Hospitals
+                </a></li>
+                <li><a href="#" onclick="showModal('addHospital'); return false;" class="dropdown-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Hospital
+                </a></li>
+            </ul>
+        </li>
+
+        <!-- DONORS DROPDOWN -->
+        <li class="nav-item">
+            <a href="#" class="nav-link" onclick="toggleDropdown(event, this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                Donors
+                <span class="dropdown-arrow">▼</span>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a href="{% url 'manage_donors' %}" class="dropdown-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    Manage Donors
+                </a></li>
+                <li><a href="#" onclick="showModal('addDonor'); return false;" class="dropdown-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Donor
+                </a></li>
+            </ul>
+        </li>
+
+        <!-- REQUESTS -->
+        <li class="nav-item">
+            <a href="#requests-section" onclick="scrollToSection('requests'); return false;" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Requests
+                <span class="nav-badge">{{ total_requests|default:12 }}</span>
+            </a>
+        </li>
+
+
+        <!-- PROFILE SECTION (ADMIN) -->
+        <li class="nav-item nav-profile-wrap" onclick="toggleDropdown(event, this)">
+            <button class="nav-profile-btn">
+                <!-- Using generic avatar if user image not available -->
+                <img src="https://ui-avatars.com/api/?name={{ request.user.username|urlencode }}&background=D32F2F&color=fff&size=128&bold=true"
+                     alt="{{ request.user.username }}" class="avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profile
+            </button>
+            <ul class="dropdown-menu profile-dropdown">
+                <div class="profile-header">
+                    <div class="profile-avatar-lg">{{ request.user.username|make_list|first|upper }}</div>
+                    <div>
+                        <div class="profile-name">{{ request.user.username }}</div>
+                        <div class="profile-email">Administrator</div>
+                    </div>
+                </div>
+                <div class="profile-info-list">
+                    <div class="profile-info-item">
+                        <span class="dropdown-label">Role</span>
+                        <span class="dropdown-value">Super Admin</span>
+                    </div>
+                    <div class="profile-info-item">
+                        <span class="dropdown-label">Status</span>
+                        <span class="dropdown-value" style="color: var(--success)">● Active</span>
+                    </div>
+                </div>
+                <div class="dropdown-footer">
+                    <a href="{% url 'logout' %}" class="logout-btn" onclick="event.stopPropagation();">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Logout
+                    </a>
+                </div>
+            </ul>
+        </li>
+
+        <!-- MOBILE HAMBURGER MENU -->
+        <button class="nav-hamburger" id="navToggle" aria-label="Toggle menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+    </ul>
+</nav>
+
+<!-- ═════════ MAIN CONTENT AREA ═════════ -->
+<div class="main-wrapper">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- ═════════ MODALS (Add Hospital / Add Donor) ═════════ -->
+<div id="addHospital" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 class="modal-title">Add New Hospital</h3>
+            <button class="close-modal" onclick="closeModal('addHospital')">&times;</button>
+        </div>
+        <form onsubmit="handleFormSubmit(event, 'Hospital')">
+            <div class="form-group">
+                <label>Hospital Name</label>
+                <input type="text" class="form-control" placeholder="e.g. City General Hospital" required>
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" class="form-control" placeholder="e.g. New York, NY" required>
+            </div>
+            <div class="form-group">
+                <label>Contact Email</label>
+                <input type="email" class="form-control" placeholder="contact@hospital.com" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Register Hospital</button>
+        </form>
+    </div>
+</div>
+
+<div id="addDonor" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 class="modal-title">Register New Donor</h3>
+            <button class="close-modal" onclick="closeModal('addDonor')">&times;</button>
+        </div>
+        <form onsubmit="handleFormSubmit(event, 'Donor')">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Blood Group</label>
+                <select class="form-control">
+                    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                    <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" class="form-control" placeholder="+1 234 567 8900" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Register Donor</button>
+        </form>
+    </div>
+</div>
+
+<!-- ═════════ JAVASCRIPT - NAVBAR INTERACTIVITY ═════════ -->
+<script>
+(function() {
+    // Navbar scroll effect
+    const nav = document.getElementById('siteNav');
+    if (nav) {
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 8) { 
+                nav.classList.add('scrolled'); 
+            } else { 
+                nav.classList.remove('scrolled'); 
+            }
+        }, { passive: true });
+    }
+
+    // Mobile Menu Toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    if(navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+
+    // Dropdown Toggle
+    window.toggleDropdown = function(event, element) {
+        // Prevent closing if clicking inside a profile dropdown that is already open
+        if (element.closest('.profile-dropdown.show')) return;
+
+        event.preventDefault(); 
+        event.stopPropagation();
+        
+        const parent = element.closest('.nav-item');
+        const menu = parent.querySelector('.dropdown-menu');
+        if (!menu) return;
+        
+        // Close other dropdowns
+        document.querySelectorAll('.dropdown-menu.show').forEach(m => { 
+            if (m !== menu) m.classList.remove('show'); 
+        });
+        
+        menu.classList.toggle('show');
+    };
+
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.nav-item')) {
+            document.querySelectorAll('.dropdown-menu.show').forEach(m => m.classList.remove('show'));
+        }
+    });
+
+    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+        menu.addEventListener('click', e => e.stopPropagation());
+    });
+
+    // Modal Functions
+    window.showModal = function(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.add('active');
+    };
+
+    window.closeModal = function(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.remove('active');
+    };
+
+    // Close modal on outside click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+            }
+        });
+    });
+
+    // Smooth scroll
+    window.scrollToSection = function(id) {
+        const section = document.getElementById(id + '-section');
+        if (section) {
+            const headerOffset = 90;
+            const elementPosition = section.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+        }
+    };
+
+    // Form Handling Simulation
+    window.handleFormSubmit = function(e, type) {
+        e.preventDefault();
+        closeModal(type === 'Hospital' ? 'addHospital' : 'addDonor');
+        alert(`Success! New ${type} added.`); // Simple feedback
+        e.target.reset();
+    };
+})();
+</script>
+
+</body>
+</html>

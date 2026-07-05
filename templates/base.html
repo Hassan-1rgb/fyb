@@ -1,0 +1,851 @@
+<!-- base.html - SMART DONOR WITH NEW GIVING TREE LOGO (TRANSPARENT BACKGROUND) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Donor{% endblock %} | Smart Donor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+      /* ==================== GLOBAL SMART DONOR THEME ==================== */
+      :root {
+        --gbf-primary: #c41e3a;
+        --gbf-dark: #9b1829;
+        --gbf-darker: #7a1220;
+        --gbf-light: #fef5f5;
+        --gbf-cream: #fef7f9;
+        --bg: #fef5f5;
+        --bg-raised: #ffffff;
+        --bg-card: #ffffff;
+        --card-border: #f1e8e8;
+        --card-border-hover: #e85a71;
+        --fg: #1a1a2e;
+        --fg-secondary: #4a4a5e;
+        --muted: #5a5a6e;
+        --accent: #c41e3a;
+        --accent-hover: #9b1829;
+        --accent-glow: rgba(196, 30, 58, 0.15);
+        --accent-soft: rgba(196, 30, 58, 0.06);
+        --donor: #d97706;
+        --donor-bg: rgba(217,119,6,0.07);
+        --donor-border: rgba(217,119,6,0.15);
+        --hospital: #0284c7;
+        --hospital-bg: rgba(2,132,199,0.06);
+        --hospital-border: rgba(2,132,199,0.15);
+        --success: #16a34a;
+        --success-bg: rgba(22,163,74,0.06);
+        --success-border: rgba(22,163,74,0.15);
+        --danger: #dc2626;
+        --danger-bg: rgba(220,38,38,0.05);
+        --warning: #d97706;
+        --warning-bg: rgba(217,119,6,0.06);
+        --info: #0284c7;
+        --info-bg: rgba(2,132,199,0.06);
+        --nav-height: 80px;
+        --radius: 14px;
+        --radius-sm: 10px;
+        --radius-xs: 7px;
+        --shadow-sm: 0 1px 2px rgba(26,26,46,0.04);
+        --shadow: 0 1px 3px rgba(26,26,46,0.06), 0 1px 2px rgba(26,26,46,0.04);
+        --shadow-md: 0 4px 12px rgba(196, 30, 58, 0.09), 0 1px 3px rgba(26,26,46,0.04);
+        --shadow-lg: 0 8px 30px rgba(196, 30, 58, 0.12), 0 2px 6px rgba(26,26,46,0.04);
+      }
+      
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0; padding: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      
+      body.no-navbar {
+        padding-top: 0 !important;
+      }
+      body.no-navbar .nav-spacer {
+        display: none !important;
+      }
+      
+      .container { max-width: 1140px; }
+      a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+      a:hover { color: var(--accent-hover); }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Space Grotesk', sans-serif;
+        color: var(--fg);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+
+      /* ═════════ NAVBAR - FIXED VISIBLE WITH GIVING TREE LOGO ═══════════ */
+      .site-nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+        height: var(--nav-height);
+        display: flex; align-items: center;
+        background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+        padding: 0 2rem;
+        transition: box-shadow 0.3s;
+        box-shadow: 0 4px 20px rgba(196, 30, 58, 0.25);
+        border-bottom: none;
+      }
+      
+      .site-nav.scrolled {
+        box-shadow: 0 8px 35px rgba(196, 30, 58, 0.38);
+      }
+      
+      .nav-inner {
+        width: 100%; max-width: 1300px; margin: 0 auto;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      
+      /* ═════════ SMART DONOR GIVING TREE LOGO - TRANSPARENT BACKGROUND ═════════ */
+      .nav-brand {
+        display: flex; align-items: center; gap: 0.85rem;
+        cursor: default;
+        pointer-events: none;
+        flex-shrink: 0;
+        position: relative;
+      }
+      
+      .nav-brand-logo {
+        width: 150px; 
+        height: 150px;
+        border-radius: 0;
+        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        display: flex; align-items: center; justify-content: center;
+        transition: transform 0.3s ease;
+        overflow: visible;
+        border: none !important;
+        outline: none !important;
+        position: relative;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+      }
+      
+      .nav-brand-logo img {
+        width: 140px; 
+        height: 140px;
+        object-fit: contain;
+        object-position: center;
+        transition: transform 0.3s ease;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        outline: none !important;
+        /* Force complete transparency for PNG with alpha channel */
+        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        mix-blend-mode: normal !important;
+        filter: none !important;
+        opacity: 1 !important;
+        display: block !important;
+      }
+      
+      /* Override ANY inherited backgrounds - comprehensive fix */
+      .nav-brand-logo,
+      .nav-brand-logo::before,
+      .nav-brand-logo::after,
+      .nav-brand-logo *,
+      .nav-brand-logo *::before,
+      .nav-brand-logo *::after,
+      .nav-brand-logo img {
+        background: none !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        box-shadow: none !important;
+      }
+      
+      .nav-brand-text {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900; 
+        font-size: 1.45rem; 
+        letter-spacing: -0.025em;
+        color: white;
+        line-height: 1.1;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.18);
+        display: flex;
+        align-items: baseline;
+        gap: 0.08em;
+      }
+      
+      .nav-brand-text .brand-smart {
+        color: white;
+        font-weight: 900;
+      }
+      
+      .nav-brand-text .brand-donor {
+        color: rgba(255,255,255,0.94);
+        font-weight: 800;
+      }
+      
+      .nav-links {
+        display: flex; align-items: center; gap: 0.2rem;
+        list-style: none; margin: 0; padding: 0;
+      }
+      .nav-links a {
+        display: flex; align-items: center; gap: 0.4rem;
+        padding: 0.6rem 1.1rem; border-radius: var(--radius-xs);
+        font-size: 0.94rem; font-weight: 700;
+        color: rgba(255,255,255,0.96);
+        text-decoration: none;
+        transition: all 0.25s;
+        white-space: nowrap;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+      }
+      .nav-links a:hover {
+        color: white;
+        background: rgba(255,255,255,0.18);
+        transform: translateY(-2px);
+      }
+      .nav-links a svg { width: 16px; height: 16px; opacity: 0.8; }
+      .nav-divider {
+        width: 1.5px; height: 26px;
+        background: rgba(255,255,255,0.3);
+        margin: 0 0.4rem; flex-shrink: 0;
+      }
+      
+      /* ═════════ SIGN IN BUTTON ═════════ */
+      .nav-signin,
+      .nav-signin:link,
+      .nav-signin:visited {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.65rem 1.75rem;
+        border-radius: 50px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.94rem;
+        font-weight: 800;
+        color: white;
+        text-decoration: none !important;
+        background: transparent;
+        border: 2.5px solid white;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 999;
+      }
+      .nav-signin svg {
+        width: 17px; height: 17px;
+        stroke: white;
+        stroke-width: 2.5;
+        flex-shrink: 0;
+      }
+      .nav-signin:hover {
+        background: white;
+        color: var(--gbf-primary);
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 10px 32px rgba(0,0,0,0.32);
+        border-color: white;
+      }
+      .nav-signin:hover svg {
+        stroke: var(--gbf-primary);
+      }
+      
+      /* Profile dropdown */
+      .nav-profile-wrap { position: relative; }
+      .nav-profile-btn {
+        display: flex; align-items: center; gap: 0.5rem;
+        padding: 0.45rem 0.8rem; border-radius: 50px;
+        border: 2px solid rgba(255,255,255,0.38);
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(10px);
+        cursor: pointer; transition: all 0.25s;
+        color: white;
+      }
+      .nav-profile-btn:hover {
+        border-color: rgba(255,255,255,0.65);
+        background: rgba(255,255,255,0.2);
+      }
+      .nav-profile-btn svg { width: 19px; height: 19px; color: white; }
+      .nav-profile-dropdown {
+        position: absolute; top: calc(100% + 12px); right: 0;
+        width: 290px; background: var(--bg-card);
+        border: 1.5px solid var(--card-border); border-radius: var(--radius);
+        box-shadow: var(--shadow-lg); padding: 0;
+        opacity: 0; visibility: hidden; transform: translateY(-10px);
+        transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+        pointer-events: none;
+      }
+      .nav-profile-wrap:hover .nav-profile-dropdown {
+        opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+      }
+      .dropdown-header {
+        padding: 1.3rem 1.3rem 1rem; display: flex; align-items: center; gap: 0.9rem;
+        border-bottom: 2.5px solid var(--gbf-light);
+        background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+        border-radius: var(--radius) var(--radius) 0 0;
+      }
+      .dropdown-avatar {
+        width: 48px; height: 48px; border-radius: 50%;
+        background: rgba(255,255,255,0.24); backdrop-filter: blur(10px);
+        display: flex; align-items: center; justify-content: center;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900; font-size: 1.1rem; color: #fff; flex-shrink: 0;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+      }
+      .dropdown-name {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900; font-size: 1.02rem; color: white; line-height: 1.2;
+      }
+      .dropdown-role {
+        font-size: 0.78rem; color: rgba(255,255,255,0.84);
+        text-transform: capitalize; font-weight: 600; letter-spacing: 0.04em;
+      }
+      .dropdown-info { padding: 0.7rem 0; }
+      .dropdown-row {
+        display: flex; justify-content: space-between; align-items: flex-start;
+        padding: 0.7rem 1.3rem; gap: 0.7rem;
+      }
+      .dropdown-label { font-size: 0.82rem; color: var(--muted); flex-shrink: 0; font-weight: 700; }
+      .dropdown-value {
+        font-size: 0.9rem; font-weight: 650; color: var(--fg-secondary);
+        text-align: right; word-break: break-word;
+      }
+      .dropdown-footer { border-top: 1.5px solid var(--card-border); padding: 0.7rem; }
+      .dropdown-logout {
+        display: flex; align-items: center; gap: 0.55rem;
+        padding: 0.7rem 1.3rem; border-radius: var(--radius-xs);
+        font-size: 0.9rem; font-weight: 700;
+        color: rgba(220,38,38,0.8); text-decoration: none; transition: all 0.25s;
+      }
+      .dropdown-logout:hover { color: var(--danger); background: var(--danger-bg); }
+      .dropdown-logout svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+      /* Mobile nav */
+      .nav-hamburger {
+        display: none; background: none;
+        border: 2.5px solid rgba(255,255,255,0.38);
+        border-radius: var(--radius-xs); padding: 0.5rem;
+        cursor: pointer; color: white; transition: all 0.25s; flex-shrink: 0;
+      }
+      .nav-hamburger:hover { color: white; border-color: rgba(255,255,255,0.65); background: rgba(255,255,255,0.12); }
+      .nav-hamburger svg { width: 22px; height: 22px; }
+      .nav-mobile {
+        display: none; position: fixed;
+        top: var(--nav-height); left: 0; right: 0; bottom: 0;
+        background: linear-gradient(180deg, var(--gbf-primary), var(--gbf-darker));
+        z-index: 999; padding: 1.5rem;
+        flex-direction: column; gap: 0.18rem;
+        overflow-y: auto; animation: fadeSlide 0.35s ease;
+      }
+      .nav-mobile.open { display: flex; }
+      @keyframes fadeSlide {
+        from { opacity: 0; transform: translateY(-12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .nav-mobile a {
+        display: flex; align-items: center; gap: 0.75rem;
+        padding: 0.9rem 1.3rem; border-radius: var(--radius-sm);
+        font-size: 1.04rem; font-weight: 650;
+        color: rgba(255,255,255,0.94); text-decoration: none;
+        transition: all 0.28s; text-transform: uppercase; letter-spacing: 0.05em;
+      }
+      .nav-mobile a:hover { background: rgba(255,255,255,0.18); color: white; transform: translateX(6px); }
+      .nav-mobile a svg { width: 19px; height: 19px; opacity: 0.82; }
+      .nav-mobile .nav-signin {
+        margin-top: 1rem; justify-content: center;
+        border-radius: 50px; padding: 1rem 2.2rem;
+        font-size: 1.08rem; font-weight: 900;
+        background: white; color: var(--gbf-primary);
+        border: 3px solid white;
+        box-shadow: 0 5px 24px rgba(0,0,0,0.28);
+        letter-spacing: 0.09em;
+      }
+      .nav-mobile .nav-signin:hover { background: transparent; color: white; transform: scale(1.06); }
+      .nav-mobile-sep { height: 1.5px; background: rgba(255,255,255,0.24); margin: 0.6rem 0; }
+      .nav-mobile-profile {
+        display: flex; align-items: center; gap: 0.9rem;
+        padding: 1.1rem 1.3rem; background: rgba(255,255,255,0.1); border-radius: var(--radius-sm);
+      }
+      .nav-mobile-profile .dropdown-avatar { width: 46px; height: 46px; font-size: 1rem; }
+      .nav-mobile-profile .dropdown-name { font-size: 1.05rem; font-weight: 800; color: white; }
+      .nav-mobile-profile .dropdown-role { font-size: 0.84rem; color: rgba(255,255,255,0.78); }
+      .nav-mobile-info { padding: 0 0.7rem; }
+      .nav-mobile-info .dropdown-row { padding: 0.7rem 1.3rem; }
+      .nav-mobile-logout {
+        display: flex; align-items: center; gap: 0.65rem;
+        padding: 0.8rem 1.3rem; border-radius: var(--radius-sm);
+        font-size: 0.97rem; font-weight: 650; color: #fecaca;
+        text-decoration: none; border: 2.5px solid rgba(220,38,38,0.25);
+        margin: 0.5rem 0.7rem 0; transition: all 0.25s;
+      }
+      .nav-mobile-logout:hover { background: rgba(220,38,38,0.18); color: #ef4444; }
+      .nav-spacer { height: var(--nav-height); flex-shrink: 0; }
+      @media (max-width: 768px) {
+        .nav-links { display: none; }
+        .nav-hamburger { display: flex; }
+        .nav-brand-logo { width: 80px; height: 80px; }
+        .nav-brand-logo img { width: 78px; height: 78px; }
+        .nav-brand-text { font-size: 1.28rem; }
+      }
+
+      /* Shared content typography */
+      .page-wrapper { width: 100%; overflow-x: hidden; }
+
+      .gbf-reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .gbf-reveal.visible { opacity: 1; transform: translateY(0); }
+
+      .gbf-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 5%;
+      }
+      .gbf-row.reverse { direction: rtl; }
+      .gbf-row.reverse > * { direction: ltr; }
+      .gbf-col-text { padding-right: 2rem; }
+      .gbf-row.reverse .gbf-col-text { padding-right: 0; padding-left: 2rem; }
+      .gbf-col-image img {
+        width: 100%; height: auto; border-radius: 16px;
+        box-shadow: 0 10px 35px rgba(196, 30, 58, 0.14);
+      }
+      .gbf-fullwidth { max-width: 1100px; margin: 0 auto; padding: 4rem 5%; }
+
+      .gbf-heading-main {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 3rem; font-weight: 900;
+        color: var(--gbf-primary);
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        line-height: 1.15;
+      }
+      .gbf-heading-section {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.3rem; font-weight: 900;
+        color: var(--gbf-primary);
+        margin-bottom: 1.8rem;
+        line-height: 1.25;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+      }
+      .gbf-heading-subsection {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.95rem; font-weight: 800;
+        color: var(--gbf-primary);
+        margin-top: 3rem; margin-bottom: 1.3rem;
+        line-height: 1.3;
+      }
+      .gbf-paragraph { font-size: 1.15rem; line-height: 1.8; color: var(--fg-secondary); margin-bottom: 1.3rem; }
+      .gbf-paragraph-center { text-align: center; }
+      .gbf-paragraph-large { font-size: 1.3rem; line-height: 1.8; color: var(--fg-secondary); margin-bottom: 2rem; font-weight: 500; }
+
+      .gbf-programs-box { background: var(--gbf-light); padding: 2.5rem; border-radius: 16px; border-left: 5px solid var(--gbf-primary); margin: 3rem 0; }
+      .gbf-programs-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+      .gbf-programs-list li {
+        display: flex; align-items: flex-start; gap: 0.8rem;
+        padding: 0.85rem 0; font-size: 1.15rem;
+        color: var(--gbf-primary); font-weight: 600;
+        font-family: 'Space Grotesk', sans-serif;
+        text-transform: uppercase; letter-spacing: 0.03em;
+      }
+      .gbf-programs-list li svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; }
+
+      .gbf-infobox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin: 2.5rem 0; }
+      .gbf-infobox {
+        display: flex; flex-direction: column; align-items: center; text-align: center;
+        padding: 2rem 1.5rem; background: var(--gbf-cream);
+        border-radius: 14px; transition: all 0.3s ease;
+      }
+      .gbf-infobox:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(196, 30, 58, 0.16); }
+      .gbf-infobox-icon { width: 60px; height: 60px; margin-bottom: 1rem; color: var(--gbf-primary); }
+      .gbf-infobox-icon svg { width: 100%; height: 100%; }
+      .gbf-infobox-text { font-size: 1.08rem; line-height: 1.65; color: var(--fg-secondary); }
+
+      .gbf-steps-box { background: var(--gbf-cream); padding: 2rem 2.2rem; border-radius: 16px; margin: 2rem 0; border: 2px dashed rgba(196, 30, 58, 0.18); }
+      .gbf-step-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0; }
+      .gbf-step-icon { flex-shrink: 0; width: 40px; height: 40px; color: var(--gbf-primary); }
+      .gbf-step-text { font-size: 1.15rem; font-weight: 600; color: var(--fg); line-height: 1.65; }
+
+      .gbf-quote-box {
+        background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+        color: white; padding: 3rem 4rem; border-radius: 24px;
+        text-align: center; margin: 4rem auto;
+        max-width: 1000px;
+        box-shadow: 0 15px 50px rgba(196, 30, 58, 0.34);
+      }
+      .gbf-quote-box p {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2rem; line-height: 1.35;
+        font-weight: 800; margin: 0; text-transform: uppercase;
+      }
+
+      .gbf-btn {
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        padding: 0.95rem 2.4rem; background: var(--gbf-primary);
+        color: white; font-family: 'Space Grotesk', sans-serif;
+        font-weight: 800; font-size: 1.05rem; border: none;
+        border-radius: 50px; cursor: pointer; text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(196, 30, 58, 0.34);
+        text-transform: uppercase; letter-spacing: 0.04em; margin-top: 1rem;
+      }
+      .gbf-btn:hover { background: var(--gbf-dark); transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 30px rgba(196, 30, 58, 0.44); color: white; }
+
+      .gbf-btn-white {
+        display: inline-flex; align-items: center; gap: 0.9rem;
+        padding: 1.2rem 3rem; background: white;
+        color: var(--gbf-primary); font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900; font-size: 1.15rem; border: none;
+        border-radius: 50px; cursor: pointer; text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 7px 28px rgba(0,0,0,0.16);
+        text-transform: uppercase; letter-spacing: 0.04em;
+      }
+      .gbf-btn-white:hover { background: var(--gbf-light); transform: translateY(-3px) scale(1.03); box-shadow: 0 11px 40px rgba(0,0,0,0.24); }
+
+      .gbf-cta-full { background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark)); padding: 5rem 5%; text-align: center; margin-top: 5rem; }
+      .gbf-cta-content { max-width: 850px; margin: 0 auto; }
+      .gbf-cta-heading {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2.2rem, 4vw, 3.2rem);
+        font-weight: 900; color: white;
+        margin-bottom: 1.2rem; text-transform: uppercase;
+      }
+      .gbf-cta-text { font-size: 1.25rem; color: rgba(255,255,255,0.96); line-height: 1.8; margin-bottom: 2.2rem; }
+
+      .gbf-benefits-list { list-style: none; padding: 0; margin: 1.5rem 0; }
+      .gbf-benefits-list li {
+        display: flex; align-items: flex-start; gap: 0.8rem;
+        padding: 1rem 1.3rem; background: var(--gbf-light);
+        border-radius: 10px; margin-bottom: 0.9rem;
+        font-size: 1.08rem; line-height: 1.65; color: var(--fg-secondary);
+        border-left: 3px solid var(--gbf-primary);
+      }
+
+      .gbf-examples-box { background: var(--gbf-cream); padding: 1.8rem; border-radius: 14px; margin: 1.8rem 0; border: 2px dashed rgba(196, 30, 58, 0.18); }
+      .gbf-examples-box ul { margin: 1rem 0 0 1.5rem; padding-left: 1.5rem; }
+      .gbf-examples-box ul li { font-size: 1.08rem; line-height: 1.75; color: var(--fg-secondary); margin-bottom: 0.8rem; }
+
+      .gbf-full-img { width: 100%; max-width: 550px; margin: 3rem auto; display: block; border-radius: 16px; box-shadow: 0 10px 35px rgba(196, 30, 58, 0.14); }
+
+      @media (max-width: 992px) {
+        .gbf-row { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 5%; }
+        .gbf-row.reverse { direction: ltr; }
+        .gbf-row.reverse > * { direction: ltr; }
+        .gbf-col-text { padding-right: 0; }
+        .gbf-row.reverse .gbf-col-text { padding-left: 0; }
+        .gbf-infobox-grid { grid-template-columns: repeat(2, 1fr); }
+        .gbf-heading-main { font-size: 2.4rem; }
+        .gbf-heading-section { font-size: 1.95rem; }
+        .gbf-heading-subsection { font-size: 1.65rem; }
+      }
+      @media (max-width: 576px) {
+        .gbf-row { padding: 2.5rem 5%; }
+        .gbf-fullwidth, .gbf-full-img { max-width: 100%; }
+        .gbf-infobox-grid { grid-template-columns: 1fr; }
+        .gbf-cta-full { padding: 3.5rem 5%; }
+        .gbf-heading-main { font-size: 2rem; }
+        .gbf-heading-section { font-size: 1.7rem; }
+        .gbf-heading-subsection { font-size: 1.5rem; }
+        .gbf-paragraph { font-size: 1.05rem; }
+        .gbf-paragraph-large { font-size: 1.15rem; }
+        .gbf-quote-box { padding: 2.5rem 2rem; }
+        .gbf-quote-box p { font-size: 1.6rem; }
+      }
+
+      /* Bootstrap overrides */
+      .text-muted { color: var(--muted) !important; }
+      .text-danger { color: var(--danger) !important; }
+      .text-success { color: var(--success) !important; }
+      .card { background: var(--bg-card); border: 1px solid var(--card-border); border-radius: var(--radius); color: var(--fg); box-shadow: var(--shadow-sm); }
+      .card-body { color: var(--fg-secondary); }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+        border: none; color: #fff; font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700; border-radius: 50px; padding: 0.7rem 1.6rem;
+        transition: all 0.3s; box-shadow: 0 4px 15px rgba(196, 30, 58, 0.34);
+        text-transform: uppercase; letter-spacing: 0.04em;
+      }
+      .btn-primary:hover { background: linear-gradient(135deg, #e85a71, var(--gbf-primary)); transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 25px rgba(196, 30, 58, 0.46); color: #fff; }
+      .btn-outline-primary { border: 2px solid var(--gbf-primary); color: var(--gbf-primary); background: transparent; font-family: 'Space Grotesk', sans-serif; font-weight: 700; border-radius: 50px; padding: 0.6rem 1.5rem; transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.04em; }
+      .btn-outline-primary:hover { background: var(--gbf-light); border-color: var(--gbf-primary); color: var(--gbf-primary); transform: translateY(-2px); }
+      .btn-danger { background: var(--danger-bg); border: 1px solid rgba(220,38,38,0.12); color: var(--danger); font-weight: 600; border-radius: var(--radius-sm); transition: all 0.2s; }
+      .btn-danger:hover { background: rgba(220,38,38,0.1); border-color: rgba(220,38,38,0.25); color: var(--danger); }
+      .btn-sm { padding: 0.4rem 0.95rem; font-size: 0.82rem; }
+      .form-control, .form-select { background: var(--gbf-cream); border: 2px solid var(--card-border); border-radius: var(--radius-sm); color: var(--fg); font-family: 'DM Sans', sans-serif; transition: border-color 0.25s, box-shadow 0.25s; }
+      .form-control:focus, .form-select:focus { background: #fff; border-color: var(--gbf-primary); box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.12); color: var(--fg); }
+      .form-control::placeholder { color: #a8a29e; }
+      .form-label { font-size: 0.82rem; font-weight: 700; color: var(--gbf-primary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; font-family: 'Space Grotesk', sans-serif; }
+      .alert { border-radius: var(--radius-sm); font-size: 0.9rem; border: 1px solid; }
+      .alert-danger { background: var(--danger-bg); border-color: rgba(220,38,38,0.15); color: var(--danger); }
+      .badge { font-weight: 700; font-size: 0.72rem; letter-spacing: 0.02em; padding: 0.35em 0.65em; border-radius: 6px; }
+      .bg-primary { background-color: var(--gbf-primary) !important; }
+      .bg-success { background-color: var(--success) !important; }
+      .bg-danger { background-color: var(--danger) !important; }
+      .modal-content { background: var(--bg-raised); border: 1px solid var(--card-border); border-radius: var(--radius); color: var(--fg); box-shadow: var(--shadow-lg); }
+      .modal-header { border-bottom: 1px solid var(--card-border); }
+      .modal-footer { border-top: 1px solid var(--card-border); }
+      .btn-close { filter: none; opacity: 0.4; }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--gbf-primary); border-radius: 3px; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+      /* Footer */
+      .site-footer {
+        margin-top: auto;
+        background: linear-gradient(135deg, var(--gbf-darker), #5a0f21);
+        color: #e7e5e4;
+        border-top: 5px solid var(--gbf-primary);
+        font-size: 0.9rem;
+      }
+      .footer-top { padding: 4.5rem 0; }
+      .footer-inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; }
+      .footer-brand-col { padding-right: 1rem; }
+      .footer-brand-desc { color: rgba(255,255,255,0.72); margin-top: 1.2rem; line-height: 1.75; font-size: 0.92rem; }
+      .footer-heading { font-family: 'Space Grotesk', sans-serif; font-weight: 800; color: white; margin-bottom: 1.4rem; font-size: 1.15rem; letter-spacing: 0.03em; text-transform: uppercase; }
+      .footer-list { list-style: none; padding: 0; margin: 0; }
+      .footer-list li { margin-bottom: 0.85rem; }
+      .footer-list a { color: rgba(255,255,255,0.62); text-decoration: none; transition: all 0.25s; display: inline-block; }
+      .footer-list a:hover { color: white; transform: translateX(5px); }
+      .footer-list a.emergency-link { color: #fca5a5; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+      .footer-list a.emergency-link:hover { color: #fecaca; }
+      .footer-bottom { border-top: 1px solid rgba(255,255,255,0.14); padding: 1.8rem 0; margin-top: 1.2rem; }
+      .footer-bottom-inner { display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,0.58); font-size: 0.87rem; }
+      .footer-copy span { color: white; font-weight: 700; }
+      .footer-social { display: flex; gap: 1rem; }
+      .footer-social a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.68); transition: all 0.25s; }
+      .footer-social a:hover { background: var(--gbf-primary); color: white; transform: translateY(-3px) scale(1.08); box-shadow: 0 5px 15px rgba(196, 30, 58, 0.38); }
+      .footer-social a svg { width: 17px; height: 17px; }
+      
+      /* Footer Logo - Transparent Background */
+      .footer-logo-container {
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .footer-logo-container img {
+        background: transparent !important;
+        background-color: transparent !important;
+        mix-blend-mode: normal;
+      }
+      
+      @media (max-width: 992px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 576px) { .footer-inner { grid-template-columns: 1fr; gap: 2rem; } .footer-bottom-inner { flex-direction: column; gap: 1.2rem; text-align: center; } }
+    </style>
+    {% block extra_css %}{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+
+<body{% if user.is_authenticated %} class="no-navbar"{% endif %}>
+
+{% if not user.is_authenticated %}
+<nav class="site-nav" id="siteNav">
+    <div class="nav-inner">
+        <!-- NEW GIVING TREE LOGO - HANDS HOLDING TREE WITH RED & BLUE BLOOD DROPS (TRANSPARENT BACKGROUND) -->
+        <div class="nav-brand">
+            <div class="nav-brand-logo">
+                <img src="https://z-cdn-media.chatglm.cn/files/1e657a9b-d83b-4cb4-b797-ecf3986a7bac.png?auth_key=1877275059-b6b7bc018c164013a16932838510050e-0-ee8e3d2bbf95af73871a6fa9bc95766b" alt="Smart Donor - Giving Tree Logo" title="Smart Donor - Save Lives">
+            </div>
+            <span class="nav-brand-text">
+                <span class="brand-smart">Smart</span><span class="brand-donor">Donor</span>
+            </span>
+        </div>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{% url 'home' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a></li>
+            <li><a href="{% url 'about' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>About Us</a></li>
+            <li><a href="{% url 'contact_us' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Contact</a></li>
+            <li class="nav-divider"></li>
+            {% if user.is_authenticated %}
+            <li>
+                <div class="nav-profile-wrap">
+                    <button class="nav-profile-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile
+                    </button>
+                    <div class="nav-profile-dropdown">
+                        <div class="dropdown-header">
+                            <div class="dropdown-avatar">{{ user.username|make_list|first|upper }}</div>
+                            <div><div class="dropdown-name">{{ user.username }}</div><div class="dropdown-role">{{ user.role|default:"User" }}</div></div>
+                        </div>
+                        <div class="dropdown-info">
+                            <div class="dropdown-row"><span class="dropdown-label">Username</span><span class="dropdown-value">{{ user.username }}</span></div>
+                            <div class="dropdown-row"><span class="dropdown-label">Email</span><span class="dropdown-value">{{ user.email|default:"—" }}</span></div>
+                            {% if user.role == 'donor' and user.donor %}
+                                <div class="dropdown-row"><span class="dropdown-label">Phone</span><span class="dropdown-value">{{ user.donor.phone|default:"—" }}</span></div>
+                                <div class="dropdown-row"><span class="dropdown-label">Address</span><span class="dropdown-value">{{ user.donor.address|default:"—" }}</span></div>
+                            {% elif user.role == 'hospital' and user.hospital %}
+                                <div class="dropdown-row"><span class="dropdown-label">Phone</span><span class="dropdown-value">{{ user.hospital.phone|default:"—" }}</span></div>
+                                <div class="dropdown-row"><span class="dropdown-label">Address</span><span class="dropdown-value">{{ user.hospital.address|default:"—" }}</span></div>
+                            {% else %}
+                                <div class="dropdown-row"><span class="dropdown-label">Phone</span><span class="dropdown-value">—</span></div>
+                                <div class="dropdown-row"><span class="dropdown-label">Address</span><span class="dropdown-value">—</span></div>
+                            {% endif %}
+                        </div>
+                        <div class="dropdown-footer">
+                            <a href="{% url 'logout' %}" class="dropdown-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            {% else %}
+            <li><a href="{% url 'login' %}" class="nav-signin"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Sign In</a></li>
+            {% endif %}
+        </ul>
+        <button class="nav-hamburger" id="navToggle" aria-label="Toggle menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+    <div style="display:flex;align-items:center;gap:0.85rem;padding:1rem 1.3rem;margin-bottom:1rem;border-bottom:1.5px solid rgba(255,255,255,0.2);">
+        <div style="width:70px;height:70px;border-radius:0;background:transparent !important;background-color:transparent !important;display:flex;align-items:center;justify-content:center;border:none;outline:none;padding:0;margin:0;box-shadow:none;overflow:visible;">
+            <img src="https://z-cdn-media.chatglm.cn/files/1e657a9b-d83b-4cb4-b797-ecf3986a7bac.png?auth_key=1877275059-b6b7bc018c164013a16932838510050e-0-ee8e3d2bbf95af73871a6fa9bc95766b" alt="Smart Donor - Giving Tree Logo" style="width:66px;height:66px;object-fit:contain;object-position:center;background:transparent !important;background-color:transparent !important;background-image:none !important;border:none;outline:none;padding:0;margin:0;display:block;mix-blend-mode:normal !important;filter:none !important;">
+        </div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.35rem;color:white;text-shadow:0 2px 6px rgba(0,0,0,0.15);">Smart<span style="font-weight:800;opacity:0.92;">Donor</span></div>
+    </div>
+    <a href="{% url 'home' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+    <a href="{% url 'global_need' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 0-8 9.5-8 14a8 8 0 1016 0c0-4.5-8-14-8-14z"/></svg>The Global Need</a>
+    <a href="{% url 'about' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>About Us</a>
+    <a href="{% url 'contact_us' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Contact</a>
+    {% if user.is_authenticated %}
+    <div class="nav-mobile-sep"></div>
+    <div class="nav-mobile-profile"><div class="dropdown-avatar">{{ user.username|make_list|first|upper }}</div><div><div class="dropdown-name">{{ user.username }}</div><div class="dropdown-role">{{ user.role|default:"User" }}</div></div></div>
+    <div class="nav-mobile-info">
+        <div class="dropdown-row"><span class="dropdown-label">Username</span><span class="dropdown-value">{{ user.username }}</span></div>
+        <div class="dropdown-row"><span class="dropdown-label">Email</span><span class="dropdown-value">{{ user.email|default:"—" }}</span></div>
+        {% if user.role == 'donor' and user.donor %}
+            <div class="dropdown-row"><span class="dropdown-label">Phone</span><span class="dropdown-value">{{ user.donor.phone|default:"—" }}</span></div>
+            <div class="dropdown-row"><span class="dropdown-label">Address</span><span class="dropdown-value">{{ user.donor.address|default:"—" }}</span></div>
+        {% elif user.role == 'hospital' and user.hospital %}
+            <div class="dropdown-row"><span class="dropdown-label">Phone</span><span class="dropdown-value">{{ user.hospital.phone|default:"—" }}</span></div>
+            <div class="dropdown-row"><span class="dropdown-label">Address</span><span class="dropdown-value">{{ user.hospital.address|default:"—" }}</span></div>
+        {% else %}
+            <div class="dropdown-row"><span class="dropdown-label">Phone</span><span class="dropdown-value">—</span></div>
+            <div class="dropdown-row"><span class="dropdown-label">Address</span><span class="dropdown-value">—</span></div>
+        {% endif %}
+    </div>
+    <a href="{% url 'logout' %}" class="nav-mobile-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="15" y1="12" x2="9" y2="12"/></svg>Logout</a>
+    {% else %}
+    <a href="{% url 'login' %}" class="nav-signin"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Sign In</a>
+    {% endif %}
+</div>
+<div class="nav-spacer"></div>
+{% endif %}
+
+<main class="site-main" id="siteMain">
+    <div class="container" style="padding-top:2rem;padding-bottom:2rem;">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-inner">
+                <div class="footer-brand-col">
+                    <!-- Footer Logo - NEW GIVING TREE LOGO (TRANSPARENT BACKGROUND) -->
+                    <div class="nav-brand" style="margin-bottom:1.2rem;">
+                        <div class="nav-brand-logo footer-logo-container" style="width:80px;height:80px;border-radius:0;padding:0;margin:0;background:transparent !important;background-color:transparent !important;background-image:none !important;border:none;outline:none;box-shadow:none;overflow:visible;">
+                            <img src="https://z-cdn-media.chatglm.cn/files/1e657a9b-d83b-4cb4-b797-ecf3986a7bac.png?auth_key=1877275059-b6b7bc018c164013a16932838510050e-0-ee8e3d2bbf95af73871a6fa9bc95766b" alt="Smart Donor - Giving Tree Logo" style="width:75px;height:75px;object-fit:contain;object-position:center;background:transparent !important;background-color:transparent !important;background-image:none !important;border:none;outline:none;padding:0;margin:0;display:block;mix-blend-mode:normal !important;filter:none !important;">
+                        </div>
+                        <span class="nav-brand-text" style="font-size:1.5rem;"><span class="brand-smart">Smart</span><span class="brand-donor">Donor</span></span>
+                    </div>
+                    <p class="footer-brand-desc">Connecting donors with those in need. Every donation has the power to save up to three lives. Join our community of heroes today.</p>
+                </div>
+                <div>
+                    <div class="footer-heading">Quick Links</div>
+                    <ul class="footer-list">
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About Us</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">Resources</div>
+                    <ul class="footer-list">
+                        <li><a href="#">Blood Types Guide</a></li>
+                        <li><a href="#">Donation Process</a></li>
+                        <li><a href="#">Eligibility Criteria</a></li>
+                        <li><a href="#">Partner Hospitals</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">Emergency</div>
+                    <ul class="footer-list">
+                        <li><a href="#" class="emergency-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Call: 115</a></li>
+                        <li><a href="#">Find Blood</a></li>
+                        <li><a href="#">Request Donation</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <div class="footer-copy">&copy; 2026 <span>Smart Donor</span>. All rights reserved.</div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                    <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function() {
+    var nav = document.getElementById('siteNav');
+    if (!nav) return;
+    
+    // ONLY SHADOW ON SCROLL - NO HIDING
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 8) { nav.classList.add('scrolled'); } 
+        else { nav.classList.remove('scrolled'); }
+    }, { passive: true });
+    
+    // Mobile menu toggle
+    var toggle = document.getElementById('navToggle');
+    var mobile = document.getElementById('navMobile');
+    if (toggle && mobile) {
+        var isOpen = false;
+        toggle.addEventListener('click', function() {
+            isOpen = !isOpen;
+            if (isOpen) { mobile.classList.add('open'); document.body.style.overflow = 'hidden'; toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'; } 
+            else { closeMobile(); }
+        });
+        function closeMobile() {
+            isOpen = false; mobile.classList.remove('open'); document.body.style.overflow = '';
+            toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+        }
+        mobile.querySelectorAll('a').forEach(function(l) { l.addEventListener('click', closeMobile); });
+        window.addEventListener('resize', function() { if (window.innerWidth > 768 && isOpen) closeMobile(); });
+    }
+})();
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

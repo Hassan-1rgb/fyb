@@ -1,0 +1,1389 @@
+<!-- about.html - PROFESSIONAL REDESIGN -->
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    /* ══════════════ ABOUT PAGE — PROFESSIONAL STYLES ════════════ */
+    
+    :root {
+        --about-primary: #c41e3a;
+        --about-primary-dark: #9b1829;
+        --about-primary-light: #e85a71;
+        --about-accent: #0f172a;
+        --about-accent-light: #1e293b;
+        --about-text: #1e293b;
+        --about-text-secondary: #475569;
+        --about-text-muted: #94a3b8;
+        --about-bg-light: #f8fafc;
+        --about-bg-warm: #fef7f9;
+        --about-white: #ffffff;
+        --about-gradient-hero: linear-gradient(135deg, rgba(196, 30, 58, 0.92), rgba(15, 23, 42, 0.88));
+        --about-gradient-dark: linear-gradient(135deg, #0f172a, #1e293b);
+        --about-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+        --about-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+        --about-shadow-lg: 0 16px 48px rgba(196, 30, 58, 0.18);
+        --about-radius: 20px;
+        --about-radius-lg: 28px;
+    }
+
+    /* ═════════ HERO SECTION — FULL WIDTH WITH OVERLAY TEXT ═════════ */
+    .about-hero {
+        position: relative;
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin-top: -80px; /* Offset for fixed navbar */
+        padding-top: 80px;
+    }
+
+    .about-hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .about-hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--about-gradient-hero);
+        z-index: 1;
+    }
+
+    .about-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        padding: 4rem 2rem;
+        text-align: center;
+        color: white;
+    }
+
+    .about-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 50px;
+        padding: 0.6rem 1.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: white;
+        margin-bottom: 2rem;
+        animation: fadeInDown 0.8s ease-out;
+    }
+
+    .about-hero-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.03em;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .about-hero-subtitle {
+        font-size: clamp(1.1rem, 2vw, 1.35rem);
+        line-height: 1.75;
+        opacity: 0.92;
+        max-width: 750px;
+        margin: 0 auto 2.5rem;
+        font-weight: 400;
+        animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .about-hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        max-width: 700px;
+        margin: 3rem auto 0;
+        animation: fadeInUp 0.8s ease-out 0.6s both;
+    }
+
+    .hero-stat-item {
+        text-align: center;
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        border-radius: var(--about-radius);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transition: all 0.3s ease;
+    }
+
+    .hero-stat-item:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-stat-number {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 900;
+        display: block;
+        margin-bottom: 0.3rem;
+        background: linear-gradient(135deg, #fff, #fecaca);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-stat-label {
+        font-size: 0.85rem;
+        opacity: 0.85;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 500;
+    }
+
+    /* ═════════ MISSION SECTION — SPLIT LAYOUT ═════════ */
+    .about-section {
+        padding: 7rem 2rem;
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+    }
+
+    .about-grid.reverse {
+        direction: rtl;
+    }
+
+    .about-grid.reverse > * {
+        direction: ltr;
+    }
+
+    .about-image-wrapper {
+        position: relative;
+        border-radius: var(--about-radius-lg);
+        overflow: hidden;
+        box-shadow: var(--about-shadow-lg);
+    }
+
+    .about-image-wrapper img {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+    }
+
+    .about-image-wrapper:hover img {
+        transform: scale(1.05);
+    }
+
+    .about-image-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 2.5rem;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent);
+        color: white;
+    }
+
+    .about-image-overlay h4 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 800;
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .about-image-overlay p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .about-content {
+        padding: 1rem;
+    }
+
+    .about-label {
+        display: inline-block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--about-primary);
+        background: var(--about-bg-warm);
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        margin-bottom: 1.5rem;
+    }
+
+    .about-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2rem, 3.5vw, 2.8rem);
+        font-weight: 800;
+        color: var(--about-accent);
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.02em;
+    }
+
+    .about-text {
+        font-size: 1.1rem;
+        line-height: 1.85;
+        color: var(--about-text-secondary);
+        margin-bottom: 1.5rem;
+    }
+
+    .about-highlight-box {
+        background: linear-gradient(135deg, var(--about-bg-warm), white);
+        border-left: 4px solid var(--about-primary);
+        padding: 1.8rem 2rem;
+        border-radius: 0 var(--about-radius) var(--about-radius) 0;
+        margin: 2rem 0;
+        box-shadow: var(--about-shadow-sm);
+    }
+
+    .about-highlight-box p {
+        margin: 0;
+        font-weight: 600;
+        color: var(--about-primary-dark);
+        font-style: italic;
+        font-size: 1.05rem;
+    }
+
+    /* ═════════ PROGRAMS SECTION — CARDS GRID ═════════ */
+    .programs-section {
+        background: var(--about-bg-light);
+        padding: 7rem 2rem;
+    }
+
+    .section-header {
+        text-align: center;
+        max-width: 750px;
+        margin: 0 auto 4rem;
+    }
+
+    .section-header .about-label {
+        margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2.2rem, 4vw, 3.2rem);
+        font-weight: 900;
+        color: var(--about-accent);
+        margin-bottom: 1.2rem;
+        letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+        font-size: 1.15rem;
+        color: var(--about-text-secondary);
+        line-height: 1.75;
+    }
+
+    .programs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .program-card {
+        background: white;
+        border-radius: var(--about-radius);
+        overflow: hidden;
+        box-shadow: var(--about-shadow-sm);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .program-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--about-shadow-lg);
+    }
+
+    .program-card-image {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+    }
+
+    .program-card-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .program-card:hover .program-card-image img {
+        transform: scale(1.1);
+    }
+
+    .program-card-icon {
+        position: absolute;
+        bottom: -20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        background: var(--about-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(196, 30, 58, 0.35);
+        z-index: 2;
+    }
+
+    .program-card-icon svg {
+        width: 28px;
+        height: 28px;
+        fill: white;
+    }
+
+    .program-card-body {
+        padding: 2rem 1.8rem 1.8rem;
+    }
+
+    .program-card-body h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--about-accent);
+        margin-bottom: 0.8rem;
+    }
+
+    .program-card-body p {
+        font-size: 0.98rem;
+        color: var(--about-text-secondary);
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* ═════════ VIDEO SECTION — WITH OVERLAY ═════════ */
+    .video-showcase-section {
+        position: relative;
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin: 5rem 0;
+    }
+
+    .video-showcase-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    .video-showcase-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.93), rgba(196, 30, 58, 0.88));
+        z-index: 1;
+    }
+
+    .video-showcase-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: white;
+        max-width: 800px;
+        padding: 4rem 2rem;
+    }
+
+    .video-showcase-content h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.02em;
+    }
+
+    .video-showcase-content p {
+        font-size: 1.15rem;
+        line-height: 1.75;
+        opacity: 0.92;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Enhanced Play Button */
+    .play-button-large {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 90px;
+        height: 90px;
+        background: white;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        position: relative;
+    }
+
+    .play-button-large::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 3px solid white;
+        animation: pulseRing 2s infinite;
+    }
+
+    .play-button-large:hover {
+        transform: scale(1.1);
+        background: var(--about-primary);
+    }
+
+    .play-button-large svg {
+        width: 36px;
+        height: 36px;
+        fill: var(--about-primary);
+        margin-left: 4px;
+        transition: fill 0.3s ease;
+    }
+
+    .play-button-large:hover svg {
+        fill: white;
+    }
+
+    @keyframes pulseRing {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* ═════════ IMPACT STATS — COUNTERS ═════════ */
+    .impact-section {
+        background: var(--about-gradient-dark);
+        padding: 6rem 2rem;
+        color: white;
+    }
+
+    .impact-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .impact-item {
+        text-align: center;
+        padding: 2rem 1.5rem;
+    }
+
+    .impact-number {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 900;
+        display: block;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #fff, #fecaca);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .impact-label {
+        font-size: 1rem;
+        opacity: 0.85;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    /* ═════════ HOW IT WORKS — STEPS ═════════ */
+    .steps-section {
+        padding: 7rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2.5rem;
+        margin-top: 4rem;
+    }
+
+    .step-card {
+        text-align: center;
+        padding: 3rem 2rem;
+        background: white;
+        border-radius: var(--about-radius);
+        box-shadow: var(--about-shadow-sm);
+        border: 2px dashed rgba(196, 30, 58, 0.15);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .step-card:hover {
+        border-color: var(--about-primary);
+        transform: translateY(-8px);
+        box-shadow: var(--about-shadow-md);
+    }
+
+    .step-number {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 45px;
+        height: 45px;
+        background: var(--about-primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900;
+        font-size: 1.2rem;
+        box-shadow: 0 6px 20px rgba(196, 30, 58, 0.3);
+    }
+
+    .step-icon {
+        width: 70px;
+        height: 70px;
+        margin: 1.5rem auto 1.5rem;
+        background: var(--about-bg-warm);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .step-icon svg {
+        width: 32px;
+        height: 32px;
+        stroke: var(--about-primary);
+        stroke-width: 2;
+        fill: none;
+    }
+
+    .step-card h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--about-accent);
+        margin-bottom: 0.8rem;
+    }
+
+    .step-card p {
+        font-size: 0.98rem;
+        color: var(--about-text-secondary);
+        line-height: 1.65;
+        margin: 0;
+    }
+
+    /* ═════════ TESTIMONIALS — WITH IMAGE OVERLAY ═════════ */
+    .testimonial-section {
+        position: relative;
+        padding: 7rem 2rem;
+        overflow: hidden;
+    }
+
+    .testimonial-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    .testimonial-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(2px);
+    }
+
+    .testimonial-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .testimonial-quote {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        font-weight: 700;
+        color: var(--about-accent);
+        line-height: 1.5;
+        margin-bottom: 2rem;
+        font-style: italic;
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .testimonial-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--about-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900;
+        font-size: 1.3rem;
+    }
+
+    .testimonial-info h4 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 800;
+        color: var(--about-accent);
+        margin-bottom: 0.2rem;
+    }
+
+    .testimonial-info p {
+        color: var(--about-text-muted);
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    /* ═════════ CTA SECTION ═════════ */
+    .cta-section {
+        background: linear-gradient(135deg, var(--about-primary), var(--about-primary-dark));
+        padding: 6rem 2rem;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+    }
+
+    .cta-section::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 50%;
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .cta-content h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 900;
+        margin-bottom: 1.2rem;
+        letter-spacing: -0.02em;
+    }
+
+    .cta-content p {
+        font-size: 1.2rem;
+        opacity: 0.92;
+        line-height: 1.75;
+        margin-bottom: 2.5rem;
+    }
+
+    .cta-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 1.2rem 3rem;
+        background: white;
+        color: var(--about-primary);
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+        color: var(--about-primary);
+    }
+
+    /* ═════════ VIDEO MODAL STYLES ═════════ */
+    .video-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.92);
+        backdrop-filter: blur(10px);
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 1rem;
+    }
+
+    .video-modal-overlay.active {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    .video-modal-container {
+        position: relative;
+        width: 100%;
+        max-width: 1000px;
+        background: #000;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        transform: scale(0.9) translateY(40px);
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .video-modal-overlay.active .video-modal-container {
+        transform: scale(1) translateY(0);
+    }
+
+    .video-modal-close {
+        position: absolute;
+        top: -15px;
+        right: -15px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        color: white;
+        border: 3px solid white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+    }
+
+    .video-modal-close:hover {
+        transform: rotate(90deg) scale(1.15);
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+
+    .video-modal-close svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        stroke-width: 2.5;
+        fill: none;
+    }
+
+    .video-modal-wrapper {
+        position: relative;
+        width: 100%;
+        padding-top: 56.25%;
+        background: #000;
+    }
+
+    .video-modal-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .video-modal-info {
+        background: linear-gradient(135deg, var(--about-primary), var(--about-primary-dark));
+        padding: 20px 28px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .video-modal-info-icon {
+        width: 48px;
+        height: 48px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .video-modal-info-icon svg {
+        width: 24px;
+        height: 24px;
+        fill: white;
+    }
+
+    .video-modal-info-text h4 {
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin: 0 0 4px 0;
+    }
+
+    .video-modal-info-text p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.88rem;
+        margin: 0;
+    }
+
+    /* ═════════ ANIMATIONS ═════════ */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* ═════════ RESPONSIVE ═════════ */
+    @media (max-width: 1024px) {
+        .about-grid {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .about-grid.reverse {
+            direction: ltr;
+        }
+
+        .impact-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .about-hero {
+            min-height: auto;
+            padding: 6rem 0 4rem;
+        }
+
+        .about-hero-stats {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .hero-stat-number {
+            font-size: 2rem;
+        }
+
+        .about-section,
+        .programs-section,
+        .steps-section {
+            padding: 4rem 1.5rem;
+        }
+
+        .programs-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .impact-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .impact-number {
+            font-size: 2.8rem;
+        }
+
+        .video-showcase-section {
+            min-height: auto;
+            padding: 5rem 0;
+        }
+
+        .video-modal-container {
+            max-width: 95vw;
+            border-radius: 16px;
+        }
+
+        .video-modal-close {
+            top: -10px;
+            right: -10px;
+            width: 42px;
+            height: 42px;
+        }
+
+        .video-modal-info {
+            flex-direction: column;
+            text-align: center;
+            padding: 16px;
+        }
+    }
+</style>
+
+<div class="page-wrapper">
+
+    <!-- ═════════ HERO SECTION — WITH OVERLAY TEXT ═════════ -->
+    <section class="about-hero">
+        <div class="about-hero-bg"></div>
+        <div class="about-hero-overlay"></div>
+        <div class="about-hero-content">
+            <div class="about-hero-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                Saving Lives Since 2020
+            </div>
+            <h1 class="about-hero-title">Connecting Donors With Those Who Need Hope</h1>
+            <p class="about-hero-subtitle">Smart Donor bridges the critical gap between generous blood donors and patients in urgent need. Every donation you make has the power to save up to three lives.</p>
+            
+            <div class="about-hero-stats">
+                <div class="hero-stat-item">
+                    <span class="hero-stat-number">50K+</span>
+                    <span class="hero-stat-label">Lives Saved</span>
+                </div>
+                <div class="hero-stat-item">
+                    <span class="hero-stat-number">15K+</span>
+                    <span class="hero-stat-label">Active Donors</span>
+                </div>
+                <div class="hero-stat-item">
+                    <span class="hero-stat-number">200+</span>
+                    <span class="hero-stat-label">Partner Hospitals</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════ OUR MISSION ═════════ -->
+    <section class="about-section fade-in">
+        <div class="about-grid">
+            <div class="about-content">
+                <span class="about-label">Our Mission</span>
+                <h2 class="about-title">A Safer, More Plentiful Blood Supply For Everyone</h2>
+                <p class="about-text">Every day, countless people lose their lives due to blood shortages—especially in underserved communities. We're changing that narrative by building a robust network of voluntary donors.</p>
+                <p class="about-text">Through technology, education, and community engagement, we empower blood collectors with resources, training, and equipment to establish sustainable donation programs worldwide.</p>
+                
+                <div class="about-highlight-box">
+                    <p>"Blood knows no borders—and neither should life-saving donations."</p>
+                </div>
+            </div>
+            <div class="about-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&q=80" alt="Medical professionals saving lives" loading="lazy">
+                <div class="about-image-overlay">
+                    <h4>Global Impact</h4>
+                    <p>Serving communities across 30+ countries with life-saving blood services</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════ WHY VOLUNTARY DONATION MATTERS ═════════ -->
+    <section class="about-section fade-in">
+        <div class="about-grid reverse">
+            <div class="about-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=80" alt="Blood donation process" loading="lazy">
+                <div class="about-image-overlay">
+                    <h4>VNRBD Initiative</h4>
+                    <p>Promoting Voluntary Non-Remunerated Blood Donation globally</p>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="about-label">Why It Matters</span>
+                <h2 class="about-title">Voluntary Donation Is The Gold Standard</h2>
+                <p class="about-text">Voluntary Non-Remunerated Blood Donation (VNRBD) is the cornerstone of a safe and sufficient blood supply. Unlike paid or replacement donation, voluntary donors give out of altruism—resulting in safer blood and more reliable supply chains.</p>
+                <p class="about-text">We work tirelessly with blood collectors in low and middle-income countries to transition their systems toward 100% VNRBD through recruitment, retention, and professional management programs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════ OUR PROGRAMS — CARDS GRID ═════════ -->
+    <section class="programs-section fade-in">
+        <div class="section-header">
+            <span class="about-label">What We Do</span>
+            <h2>Our Core Programs</h2>
+            <p>From donor recruitment to equipment distribution, we offer comprehensive solutions to strengthen blood services worldwide.</p>
+        </div>
+
+        <div class="programs-grid">
+            <!-- Program Card 1 -->
+            <div class="program-card">
+                <div class="program-card-image">
+                    <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=600&q=80" alt="Blood Donation Program" loading="lazy">
+                    <div class="program-card-icon">
+                        <svg viewBox="0 0 512 512"><path d="M488 128h-8V80c0-44.8-99.2-80-224-80S32 35.2 32 80v48h-8c-13.25 0-24 10.74-24 24v80c0 13.25 10.75 24 24 24h8v160c0 17.67 14.33 32 32 32v32c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32v-32h192v32c0 17.67 14.33 32 32 32h32c17.67 0 32-14.33 32-32v-32h8c13.25 0 24-10.75 24-24v-80c0-13.26-10.75-24-24-24z"/></svg>
+                    </div>
+                </div>
+                <div class="program-card-body">
+                    <h3>Blood Donation Network</h3>
+                    <p>Building a vast network of voluntary donors through community outreach, digital platforms, and awareness campaigns to ensure steady blood supply.</p>
+                </div>
+            </div>
+
+            <!-- Program Card 2 -->
+            <div class="program-card">
+                <div class="program-card-image">
+                    <img src="https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?w=600&q=80" alt="Equipment Exchange" loading="lazy">
+                    <div class="program-card-icon">
+                        <svg viewBox="0 0 640 512"><path d="M624 352h-16V243.9c0-12.7-5.1-24.9-14.1-33.9L494 110.1c-9-9-21.2-14.1-33.9-14.1H416V48c0-26.5-21.5-48-48-48H112C85.5 0 64 21.5 64 48v48H8c-4.4 0-8 3.6-8 8v16c0 4.4 3.6 8 8 8h272c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H40c-4.4 0-8 3.6-8 8v16c0 4.4 3.6 8 8 8H208c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H8c-4.4 0-8 3.6-8 8v16c0 4.4 3.6 8 8 8h208c4.4 0 8 3.6 8 8v16c0 4.4-3.6 8-8 8H64v128c0 53 43 96 96 96s96-43 96-96h128c0 53 43 96 96 96s96-43 96-96h48c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16z"/></svg>
+                    </div>
+                </div>
+                <div class="program-card-body">
+                    <h3>EqXchange Program</h3>
+                    <p>Rehoming vital surplus medical equipment to under-resourced blood centers, managing logistics and ensuring equipment reaches those who need it most.</p>
+                </div>
+            </div>
+
+            <!-- Program Card 3 -->
+            <div class="program-card">
+                <div class="program-card-image">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80" alt="Education & Training" loading="lazy">
+                    <div class="program-card-icon">
+                        <svg viewBox="0 0 640 512"><path d="M610.5 341.3c2.6-14.1 2.6-28.5 0-42.6l25.8-14.9c3-1.7 4.3-5.2 3.3-8.5-6.7-21.6-18.2-41.2-33.2-57.4-2.3-2.5-6-3.1-9-1.4l-25.8 14.9c-10.9-9.3-23.4-16.5-36.9-21.3v-29.8c0-3.4-2.4-6.4-5.7-7.1-22.3-5-45-4.8-66.2 0-3.3.7-5.7 3.7-5.7 7.1v29.8c-13.5 4.8-26 12-36.9 21.3l-25.8-14.9c-2.9-1.7-6.7-1.1-9 1.4-15 16.2-26.5 35.8-33.2 57.4-1 3.3.3 6.8 3.3 8.5l25.8 14.9c-2.6 14.1-2.6 28.5 0 42.6l-25.8 14.9c-3 1.7-4.3 5.2-3.3 8.5 6.7 21.6 18.2 41.1 33.2 57.4 2.3 2.5 6 3.1 9 1.4l25.8 14.9c10.9 9.3 23.4 16.5 36.9 21.3v29.8c0 3.4 2.4 6.4 5.7 7.1 22.3 5 45 4.8 66.2 0 3.3-.7 5.7-3.7 5.7-7.1v-29.8c13.5-4.8 26-12 36.9-21.3l25.8 14.9c2.9 1.7 6.7 1.1 9-1.4 15-16.2 26.5-35.8 33.2-57.4-1-3.3-3.3-6.8-3.3-8.5z"/></svg>
+                    </div>
+                </div>
+                <div class="program-card-body">
+                    <h3>Education & Certification</h3>
+                    <p>Delivering world-class training in donor recruitment, retention, and management. Publishing tools for continuous professional development.</p>
+                </div>
+            </div>
+
+            <!-- Program Card 4 -->
+            <div class="program-card">
+                <div class="program-card-image">
+                    <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600&q=80" alt="Emergency Response" loading="lazy">
+                    <div class="program-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                </div>
+                <div class="program-card-body">
+                    <h3>Emergency Response</h3>
+                    <p>Rapid deployment of blood supplies during crises, natural disasters, and emergencies—ensuring life-saving blood reaches affected areas within hours.</p>
+                </div>
+            </div>
+
+            <!-- Program Card 5 -->
+            <div class="program-card">
+                <div class="program-card-image">
+                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600&q=80" alt="Pledge 25 Club" loading="lazy">
+                    <div class="program-card-icon">
+                        <svg viewBox="0 0 448 512"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"/></svg>
+                    </div>
+                </div>
+                <div class="program-card-body">
+                    <h3>Pledge 25 Club</h3>
+                    <p>Engaging young donors to pledge 25 blood donations by age 30, creating a lifelong commitment to saving lives while leading healthy lifestyles.</p>
+                </div>
+            </div>
+
+            <!-- Program Card 6 -->
+            <div class="program-card">
+                <div class="program-card-image">
+                    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&q=80" alt="Communication Resources" loading="lazy">
+                    <div class="program-card-icon">
+                        <svg viewBox="0 0 512 512"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.6 275.2c20.1 14.3 47.1 14.3 67.2 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16h384c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 27.4-89.6 27.4-128 0L48 212.2zM0 128C0 92.7 28.7 64 64 64h384c35.3 0 64 28.7 64 64v256c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg>
+                    </div>
+                </div>
+                <div class="program-card-body">
+                    <h3>Communication Resources</h3>
+                    <p>Creating powerful multimedia campaigns, music videos, and educational materials to raise awareness about blood donation's life-saving impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════ VIDEO SHOWCASE — WITH PARALLAX OVERLAY ═════════ -->
+    <section class="video-showcase-section fade-in">
+        <div class="video-showcase-bg"></div>
+        <div class="video-showcase-overlay"></div>
+        <div class="video-showcase-content">
+            <span class="about-hero-badge" style="background: rgba(255,255,255,0.1);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Watch Our Story
+            </span>
+            <h2>The Power Of One Donation</h2>
+            <p>Experience the journey of a single blood unit—from a generous donor's arm to saving multiple lives. This is how hope travels.</p>
+            
+            <button type="button" class="play-button-large" onclick="openVideoModal('dQw4w9WgXcQ')" aria-label="Play Video">
+                <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ═════════ HOW WE WORK — STEPS ═════════ -->
+    <section class="steps-section fade-in">
+        <div class="section-header">
+            <span class="about-label">Process</span>
+            <h2>How EqXchange Works</h2>
+            <p>Our equipment rehoming program connects surplus resources with blood centers in need—simple, efficient, and impactful.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <span class="step-number">1</span>
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <h3>Register Online</h3>
+                <p>Visit our portal and create an account as a donor organization or recipient blood center.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">2</span>
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                </div>
+                <h3>List Your Items</h3>
+                <p>Organizations list surplus equipment with details, photos, and specifications at no cost.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">3</span>
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                </div>
+                <h3>We Match & Verify</h3>
+                <p>Our team finds vetted matches based on need, compatibility, and priority assessment.</p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">4</span>
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </div>
+                <h3>Logistics Handled</h3>
+                <p>We manage shipping, customs, and delivery—ensuring equipment arrives safely at its new home.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════ IMPACT STATISTICS ═════════ -->
+    <section class="impact-section fade-in">
+        <div class="impact-grid">
+            <div class="impact-item">
+                <span class="impact-number" data-count="50000">0</span>
+                <span class="impact-label">Lives Impacted</span>
+            </div>
+            <div class="impact-item">
+                <span class="impact-number" data-count="12000">0</span>
+                <span class="impact-label">Units Donated</span>
+            </div>
+            <div class="impact-item">
+                <span class="impact-number" data-count="200">0</span>
+                <span class="impact-label">Partner Hospitals</span>
+            </div>
+            <div class="impact-item">
+                <span class="impact-number" data-count="35">0</span>
+                <span class="impact-label">Countries Served</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════ TESTIMONIAL — WITH BACKGROUND IMAGE ═════════ -->
+    <section class="testimonial-section fade-in">
+        <div class="testimonial-bg"></div>
+        <div class="testimonial-overlay"></div>
+        <div class="testimonial-content">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="var(--about-primary)" style="margin-bottom: 1.5rem; opacity: 0.3;"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+            <p class="testimonial-quote">"Smart Donor transformed our blood bank's capabilities. Through their EqXchange program, we received life-saving equipment we could never afford. Their dedication to saving lives is truly inspiring."</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">DR</div>
+                <div class="testimonial-info">
+                    <h4>Dr. Rebecca Chen</h4>
+                    <p>Director, Nairobi Blood Services</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═════════ CALL TO ACTION ═════════ -->
+    <section class="cta-section fade-in">
+        <div class="cta-content">
+            <h2>Be A Hero Today</h2>
+            <p>Your decision to donate can mean the difference between life and death for someone's parent, child, or friend. Join our community of heroes and help us build a world where no one dies waiting for blood.</p>
+            <a href="{% url 'register' %}?role=donor" class="cta-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                Become A Donor Now
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<!-- ═════════ VIDEO MODAL ═════════ -->
+<div class="video-modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
+    <div class="video-modal-container" onclick="event.stopPropagation()">
+        <button class="video-modal-close" onclick="closeVideoModal()" title="Close Video">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="video-modal-wrapper">
+            <iframe id="youtubePlayer" src="" title="Smart Donor Impact Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="video-modal-info">
+            <div class="video-modal-info-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <div class="video-modal-info-text">
+                <h4>The Journey Of Saving Lives</h4>
+                <p>See how one donation creates ripple effects of hope across communities</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// VIDEO MODAL FUNCTIONS
+// ═══════════════════════════════════════════════════════
+
+function openVideoModal(videoId) {
+    const modal = document.getElementById('videoModal');
+    const iframe = document.getElementById('youtubePlayer');
+    
+    iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    setTimeout(() => {
+        document.querySelector('.video-modal-close').focus();
+    }, 100);
+}
+
+function closeVideoModal(event) {
+    if (event && !event.target.closest('.video-modal-close') && event.target.classList.contains('video-modal-container')) {
+        return;
+    }
+    
+    const modal = document.getElementById('videoModal');
+    const iframe = document.getElementById('youtubePlayer');
+    
+    iframe.src = '';
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.getElementById('videoModal').classList.contains('active')) {
+        closeVideoModal();
+    }
+});
+
+// ═══════════════════════════════════════════════════════
+// SCROLL ANIMATIONS
+// ═══════════════════════════════════════════════════════
+
+document.addEventListener("DOMContentLoaded", function() {
+    // Fade-in animations
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { 
+            if (entry.isIntersecting) entry.target.classList.add('visible'); 
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    
+    document.querySelectorAll('.fade-in').forEach(el => revealObserver.observe(el));
+
+    // Counter animation for impact numbers
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counters = entry.target.querySelectorAll('[data-count]');
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-count'));
+                    animateCounter(counter, target);
+                });
+                counterObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    const impactSection = document.querySelector('.impact-section');
+    if (impactSection) counterObserver.observe(impactSection);
+});
+
+function animateCounter(element, target) {
+    let current = 0;
+    const increment = target / 60;
+    const duration = 2000;
+    const stepTime = duration / 60;
+
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = target.toLocaleString() + '+';
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current).toLocaleString();
+        }
+    }, stepTime);
+}
+</script>
+{% endblock %}

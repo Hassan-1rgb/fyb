@@ -1,0 +1,975 @@
+{% extends "hospital_base.html" %}
+{% load static %}
+
+{% block title %}Patient List | Smart Donor Hospital Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap');
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(180deg, #fef5f6 0%, #ffffff 100%);
+        color: #111827;
+        line-height: 1.6;
+    }
+
+    :root {
+        /* ═════════ SAME COLORS AS HOSPITAL_DASHBOARD.HTML ═════════ */
+        --hospital-primary: #c41e3a;
+        --hospital-dark: #9b1829;
+        --hospital-darker: #7a1220;
+        --hospital-light: #fef5f5;
+        --hospital-cream: #fef7f9;
+        --hospital-success: #16a34a;
+        --hospital-info: #0284c7;
+        --nav-h: 72px;
+        
+        --text-primary: #111827;
+        --text-secondary: #4b5563;
+        --text-muted: #9ca3af;
+        --border-color: #e5e7eb;
+        --bg-gray: #f9fafb;
+    }
+
+    /* ═════════ MAIN WRAPPER ═════════ */
+    .patient-main-wrapper {
+        margin-top: var(--nav-h);
+        min-height: 100vh;
+        padding-bottom: 4rem;
+    }
+
+    /* ═════════ HERO BANNER ═════════ */
+    .patient-hero-banner {
+        position: relative;
+        width: calc(100% + 48px);
+        margin: 24px -24px 0;
+        height: 320px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1a0a10 0%, #4a1520 50%, #2d0815 100%);
+    }
+
+    .patient-hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1600&q=80');
+        background-size: cover;
+        background-position: center 35%;
+        opacity: 0.25;
+    }
+
+    .patient-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            170deg,
+            rgba(60, 10, 20, 0.94) 0%,
+            rgba(180, 25, 45, 0.89) 50%,
+            rgba(100, 15, 30, 0.95) 100%
+        );
+    }
+
+    .patient-hero-content {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        height: 100%;
+        padding: 2.5rem 3rem;
+        max-width: 1280px;
+        margin: 0 auto;
+    }
+
+    .patient-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 50px;
+        padding: 8px 18px;
+        margin-bottom: 1.5rem;
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .patient-hero-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.4rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 0.75rem;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .patient-hero-subtitle {
+        font-size: 1.05rem;
+        color: rgba(255,255,255,0.85);
+        max-width: 600px;
+        line-height: 1.6;
+        margin: 0 0 2rem 0;
+    }
+
+    .patient-hero-stats {
+        display: flex;
+        gap: 0;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(10px);
+        border-radius: 14px;
+        padding: 6px;
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .patient-hero-stat {
+        text-align: center;
+        padding: 14px 28px;
+        position: relative;
+    }
+
+    .patient-hero-stat:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1px;
+        height: 28px;
+        background: rgba(255,255,255,0.2);
+    }
+
+    .patient-hero-stat-num {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: white;
+        line-height: 1;
+    }
+
+    .patient-hero-stat-label {
+        font-size: 0.7rem;
+        color: rgba(255,255,255,0.6);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+        margin-top: 4px;
+    }
+
+    /* ═════════ CONTENT CONTAINER ═════════ */
+    .patient-content-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 36px 24px;
+    }
+
+    /* ═════════ FILTER SECTION ═════════ */
+    .filter-section {
+        background: white;
+        border-radius: 18px;
+        border: 1px solid var(--border-color);
+        padding: 24px 28px;
+        margin-bottom: 28px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .filter-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .filter-title-group {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .filter-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--hospital-primary), var(--hospital-dark));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.1rem;
+    }
+
+    .filter-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--text-primary);
+    }
+
+    .filter-subtitle {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        font-weight: 600;
+        margin-top: 2px;
+    }
+
+    .search-box {
+        position: relative;
+        width: 320px;
+    }
+
+    .search-box input {
+        width: 100%;
+        padding: 12px 18px 12px 46px;
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        outline: none;
+        transition: all 0.3s ease;
+        font-family: inherit;
+    }
+
+    .search-box input:focus {
+        border-color: var(--hospital-primary);
+        box-shadow: 0 0 0 4px rgba(196, 30, 58, 0.1);
+    }
+
+    .search-box i {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .filter-tab {
+        padding: 11px 22px;
+        border-radius: 10px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--bg-gray);
+        color: var(--text-secondary);
+    }
+
+    .filter-tab:hover {
+        background: var(--hospital-light);
+        color: var(--hospital-primary);
+        border-color: rgba(196, 30, 58, 0.2);
+        transform: translateY(-2px);
+    }
+
+    .filter-tab.active {
+        background: var(--hospital-primary);
+        color: white;
+        border-color: var(--hospital-primary);
+        box-shadow: 0 4px 16px rgba(196, 30, 58, 0.3);
+    }
+
+    .filter-tab .count-badge {
+        background: rgba(255,255,255,0.25);
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 800;
+    }
+
+    .filter-tab.active .count-badge {
+        background: rgba(255,255,255,0.35);
+    }
+
+    /* Status-specific tab colors */
+    .filter-tab[data-type="inpatient"] {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+    .filter-tab[data-type="inpatient"]:hover,
+    .filter-tab[data-type="inpatient"].active {
+        background: #2563eb;
+        color: white;
+    }
+
+    .filter-tab[data-type="outpatient"] {
+        background: #ecfdf5;
+        color: #059669;
+    }
+    .filter-tab[data-type="outpatient"]:hover,
+    .filter-tab[data-type="outpatient"].active {
+        background: #059669;
+        color: white;
+    }
+
+    .filter-tab[data-type="casualty"] {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+    .filter-tab[data-type="casualty"]:hover,
+    .filter-tab[data-type="casualty"].active {
+        background: #dc2626;
+        color: white;
+    }
+
+    /* ═════════ PATIENTS TABLE WITH EMAIL COLUMN ═════════ */
+    .patients-grid {
+        margin-bottom: 32px;
+    }
+
+    .patient-table {
+        width: 100%;
+        background: white;
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    /* ✅ UPDATED: 5 columns now - Patient ID | Name | Email | Phone | Action */
+    .patient-table-header {
+        display: grid;
+        grid-template-columns: 180px 1fr 220px 160px 140px;
+        padding: 16px 24px;
+        background: var(--hospital-primary);
+        color: white;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        align-items: center; /* Keep header centered */
+    }
+
+    /* ✅ UPDATED: Same 5-column grid for rows */
+    .patient-table-row {
+        display: grid;
+        grid-template-columns: 180px 1fr 220px 160px 140px;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border-color);
+        align-items: start; /* ✅ Pushes button to top below Action header */
+        transition: all 0.2s ease;
+        gap: 10px;
+    }
+
+    .patient-table-row:last-child {
+        border-bottom: none;
+    }
+
+    .patient-table-row:hover {
+        background: var(--hospital-light);
+    }
+
+    .patient-cell-id {
+        font-family: 'Space Grotesk', monospace;
+        font-weight: 800;
+        font-size: 0.9rem;
+        color: var(--hospital-primary);
+        padding-top: 2px; /* Align with other cells */
+    }
+
+    .patient-cell-name {
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--text-primary);
+        font-family: 'Space Grotesk', sans-serif;
+        padding-top: 2px;
+    }
+
+    /* ✅ NEW: Email Cell Styling */
+    .patient-cell-email {
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+        padding-top: 2px;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .patient-cell-email a {
+        color: var(--hospital-info); /* Blue color for email links */
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .patient-cell-email a:hover {
+        opacity: 0.8;
+        text-decoration: underline;
+    }
+
+    .patient-cell-phone {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        font-weight: 600;
+        padding-top: 2px;
+    }
+
+    .patient-cell-phone a {
+        color: var(--hospital-primary);
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .patient-cell-phone a:hover {
+        opacity: 0.7;
+    }
+
+    /* ✅ Action Cell - Button positioned at top */
+    .action-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .action-btn {
+        min-width: 130px;
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        text-decoration: none;
+    }
+
+    .action-btn.primary {
+        background: var(--hospital-primary);
+        color: white;
+    }
+
+    .action-btn.primary:hover {
+        background: var(--hospital-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+    }
+
+    .action-btn i {
+        font-size: 0.85rem;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: white;
+        border-radius: 18px;
+        border: 2px dashed var(--border-color);
+    }
+
+    .empty-state-icon {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 1.5rem;
+        background: var(--bg-gray);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: var(--text-muted);
+        opacity: 0.5;
+    }
+
+    .empty-state h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+    }
+
+    .empty-state p {
+        color: var(--text-muted);
+        font-size: 0.92rem;
+        font-weight: 600;
+    }
+
+    /* Pagination */
+    .pagination-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 32px;
+        padding: 20px;
+        background: white;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+    }
+
+    .pagination-btn {
+        padding: 10px 18px;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        cursor: pointer;
+        border: 2px solid var(--border-color);
+        background: white;
+        color: var(--text-secondary);
+        transition: all 0.2s ease;
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .pagination-btn:hover:not(:disabled) {
+        border-color: var(--hospital-primary);
+        color: var(--hospital-primary);
+        transform: translateY(-2px);
+    }
+
+    .pagination-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    .pagination-btn.active {
+        background: var(--hospital-primary);
+        color: white;
+        border-color: var(--hospital-primary);
+    }
+
+    .pagination-info {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-weight: 600;
+        padding: 0 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .patient-table-header,
+        .patient-table-row {
+            grid-template-columns: 150px 1fr 190px 140px 120px;
+            padding: 14px 18px;
+            gap: 8px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        :root { --nav-h: auto; }
+        
+        .patient-hero-banner {
+            height: 280px;
+            margin: 16px -14px 0;
+            width: calc(100% + 28px);
+        }
+        
+        .patient-hero-content {
+            padding: 2rem 1.5rem;
+        }
+        
+        .patient-hero-title {
+            font-size: 1.8rem;
+        }
+        
+        .patient-hero-stats {
+            flex-wrap: wrap;
+        }
+        
+        .patient-hero-stat {
+            padding: 10px 20px;
+        }
+        
+        .patient-hero-stat:not(:last-child)::after {
+            display: none;
+        }
+        
+        .filter-section {
+            padding: 18px 20px;
+        }
+        
+        .filter-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .search-box {
+            width: 100%;
+        }
+        
+        .filter-tabs {
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            padding-bottom: 8px;
+        }
+        
+        .filter-tab {
+            flex-shrink: 0;
+        }
+        
+        .patient-content-container {
+            padding: 24px 16px;
+        }
+
+        .patient-table-header {
+            display: none;
+        }
+
+        .patient-table-row {
+            grid-template-columns: 1fr;
+            gap: 8px;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Mobile labels */
+        .patient-cell-id::before { 
+            content: 'Patient ID: '; 
+            font-weight: 600; 
+            color: var(--text-muted); 
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 2px;
+        }
+        .patient-cell-name::before { 
+            content: 'Name: '; 
+            font-weight: 600; 
+            color: var(--text-muted); 
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 2px;
+        }
+        .patient-cell-email::before { 
+            content: 'Email: '; 
+            font-weight: 600; 
+            color: var(--text-muted); 
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 2px;
+        }
+        .patient-cell-phone::before { 
+            content: 'Phone: '; 
+            font-weight: 600; 
+            color: var(--text-muted); 
+            display: block;
+            font-size: 0.8rem;
+            margin-bottom: 2px;
+        }
+
+        .action-cell {
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .action-btn {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .patient-hero-title {
+            font-size: 1.5rem;
+        }
+        
+        .patient-hero-stat-num {
+            font-size: 1.2rem;
+        }
+        
+        .filter-tabs {
+            gap: 8px;
+        }
+        
+        .filter-tab {
+            padding: 9px 16px;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- MAIN WRAPPER -->
+<div class="patient-main-wrapper">
+
+    <!-- HERO BANNER -->
+    <div class="patient-hero-banner">
+        <div class="patient-hero-bg"></div>
+        <div class="patient-hero-overlay"></div>
+        <div class="patient-hero-content">
+            <div class="patient-hero-badge">
+                <i class="fas fa-users"></i>
+                Patient Management
+            </div>
+            <h1 class="patient-hero-title">Patient Directory</h1>
+            <p class="patient-hero-subtitle">Comprehensive overview of all registered patients — track admissions, monitor vitals, manage treatment plans efficiently.</p>
+            <div class="patient-hero-stats">
+                <div class="patient-hero-stat">
+                    <div class="patient-hero-stat-num">{{ total_patients|default:"0" }}</div>
+                    <div class="patient-hero-stat-label">Total</div>
+                </div>
+                <div class="patient-hero-stat">
+                    <div class="patient-hero-stat-num">{{ inpatient_count|default:"0" }}</div>
+                    <div class="patient-hero-stat-label">Inpatients</div>
+                </div>
+                <div class="patient-hero-stat">
+                    <div class="patient-hero-stat-num">{{ outpatient_count|default:"0" }}</div>
+                    <div class="patient-hero-stat-label">Outpatient</div>
+                </div>
+                <div class="patient-hero-stat">
+                    <div class="patient-hero-stat-num">{{ casualty_count|default:"0" }}</div>
+                    <div class="patient-hero-stat-label">Emergency</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENT CONTAINER -->
+    <div class="patient-content-container">
+
+        <!-- FILTER SECTION -->
+        <div class="filter-section">
+            <div class="filter-header">
+                <div class="filter-title-group">
+                    <div class="filter-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <div>
+                        <div class="filter-title">Filter Patients</div>
+                        <div class="filter-subtitle">Quickly find specific patients by type or department</div>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by name, ID, phone, or email..." value="{{ search_query }}">
+                </div>
+            </div>
+            
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-type="all" onclick="filterPatients('all')">
+                    <i class="fas fa-users"></i>
+                    All Patients
+                    <span class="count-badge">{{ total_patients|default:"0" }}</span>
+                </button>
+                <button class="filter-tab" data-type="inpatient" onclick="filterPatients('inpatient')">
+                    <i class="fas fa-bed"></i>
+                    Inpatients
+                    <span class="count-badge">{{ inpatient_count|default:"0" }}</span>
+                </button>
+                <button class="filter-tab" data-type="outpatient" onclick="filterPatients('outpatient')">
+                    <i class="fas fa-walking"></i>
+                    Outpatient
+                    <span class="count-badge">{{ outpatient_count|default:"0" }}</span>
+                </button>
+                <button class="filter-tab" data-type="casualty" onclick="filterPatients('casualty')">
+                    <i class="fas fa-ambulance"></i>
+                    Emergency
+                    <span class="count-badge">{{ casualty_count|default:"0" }}</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- PATIENTS TABLE WITH EMAIL COLUMN -->
+        <div class="patients-grid" id="patientsGrid">
+            
+            {% if patients %}
+            
+            <div class="patient-table">
+                <!-- ✅ Table Header - Now includes Email -->
+                <div class="patient-table-header">
+                    <div>Patient ID</div>
+                    <div>Name</div>
+                    <div>Email</div>  <!-- ✅ NEW: Email Column -->
+                    <div>Phone</div>
+                    <div>Action</div>
+                </div>
+                
+                <!-- Table Rows with DB Data -->
+                {% for patient in patients %}
+                <div class="patient-table-row" data-type="{{ patient.patient_type }}" 
+                     data-casualty="{% if patient.is_casualty %}true{% else %}false{% endif %}"
+                     data-search="{{ patient.full_name }} {{ patient.patient_id }} {{ patient.phone }} {{ patient.email }} {{ patient.blood_group }}">
+                    
+                    <div class="patient-cell-id">
+                        {% if patient.patient_id %}{{ patient.patient_id }}{% else %}PAT-{{ patient.id|stringformat:"04d" }}{% endif %}
+                    </div>
+                    
+                    <div class="patient-cell-name">
+                        {{ patient.full_name }}
+                    </div>
+                    
+                    <!-- ✅ NEW: Email Column with mailto link -->
+                    <div class="patient-cell-email">
+                        {% if patient.email %}
+                            <a href="mailto:{{ patient.email }}">{{ patient.email }}</a>
+                        {% else %}
+                            <span style="color: var(--text-muted);">N/A</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="patient-cell-phone">
+                        {% if patient.phone %}
+                            <a href="tel:{{ patient.phone }}">{{ patient.phone }}</a>
+                        {% else %}
+                            <span style="color: var(--text-muted);">N/A</span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- ✅ View Profile Button - Positioned directly below "Action" header -->
+                    <div class="action-cell">
+                        <a href="{% url 'patient_detail' patient.pk %}" class="action-btn primary">
+                            <i class="fas fa-eye"></i> View Profile
+                        </a>
+                    </div>
+                    
+                </div>
+                {% endfor %}
+            </div>
+
+            {% else %}
+                <!-- Empty State -->
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                    <h3>No Patients Found</h3>
+                    <p>There are no patients matching your current filter criteria.</p>
+                    <br>
+                    <a href="{% url 'add_patient' %}" class="action-btn primary" style="display:inline-flex;width:auto;margin:0 auto;">
+                        <i class="fas fa-plus"></i> Add New Patient
+                    </a>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <!-- PAGINATION -->
+        {% if patients|length > 0 %}
+        <div class="pagination-wrapper">
+            <button class="pagination-btn" disabled>
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <span class="pagination-info">Showing {{ patients|length }} of {{ total_patients|default:patients|length }} patients</span>
+            <button class="pagination-btn" disabled>
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    // ═════════ FILTER FUNCTIONALITY ═════════
+    window.filterPatients = function(type) {
+        // Update active tab
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.classList.remove('active');
+            if (tab.dataset.type === type) {
+                tab.classList.add('active');
+            }
+        });
+
+        // Filter rows
+        const rows = document.querySelectorAll('.patient-table-row');
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const rowType = row.dataset.type.toLowerCase();
+            const isCasualty = row.dataset.casualty === 'true';
+            
+            if (type === 'all') {
+                row.style.display = 'grid';
+                visibleCount++;
+            } else if (type === 'inpatient') {
+                if (rowType === 'inpatient') {
+                    row.style.display = 'grid';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            } else if (type === 'outpatient') {
+                if (rowType === 'outpatient' || rowType === 'day_care') {
+                    row.style.display = 'grid';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            } else if (type === 'casualty') {
+                if (isCasualty) {
+                    row.style.display = 'grid';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            } else {
+                row.style.display = 'grid';
+                visibleCount++;
+            }
+        });
+
+        // Update pagination info
+        const paginationInfo = document.querySelector('.pagination-info');
+        if (paginationInfo) {
+            paginationInfo.textContent = `Showing ${visibleCount} patient${visibleCount !== 1 ? 's' : ''}`;
+        }
+
+        // Show/hide empty state
+        const emptyState = document.querySelector('.empty-state');
+        const table = document.querySelector('.patient-table');
+        if (emptyState && table) {
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+            table.style.display = visibleCount === 0 ? 'none' : 'block';
+        }
+    };
+
+    // Search functionality (now searches email too!)
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase().trim();
+        const rows = document.querySelectorAll('.patient-table-row');
+        
+        rows.forEach(row => {
+            const searchText = row.dataset.search.toLowerCase();
+            
+            if (searchText.includes(searchTerm) || searchTerm === '') {
+                row.style.display = 'grid';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+
+    // Initialize filter on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        filterPatients('all');
+    });
+})();
+</script>
+{% endblock %}

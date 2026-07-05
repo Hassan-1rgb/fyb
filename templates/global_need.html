@@ -1,0 +1,730 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Page Specific Styles - The Global Need Page -->
+<style>
+    /* ==================== GLOBAL BLOOD FUND THEME ==================== */
+    :root {
+        --gbf-primary: #6b1f4a;
+        --gbf-dark: #4a1535;
+        --gbf-light: #fef7f9;
+        --gbf-cream: #fdf8f5;
+        --gbf-text: #2d2d2d;
+        --gbf-text-muted: #5a5a5a;
+        --gbf-white: #ffffff;
+    }
+
+    .page-wrapper {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+
+    /* ==================== TYPOGRAPHY - BIG TEXT ==================== */
+    .gn-heading-main {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 3rem;
+        font-weight: 900;
+        color: var(--gbf-primary);
+        margin-bottom: 1.5rem;
+        line-height: 1.15;
+        text-transform: lowercase;
+    }
+
+    .gn-heading-hero {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: var(--gbf-text);
+        margin-bottom: 2rem;
+        line-height: 1.2;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+    }
+
+    .gn-heading-section {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.3rem;
+        font-weight: 900;
+        color: var(--gbf-primary);
+        margin-bottom: 1.8rem;
+        line-height: 1.25;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+    }
+
+    .gn-heading-subsection {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.95rem;
+        font-weight: 800;
+        color: var(--gbf-primary);
+        margin-top: 3rem;
+        margin-bottom: 1.3rem;
+        line-height: 1.3;
+    }
+
+    .gn-paragraph {
+        font-size: 1.25rem;
+        line-height: 1.85;
+        color: var(--gbf-text-muted);
+        margin-bottom: 1.8rem;
+        font-weight: 400;
+    }
+
+    .gn-paragraph-large {
+        font-size: 1.4rem;
+        line-height: 1.8;
+        color: var(--gbf-text);
+        margin-bottom: 2rem;
+        font-weight: 500;
+    }
+
+    .gn-quote-highlight {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.4rem;
+        font-weight: 900;
+        color: var(--gbf-primary);
+        text-align: center;
+        margin: 4rem 0;
+        line-height: 1.25;
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+    }
+
+    /* ==================== LAYOUT SECTIONS - FULL WIDTH ==================== */
+    .gn-fullwidth {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 4rem 1.5%;
+    }
+
+    .gn-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 4rem 1.5%;
+    }
+
+    .gn-row.reverse {
+        direction: rtl;
+    }
+
+    .gn-row.reverse > * {
+        direction: ltr;
+    }
+
+    .gn-col-text {
+        padding-right: 1.5rem;
+    }
+
+    .gn-row.reverse .gn-col-text {
+        padding-right: 0;
+        padding-left: 1.5rem;
+    }
+
+    .gn-col-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .gn-hero {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 5rem 1.5% 3rem;
+    }
+
+    .gn-hero-image {
+        width: 100%;
+        max-width: 700px;
+        margin: 3rem auto 0;
+        display: block;
+        border-radius: 20px;
+        box-shadow: 0 15px 50px rgba(107, 31, 74, 0.18);
+    }
+
+    /* ==================== CHALLENGES LIST ==================== */
+    .gn-challenges-box {
+        background: var(--gbf-light);
+        padding: 3rem;
+        border-radius: 18px;
+        border-left: 6px solid var(--gbf-primary);
+        margin: 3rem 0;
+    }
+
+    .gn-challenges-list {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0 0;
+    }
+
+    .gn-challenges-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem 0;
+        font-size: 1.22rem;
+        color: var(--gbf-primary);
+        font-weight: 700;
+        font-family: 'Space Grotesk', sans-serif;
+        line-height: 1.65;
+    }
+
+    .gn-challenges-list li::before {
+        content: "→";
+        font-size: 1.5rem;
+        font-weight: 900;
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+    }
+
+    /* ==================== QUOTE BOX ==================== */
+    .gn-quote-box {
+        background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+        color: white;
+        padding: 3.5rem 4rem;
+        border-radius: 24px;
+        text-align: center;
+        margin: 5rem auto;
+        max-width: 1000px;
+        box-shadow: 0 15px 50px rgba(107, 31, 74, 0.28);
+    }
+
+    .gn-quote-box p {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.2rem;
+        line-height: 1.35;
+        font-weight: 800;
+        margin: 0;
+        text-transform: lowercase;
+    }
+
+    /* ==================== STATS BOX ==================== */
+    .gn-stats-highlight {
+        background: var(--gbf-cream);
+        padding: 2.5rem 3rem;
+        border-radius: 16px;
+        margin: 2.5rem 0;
+        border: 3px dashed rgba(107, 31, 74, 0.2);
+    }
+
+    .gn-stats-highlight p {
+        font-size: 1.32rem;
+        line-height: 1.75;
+        color: var(--gbf-text);
+        font-weight: 600;
+        margin-bottom: 1.2rem;
+    }
+
+    .gn-stats-highlight p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* ==================== IMAGE SECTION ==================== */
+    .gn-image-section {
+        width: 100%;
+        max-width: 750px;
+        margin: 4rem auto;
+        display: block;
+        border-radius: 18px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    /* ==================== TWO COLUMN GRID ==================== */
+    .gn-grid-2col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin: 3rem 0;
+    }
+
+    .gn-grid-item img {
+        width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+    }
+
+    /* ==================== CTA SECTION ==================== */
+    .gn-cta-full {
+        background: linear-gradient(135deg, var(--gbf-primary), var(--gbf-dark));
+        padding: 6rem 1.5%;
+        text-align: center;
+        margin-top: 6rem;
+    }
+
+    .gn-cta-content {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .gn-cta-heading {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+        font-weight: 900;
+        color: white;
+        margin-bottom: 1.5rem;
+        text-transform: lowercase;
+        line-height: 1.2;
+    }
+
+    .gn-cta-text {
+        font-size: 1.35rem;
+        color: rgba(255,255,255,0.96);
+        line-height: 1.85;
+        margin-bottom: 2.5rem;
+    }
+
+    .gn-btn-white {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 1.3rem 3.2rem;
+        background: white;
+        color: var(--gbf-primary);
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 900;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+        text-transform: lowercase;
+        letter-spacing: 0.04em;
+    }
+
+    .gn-btn-white:hover {
+        background: var(--gbf-light);
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: 0 14px 45px rgba(0,0,0,0.28);
+    }
+
+    /* ==================== RESPONSIVE DESIGN ==================== */
+    @media (max-width: 992px) {
+        .gn-row,
+        .gn-grid-2col {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            padding: 4rem 1.5%;
+        }
+
+        .gn-row.reverse {
+            direction: ltr;
+        }
+
+        .gn-row.reverse > * {
+            direction: ltr;
+        }
+
+        .gn-col-text {
+            padding-right: 0;
+        }
+
+        .gn-row.reverse .gn-col-text {
+            padding-left: 0;
+        }
+
+        .gn-heading-main {
+            font-size: 2.4rem;
+        }
+
+        .gn-heading-hero {
+            font-size: 2.2rem;
+        }
+
+        .gn-heading-section {
+            font-size: 1.95rem;
+        }
+
+        .gn-quote-highlight {
+            font-size: 1.95rem;
+        }
+
+        .gn-quote-box p {
+            font-size: 1.75rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .gn-hero,
+        .gn-fullwidth,
+        .gn-row {
+            padding: 3rem 1.5%;
+        }
+
+        .gn-heading-main {
+            font-size: 2rem;
+        }
+
+        .gn-heading-hero {
+            font-size: 1.85rem;
+        }
+
+        .gn-heading-section {
+            font-size: 1.7rem;
+        }
+
+        .gn-heading-subsection {
+            font-size: 1.65rem;
+        }
+
+        .gn-paragraph {
+            font-size: 1.12rem;
+        }
+
+        .gn-paragraph-large {
+            font-size: 1.22rem;
+        }
+
+        .gn-quote-highlight {
+            font-size: 1.65rem;
+        }
+
+        .gn-quote-box {
+            padding: 2.5rem 2rem;
+        }
+
+        .gn-quote-box p {
+            font-size: 1.5rem;
+        }
+
+        .gn-challenges-list li {
+            font-size: 1.1rem;
+        }
+
+        .gn-cta-full {
+            padding: 4rem 1.5%;
+        }
+
+        .gn-stats-highlight {
+            padding: 2rem 1.5rem;
+        }
+    }
+
+    /* ==================== SCROLL ANIMATIONS ==================== */
+    .gn-reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gn-reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
+
+<div class="page-wrapper">
+
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 1: HERO - TEXT LEFT | IMAGE RIGHT                                   -->
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <div class="gn-row gn-reveal">
+        <div class="gn-col-text">
+            <h1 class="gn-heading-main">The Global Need</h1>
+            
+            <p class="gn-paragraph-large">
+                In the developed world, we take for granted that blood will be there for us if and when we need it….
+            </p>
+        </div>
+
+        <div class="gn-col-image">
+            <img src="https://globalbloodfund.org/wp-content/uploads/2025/07/global-need-hero.png" 
+                 alt="Child in Classroom" 
+                 loading="lazy"
+                 decoding="async"
+                 width="850" 
+                 height="700">
+        </div>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 2: FOR BILLIONS OF OTHERS                                         -->
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <div class="gn-fullwidth gn-reveal">
+        <h2 class="gn-quote-highlight">For billions of others, the reality is very different</h2>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 3: WHY A BLOOD SHORTAGE? - IMAGE LEFT | TEXT RIGHT                  -->
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <div class="gn-row reverse gn-reveal">
+        <div class="gn-col-image">
+            <img src="https://globalbloodfund.org/wp-content/uploads/2025/07/why-1.png" 
+                 alt="Blood Donation Statistics" 
+                 loading="lazy"
+                 decoding="async"
+                 width="650" 
+                 height="536">
+        </div>
+
+        <div class="gn-col-text">
+            <h2 class="gn-heading-section">Why a Blood Shortage?</h2>
+            
+            <p class="gn-paragraph">
+                The US, Europe and other high-HDI countries benefit from well-developed services for collecting, testing and processing blood and the enthusiastic participation of citizens in blood donation programs.
+            </p>
+            
+            <p class="gn-paragraph">
+                But in many of the poorest countries in the world sufficient, safe blood is often unavailable. There are many challenges associated with establishing blood donation programs including:
+            </p>
+
+            <div class="gn-challenges-box">
+                <ul class="gn-challenges-list">
+                    <li>Inadequate public knowledge about blood donation.</li>
+                    <li>A complete lack of trust with local health care services.</li>
+                    <li>No cultural norms to donate to benefit strangers.</li>
+                    <li>The donor communication tools are inadequate.</li>
+                    <li>Lack of resources & training affects entire process.</li>
+                    <li>Blood not processed in components to help more people.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 4: WHERE ARE THE DONORS? - TEXT LEFT | IMAGE RIGHT                   -->
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <div class="gn-row gn-reveal">
+        <div class="gn-col-text">
+            <h2 class="gn-heading-section">Where Are The Donors?</h2>
+            
+            <p class="gn-paragraph">
+                A key area of focus for GBF is recruiting and retaining donors. There is opportunity to improve donor retention in many parts of the world, where the demand for blood in hospitals is not met.
+            </p>
+            
+            <p class="gn-paragraph">
+                To combat the shortfall, either relatives of patients are coerced to donate or health authorities resort to the unsafe practice of paid donation.
+            </p>
+            
+            <p class="gn-paragraph">
+                In countries where testing facilities are limited or non-existent, there is a high threat of transmitting HIV, malaria, hepatitis or other chronic and potentially deadly diseases.
+            </p>
+        </div>
+
+        <div class="gn-col-image">
+            <img src="https://globalbloodfund.org/wp-content/uploads/2025/07/global-need-child-health.jpg" 
+                 alt="Where Are The Donors" 
+                 loading="lazy"
+                 decoding="async"
+                 width="650" 
+                 height="433">
+        </div>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 5: NO MANUFACTURED ALTERNATIVE                                     -->
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <div class="gn-fullwidth gn-reveal">
+        <div class="gn-quote-box">
+            <p>There is no manufactured alternative to human blood.</p>
+        </div>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 6: A LIFE OR DEATH ISSUE - MATERNAL HEALTH (TEXT LEFT)              -->
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <div class="gn-row gn-reveal">
+        <div class="gn-col-text">
+            <h2 class="gn-heading-section">A Life or Death Issue</h2>
+            
+            <p class="gn-paragraph">
+                Globally, there is not enough blood to treat sick patients and available blood is often not safe because of poor donor selection and testing practices. Both directly and indirectly this causes unnecessary death and suffering on an unimaginable scale that Global Blood Fund strives to overcome.
+            </p>
+
+            <h3 class="gn-heading-subsection"><strong>Maternal Health</strong></h3>
+            
+            <p class="gn-paragraph">
+                In Sub-Saharan Africa the lifetime risk of a woman dying in labor is more than 1 in 40, while in the developed world it is around 1 in 5,000.
+            </p>
+
+            <div class="gn-stats-highlight">
+                <p><strong>300,000 women die each year during pregnancy.</strong> In the most affected countries, up to a third or more of these deaths result from severe bleeding for which blood transfusion could be an effective intervention.</p>
+            </div>
+        </div>
+
+        <div class="gn-col-image">
+            <img src="https://globalbloodfund.org/wp-content/uploads/2025/04/annie-spratt-2rMn97DPTdU-unsplash-scaled-1-1024x681.jpg" 
+                 alt="Maternal Health" 
+                 loading="lazy"
+                 decoding="async"
+                 width="1024" 
+                 height="681">
+        </div>
+    </div>
+
+    <!-- CHILD HEALTH - IMAGE LEFT | TEXT RIGHT (REVERSED) -->
+    <div class="gn-row reverse gn-reveal">
+        <div class="gn-col-image">
+            <img src="https://globalbloodfund.org/wp-content/uploads/2025/07/global-need-child-health.jpg" 
+                 alt="Child Health" 
+                 loading="lazy"
+                 decoding="async"
+                 width="1024" 
+                 height="683">
+        </div>
+
+        <div class="gn-col-text">
+            <h3 class="gn-heading-subsection"><strong>Child Health</strong></h3>
+            
+            <p class="gn-paragraph">
+                Lack of availability of blood contributes indirectly to many deaths, but the key issue affecting children is blood safety. More than 3 million children under age five die each year; that's 8,000 every day.
+            </p>
+            
+            <p class="gn-paragraph">
+                In poor countries, 1 in 10 children will die before their fifth birthday; in the rich world this figure is 1 in 143.
+            </p>
+            
+            <p class="gn-paragraph">
+                In countries where HIV/AIDS is endemic, units of blood are often transfused without quality-assured testing for blood-borne viruses.
+            </p>
+            
+            <p class="gn-paragraph">
+                In low-resource countries more than half of blood supplies are used to treat children under age 5, who often need transfusions to combat anemia arising as a complication of Malaria.
+            </p>
+        </div>
+    </div>
+
+    <!-- UNSAFE BLOOD - TEXT LEFT | IMAGE RIGHT -->
+    <div class="gn-row gn-reveal">
+        <div class="gn-col-text">
+            <h3 class="gn-heading-subsection"><strong>Unsafe Blood</strong></h3>
+            
+            <p class="gn-paragraph">
+                The risk of transmitting HIV through infected blood in the U.S. is only around 1 in 2 million. In the developing world, infected blood has been a significant factor in the rise of HIV/AIDS, resulting in thousands of new infections each year.
+            </p>
+
+            <div class="gn-stats-highlight">
+                <p><strong>There is a 99-100% chance of acquiring HIV through transfusion of infected blood. Safe blood is simply not available.</strong></p>
+            </div>
+        </div>
+
+        <div class="gn-col-image">
+            <img src="https://globalbloodfund.org/wp-content/uploads/2025/07/global-need-safe-blood-1024x534.jpg" 
+                 alt="Unsafe Blood" 
+                 loading="lazy"
+                 decoding="async"
+                 width="1024" 
+                 height="534">
+        </div>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 7: SAFETY VS SUFFICIENCY - SAFETY (IMAGE LEFT)                      -->
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <div class="gn-row reverse gn-reveal">
+        <div class="gn-col-image">
+            <img src="https://globalbloodfund.org/wp-content/uploads/2025/06/GBF-safety.png" 
+                 alt="Blood Safety" 
+                 loading="lazy"
+                 decoding="async"
+                 width="1024" 
+                 height="534">
+        </div>
+
+        <div class="gn-col-text">
+            <h2 class="gn-heading-section">Safety vs. Sufficiency</h2>
+
+            <h3 class="gn-heading-subsection">The Challenge of Safety</h3>
+            
+            <p class="gn-paragraph">
+                Around the globe, it is estimated that almost 120 million donations of blood are collected each year. The developed world ensures blood safety by managing the risk through screening donors and testing for blood-borne viruses.
+            </p>
+        </div>
+    </div>
+
+    <!-- SUFFICIENCY - TEXT LEFT | IMAGE RIGHT -->
+    <div class="gn-row gn-reveal">
+        <div class="gn-col-text">
+            <h3 class="gn-heading-subsection">The Challenge of Sufficiency</h3>
+            
+            <p class="gn-paragraph">
+                Out of 168 countries, 66 have less than 1% donor participation – and all are low or middle-income. There are not enough donors coming forward to meet the most basic needs of patients in low-income countries.
+            </p>
+        </div>
+
+        <div class="gn-col-image">
+            <img src="https://globalbloodfund.org/wp-content/uploads/2025/06/GBF-sufficiency.png" 
+                 alt="Blood Sufficiency" 
+                 loading="lazy"
+                 decoding="async"
+                 width="1024" 
+                 height="534">
+        </div>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <!-- FINAL CTA SECTION                                                        -->
+    <!-- ════════════════════════════════════════════════════════════════════ -->
+    <section class="gn-cta-full gn-reveal">
+        <div class="gn-cta-content">
+            <h2 class="gn-cta-heading">fund our mission</h2>
+            <p class="gn-cta-text">
+                Be the reason someone gets a second chance at life. Help us build a world where no woman, child, or accident victim loses the fight because of a lack of blood. Together, we can make survival the norm — not the exception.
+            </p>
+            <a href="{% url 'register' %}?role=donor" class="gn-btn-white">
+                donate now
+                <span>→</span>
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<!-- Page Specific Scripts -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Scroll Reveal Animation
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { 
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.gn-reveal').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#' || href === '') return;
+            
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                const navHeight = document.querySelector('.site-nav')?.offsetHeight || 80;
+                const targetPosition = target.offsetTop - navHeight - 25;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+});
+</script>
+
+{% endblock %}
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
